@@ -70,7 +70,9 @@ function escapeAttribute(value) {
 export function parseAttributes(attributesText) {
   /** @type {Record<string, string>} */
   const attributes = {};
-  for (const match of attributesText.matchAll(/([\w-]+)="([^"]*)"/g)) {
+  for (const match of attributesText.matchAll(
+    /(?<![\w-])([\w-]+)="([^"]*)"/g
+  )) {
     attributes[match[1]] = match[2];
   }
   return attributes;
@@ -261,6 +263,28 @@ export function renderIcon({ name, size = DEFAULT_ICON_SIZE, className }) {
 }
 
 /**
+ * HTMLコメントをプレースホルダーに置き換える。閉じられていない`<!--`はそのまま残す。
+ * 正規表現は`<!--`が繰り返される入力で処理時間が長くなるため、indexOfで走査する。
+ * @param {string} html
+ * @returns {{ masked: string, comments: string[] }}
+ */
+function maskComments(html) {
+  /** @type {string[]} */
+  const comments = [];
+  let masked = "";
+  let position = 0;
+  for (;;) {
+    const start = html.indexOf("<!--", position);
+    const end = start === -1 ? -1 : html.indexOf("-->", start + 4);
+    if (end === -1) break;
+    masked += `${html.slice(position, start)}__BICPEMA_COMMENT_${comments.length}__`;
+    comments.push(html.slice(start, end + 3));
+    position = end + 3;
+  }
+  return { masked: masked + html.slice(position), comments };
+}
+
+/**
  * HTML内の`<bicpema-*>`タグを共通マークアップに展開する。
  * HTMLコメント内（コメントアウトされた利用例など）は展開しない。
  * 未知のタグ名は記述ミスとみなしてエラーにする。
@@ -270,15 +294,10 @@ export function renderIcon({ name, size = DEFAULT_ICON_SIZE, className }) {
  * @returns {string}
  */
 export function expandBicpemaComponents(html, { backHref } = {}) {
-  const pageTitle = html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim() ?? "";
+  const pageTitle = html.match(/<title>([^<]*)<\/title>/)?.[1].trim() ?? "";
 
   // コメントを一時的にプレースホルダーへ退避し、展開後に元へ戻す
-  /** @type {string[]} */
-  const comments = [];
-  const masked = html.replace(/<!--[\s\S]*?-->/g, (comment) => {
-    comments.push(comment);
-    return `__BICPEMA_COMMENT_${comments.length - 1}__`;
-  });
+  const { masked, comments } = maskComments(html);
   return expandMasked(masked, { pageTitle, backHref }).replace(
     /__BICPEMA_COMMENT_(\d+)__/g,
     (_match, index) => comments[Number(index)]

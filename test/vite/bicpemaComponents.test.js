@@ -291,6 +291,15 @@ describe("expandBicpemaComponents", () => {
   });
 });
 
+describe("expandBicpemaComponentsのコメントの扱い", () => {
+  it("複数のコメント内のタグは展開せず、閉じられていないコメントはそのまま残す", () => {
+    const body =
+      "<!-- <bicpema-a></bicpema-a> --><p></p><!-- <bicpema-b></bicpema-b> --><!-- 未完";
+
+    expect(expandBicpemaComponents(page(body))).toBe(page(body));
+  });
+});
+
 describe("bicpemaComponentsPlugin", () => {
   /**
    * プラグインのtransformIndexHtmlを呼び出す。

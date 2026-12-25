@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { drawDashedLine } from "../../vite/ts/components/dashed-line.js";
+import { drawDashedLine } from "../../src/components/dashed-line.js";
 
 /** @returns {any} p5インスタンスのモック */
 function createMockP() {

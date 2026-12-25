@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import * as c from "../../vite/ts/physics/constants.js";
+import * as c from "../../src/physics/constants.js";
 
 describe("物理定数", () => {
   it("教材で用いる値と一致する", () => {

@@ -1,9 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { CoordinateSystem } from "../../vite/ts/components/coordinate-system.js";
-import {
-  drawPlotArea,
-  drawPolyline
-} from "../../vite/ts/components/plot-area.js";
+import { CoordinateSystem } from "../../src/components/coordinate-system.js";
+import { drawPlotArea, drawPolyline } from "../../src/components/plot-area.js";
 
 /** @returns {any} p5インスタンスのモック */
 function createMockP() {

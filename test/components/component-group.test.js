@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { ComponentGroup } from "../../vite/ts/components/component-group.js";
+import { ComponentGroup } from "../../src/components/component-group.js";
 
 /** @returns {any} SimComponentのモック */
 function createComponent() {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CoordinateSystem } from "../../vite/ts/components/coordinate-system.js";
+import { CoordinateSystem } from "../../src/components/coordinate-system.js";
 
 describe("CoordinateSystem", () => {
   it("既定では恒等変換にY軸反転のみが入る", () => {

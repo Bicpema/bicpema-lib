@@ -1,0 +1,55 @@
+{
+  "name": "@bicpema/lib",
+  "version": "0.1.0",
+  "description": "Bicpemaの共通部品（描画部品・UI部品・物理計算・Viteプラグイン）",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bicpema/bicpema-lib.git"
+  },
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./*.js": "./src/*.ts",
+    "./tailwind.css": "./src/css/tailwind.css",
+    "./vite-plugin": "./src/vite/bicpemaComponents.js"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "new:component": "node scripts/new-component.js",
+    "lint": "oxlint",
+    "lint:md": "markdownlint-cli2 \"**/*.md\"",
+    "lint:spell": "cspell \"**\" --no-progress"
+  },
+  "dependencies": {
+    "bootstrap-icons": "^1.13.2"
+  },
+  "peerDependencies": {
+    "chart.js": "^4.6.1",
+    "p5": "^1.11.13",
+    "tailwindcss": "^4.3.4",
+    "vite": "^8.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/p5": "^1.7.7",
+    "chart.js": "^4.6.1",
+    "cspell": "^10.4.1",
+    "eslint-plugin-jsdoc": "^65.4.2",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "markdownlint-cli2": "^0.24.0",
+    "oxlint": "^1.90.0",
+    "p5": "^1.11.13",
+    "prettier": "3.9.10",
+    "tailwindcss": "^4.3.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.1.0"
+  }
+}

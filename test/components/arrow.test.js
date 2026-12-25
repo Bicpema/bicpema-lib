@@ -3,7 +3,7 @@ import {
   drawArrow,
   drawArrowWithLabel,
   Arrow
-} from "../../vite/ts/components/arrow.js";
+} from "../../src/components/arrow.js";
 
 /** @returns {any} p5インスタンスのモック */
 function createMockP() {

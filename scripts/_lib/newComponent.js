@@ -48,7 +48,7 @@ export function validateKind(kind) {
  */
 export function getComponentPaths(rootDir, name) {
   return [
-    join(rootDir, "vite", "ts", "components", `${name}.ts`),
+    join(rootDir, "src", "components", `${name}.ts`),
     join(rootDir, "test", "components", `${name}.test.js`)
   ];
 }
@@ -105,7 +105,7 @@ export function ${fn}(
 
 /**
  * クラス形式のコンポーネントのソースを返す。
- * SimComponent（vite/ts/components/sim-component.ts）とは構造的に互換にし、
+ * SimComponent（src/components/sim-component.ts）とは構造的に互換にし、
  * インターフェースの拡張に追従しやすいよう明示的なimplementsは付けない。
  * @param {string} name
  * @returns {string}
@@ -158,7 +158,7 @@ function renderTest(name, kind) {
   const cls = toPascalCase(name);
   if (kind === "class") {
     return `import { describe, it, expect, vi } from "vitest";
-import { ${cls} } from "../../vite/ts/components/${name}.js";
+import { ${cls} } from "../../src/components/${name}.js";
 
 /** @returns {any} p5インスタンスのモック */
 function createMockP() {
@@ -193,7 +193,7 @@ describe("${cls}", () => {
 `;
   }
   return `import { describe, it, expect, vi } from "vitest";
-import { draw${cls} } from "../../vite/ts/components/${name}.js";
+import { draw${cls} } from "../../src/components/${name}.js";
 
 /** @returns {any} p5インスタンスのモック */
 function createMockP() {

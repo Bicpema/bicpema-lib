@@ -1,9 +1,11 @@
 @import "tailwindcss";
 /* 共通UIパーツ（<bicpema-*>タグ）のマークアップはビルド時に展開されるため、明示的に検出対象へ含める */
-@source "../_build/bicpemaComponents.js";
+@source "../vite/bicpemaComponents.js";
+/* 利用側ではnode_modules内が自動検出されないため、部品のクラス名も検出対象にする */
+@source "../**/*.ts";
 
 @layer components {
-  /* 情報パネル（DOM版）。p5版の共通コンポーネント vite/ts/components/info-panel.ts の INFO_PANEL_STYLE と値を揃える */
+  /* 情報パネル（DOM版）。p5版の共通コンポーネント src/components/info-panel.ts の INFO_PANEL_STYLE と値を揃える */
   .info-panel {
     @apply rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-[0_2px_8px_rgba(0,0,0,0.18)];
   }

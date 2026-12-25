@@ -1,5 +1,3 @@
-import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   expandBicpemaComponents,
@@ -9,16 +7,8 @@ import {
   renderNavBar,
   renderSettingsButton,
   renderSettingsModal,
-  resolveNavBackHref
-} from "../../vite/_build/bicpemaComponents.js";
-
-const postsDir = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "scripts",
-  "fixtures",
-  "posts"
-);
+  bicpemaComponentsPlugin
+} from "../../src/vite/bicpemaComponents.js";
 
 /**
  * 文字列をHTMLとして解釈できる最小限の形に整えるため、テスト用のページを組み立てる。
@@ -103,31 +93,6 @@ describe("renderNavBar", () => {
 
     expect(html).toContain('href="/"');
     expect(html).toContain('aria-label="トップページへ戻る"');
-  });
-});
-
-describe("resolveNavBackHref", () => {
-  it("シミュレーションへリンクしている記事のURLを返す", () => {
-    expect(
-      resolveNavBackHref("/repo/vite/simulations/sim-a/index.html", postsDir)
-    ).toBe(encodeURI("/post/記事あ/"));
-  });
-
-  it("Windowsのパス区切りでも記事のURLを返す", () => {
-    expect(
-      resolveNavBackHref(
-        "C:\\repo\\vite\\simulations\\sim-b\\index.html",
-        postsDir
-      )
-    ).toBe(encodeURI("/post/記事い/"));
-  });
-
-  it("対応する記事がない場合・シミュレーション以外のページはトップページを返す", () => {
-    expect(
-      resolveNavBackHref("/repo/vite/simulations/sim-c/index.html", postsDir)
-    ).toBe("/");
-    expect(resolveNavBackHref("/repo/vite/index.html", postsDir)).toBe("/");
-    expect(resolveNavBackHref(undefined, postsDir)).toBe("/");
   });
 });
 
@@ -323,5 +288,36 @@ describe("expandBicpemaComponents", () => {
 
   it("属性値の特殊文字をエスケープする", () => {
     expect(renderSettingsButton({ id: 'a"b' })).toContain('id="a&quot;b"');
+  });
+});
+
+describe("bicpemaComponentsPlugin", () => {
+  /**
+   * プラグインのtransformIndexHtmlを呼び出す。
+   * @param {import("vite").Plugin} plugin
+   * @returns {string}
+   */
+  function transform(plugin) {
+    const hook = /** @type {any} */ (plugin.transformIndexHtml);
+    return hook.handler(page("<bicpema-nav-bar></bicpema-nav-bar>"), {
+      filename: "/repo/simulations/sim-a/index.html"
+    });
+  }
+
+  it("resolveBackHrefの戻り値を戻るボタンの遷移先にする", () => {
+    const html = transform(
+      bicpemaComponentsPlugin({
+        resolveBackHref: (filename) =>
+          filename?.endsWith("sim-a/index.html") ? "/post/a/" : "/"
+      })
+    );
+
+    expect(html).toContain('href="/post/a/"');
+  });
+
+  it("resolveBackHrefを省略した場合はトップページへ戻る", () => {
+    expect(transform(bicpemaComponentsPlugin())).toContain(
+      'aria-label="トップページへ戻る"'
+    );
   });
 });

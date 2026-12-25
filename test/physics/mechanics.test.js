@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import * as m from "../../vite/ts/physics/mechanics.js";
+import * as m from "../../src/physics/mechanics.js";
 
 describe("mechanics", () => {
   it("加速度 a=F/m（質量0・力0・負の値）", () => {

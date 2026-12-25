@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import * as w from "../../vite/ts/physics/waves.js";
-import * as o from "../../vite/ts/physics/optics.js";
+import * as w from "../../src/physics/waves.js";
+import * as o from "../../src/physics/optics.js";
 
 describe("waves", () => {
   it("進行波・定常波", () => {

@@ -3,7 +3,7 @@ import {
   INFO_PANEL_STYLE,
   layoutInfoPanel,
   drawInfoPanel
-} from "../../vite/ts/components/info-panel.js";
+} from "../../src/components/info-panel.js";
 
 /** @returns {any} p5インスタンスのモック */
 function createMockP() {

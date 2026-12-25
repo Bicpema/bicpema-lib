@@ -2,7 +2,7 @@
  * pixelDensityの上限値。
  * 高DPI環境（displayDensityが3以上の端末等）でそのまま追従すると、
  * キャンバスの実ピクセル数が過大になり描画負荷が急増するため上限を設ける。
- * 詳細は docs/docs/simulation/index.md の「パフォーマンス方針」を参照。
+ * 詳細は Bicpema/bicpema の docs/docs/simulation/index.md「パフォーマンス方針」を参照。
  */
 const MAX_PIXEL_DENSITY = 2;
 

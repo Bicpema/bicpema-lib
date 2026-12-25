@@ -19,13 +19,12 @@
 //
 // タグの中身に含まれる<bicpema-*>タグ（設定モーダル内のアイコンなど）も展開する。
 //
-// ※ このファイルのクラス名はvite/css/tailwind.cssの@sourceで
+// ※ このファイルのクラス名はsrc/css/tailwind.cssの@sourceで
 //   Tailwindの検出対象に含めている。
 
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
-import { getSimulationArticleDirs } from "../../scripts/_lib/checkArticleSimulationLinks.js";
+import { dirname, join } from "node:path";
 
 const DEFAULT_SETTINGS_LABEL = "シミュレーションの設定";
 const DEFAULT_SETTINGS_MODAL_ID = "simulationSettingModal";
@@ -34,7 +33,6 @@ const DEFAULT_SETTINGS_BUTTON_POSITION_CLASS =
   "absolute top-5 right-5 z-[1000] max-[576px]:top-2.5 max-[576px]:right-2.5";
 const DEFAULT_ICON_SIZE = "16";
 const TOP_PAGE_PATH = "/";
-const POSTS_DIR = resolve(import.meta.dirname, "..", "..", "content", "post");
 // 直前のページが戻り先と同じ場合のみ履歴を1つ戻り、スクロール位置を保ったまま解説ページへ戻す。
 // 教科書のQRコード等から直接開いた場合（履歴に戻り先がない場合）は、hrefの戻り先へ遷移する。
 // インラインのイベントハンドラーではdocumentのプロパティがスコープに含まれ、
@@ -79,22 +77,6 @@ export function parseAttributes(attributesText) {
 }
 
 /**
- * シミュレーションのindex.htmlのパスから、ナビバーの戻るボタンの遷移先を決める。
- * シミュレーションへリンクしている解説ページ（content/post/<記事>/index.md）があればその記事、
- * なければトップページを返す。
- * @param {string | undefined} filename index.htmlの絶対パス
- * @param {string} [postsDir] 記事のディレクトリ（テスト用）
- * @returns {string}
- */
-export function resolveNavBackHref(filename, postsDir = POSTS_DIR) {
-  const slug = filename
-    ?.replaceAll("\\", "/")
-    .match(/\/simulations\/([^/]+)\/index\.html$/)?.[1];
-  const articleDir = slug && getSimulationArticleDirs(postsDir).get(slug);
-  return articleDir ? encodeURI(`/post/${articleDir}/`) : TOP_PAGE_PATH;
-}
-
-/**
  * ページ上部のナビバー（#navBar）。
  * 左端に解説ページ（またはトップページ）へ戻るボタン（#navBackButton）を配置する。
  * @param {{ title: string, backHref?: string }} options
@@ -123,7 +105,7 @@ export function renderNavBar({ title, backHref = TOP_PAGE_PATH }) {
 
 /**
  * 初期化完了まで画面全体を覆うローディングスピナー（#loadingSpinner）。
- * 非表示にする処理はvite/ts/bicpema-loading-spinner.tsのhideLoadingSpinner()が担う。
+ * 非表示にする処理はsrc/bicpema-loading-spinner.tsのhideLoadingSpinner()が担う。
  * @returns {string}
  */
 export function renderLoadingSpinner() {
@@ -244,7 +226,9 @@ function loadBootstrapIcon(name) {
       `<bicpema-icon>に存在しないアイコン名が指定されました（https://icons.getbootstrap.com/ で名前を確認してください）: ${name}`
     );
   }
-  const match = svg.match(/<svg\b[^>]*\bviewBox="([^"]*)"[^>]*>([\s\S]*)<\/svg>/);
+  const match = svg.match(
+    /<svg\b[^>]*\bviewBox="([^"]*)"[^>]*>([\s\S]*)<\/svg>/
+  );
   if (!match) {
     throw new Error(`アイコンのSVGを解釈できませんでした: ${name}.svg`);
   }
@@ -369,16 +353,19 @@ function expandTags(html, context) {
 
 /**
  * index.htmlの`<bicpema-*>`タグを展開するViteプラグイン。
+ * @param {{ resolveBackHref?: (filename: string | undefined) => string }} [options]
+ *   resolveBackHref: index.htmlの絶対パスから、ナビバーの戻るボタンの遷移先を返す
+ *   （既定はトップページ）
  * @returns {import("vite").Plugin}
  */
-export function bicpemaComponentsPlugin() {
+export function bicpemaComponentsPlugin({ resolveBackHref } = {}) {
   return {
     name: "bicpema-components",
     transformIndexHtml: {
       order: "pre",
       handler: (html, ctx) =>
         expandBicpemaComponents(html, {
-          backHref: resolveNavBackHref(ctx.filename)
+          backHref: resolveBackHref?.(ctx.filename)
         })
     }
   };

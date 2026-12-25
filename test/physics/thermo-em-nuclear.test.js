@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import * as t from "../../vite/ts/physics/thermodynamics.js";
-import * as e from "../../vite/ts/physics/electromagnetism.js";
-import * as n from "../../vite/ts/physics/nuclear.js";
+import * as t from "../../src/physics/thermodynamics.js";
+import * as e from "../../src/physics/electromagnetism.js";
+import * as n from "../../src/physics/nuclear.js";
 
 describe("thermodynamics", () => {
   it("熱容量・温度変化", () => {

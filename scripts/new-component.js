@@ -1,4 +1,4 @@
-// 共通コンポーネントのひな形（vite/ts/components/<name>.ts・
+// 共通コンポーネントのひな形（src/components/<name>.ts・
 // test/components/<name>.test.js）を生成する。
 //
 // 使い方:

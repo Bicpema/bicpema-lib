@@ -8,7 +8,7 @@ import {
   toPascalCase,
   validateComponentName,
   validateKind
-} from "../../scripts/_lib/newComponent.js";
+} from "../scripts/_lib/newComponent.js";
 
 /** @type {string} */
 let rootDir;
@@ -79,7 +79,7 @@ describe("createComponent", () => {
       readFileSync(path, "utf-8")
     );
     expect(component).toContain("export function drawGridLines(");
-    expect(test).toContain('from "../../vite/ts/components/grid-lines.js"');
+    expect(test).toContain('from "../../src/components/grid-lines.js"');
   });
 
   it("class: update/drawを持つクラス・testを生成する", () => {

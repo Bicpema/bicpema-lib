@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { drawAxes } from "../../vite/ts/components/axes.js";
-import { CoordinateSystem } from "../../vite/ts/components/coordinate-system.js";
+import { drawAxes } from "../../src/components/axes.js";
+import { CoordinateSystem } from "../../src/components/coordinate-system.js";
 
 /** @returns {any} p5インスタンスのモック */
 function createMockP() {

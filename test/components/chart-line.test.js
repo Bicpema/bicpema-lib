@@ -18,11 +18,11 @@ class FakeChart {
   }
 }
 vi.mock("chart.js/auto", () => ({ default: FakeChart }));
-vi.mock("../../vite/ts/bicpema-dom.js", () => ({
+vi.mock("../../src/bicpema-dom.js", () => ({
   getCanvasElement: vi.fn((id) => (id === "missing" ? null : { id }))
 }));
 
-const { ChartLine } = await import("../../vite/ts/components/chart-line.js");
+const { ChartLine } = await import("../../src/components/chart-line.js");
 
 /**
  * @param {Partial<any>} [overrides] - 上書きする設定

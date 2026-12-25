@@ -331,43 +331,67 @@ function expandMasked(html, context) {
  * @returns {string}
  */
 function expandTags(html, context) {
-  return html.replace(
-    /<bicpema-([\w-]+)((?:\s+[\w-]+="[^"]*")*)\s*>([\s\S]*?)<\/bicpema-\1>/g,
-    (_match, name, attributesText, rawInnerHtml) => {
-      const attributes = parseAttributes(attributesText);
-      const innerHtml = expandTags(rawInnerHtml, context);
-      switch (name) {
-        case "nav-bar":
-          return renderNavBar({
-            title: attributes.title ?? context.pageTitle,
-            backHref: context.backHref
-          });
-        case "loading-spinner":
-          return renderLoadingSpinner();
-        case "settings-button":
-          return renderSettingsButton({
-            id: attributes.id,
-            positionClass: attributes.class
-          });
-        case "settings-modal":
-          return renderSettingsModal({
-            id: attributes.id,
-            title: attributes.title,
-            variant: attributes.variant,
-            panelClass: attributes["panel-class"],
-            bodyHtml: innerHtml
-          });
-        case "icon":
-          return renderIcon({
-            name: attributes.name,
-            size: attributes.size,
-            className: attributes.class
-          });
-        default:
-          throw new Error(`未知の共通コンポーネントです: <bicpema-${name}>`);
-      }
-    }
-  );
+  // 閉じタグまでを1つの正規表現で探すと、開始タグが繰り返される入力で処理時間が長くなるため、
+  // 開始タグのみを正規表現で探し、閉じタグはindexOfで探す
+  const openTagPattern = /<bicpema-([\w-]+)((?:\s+[\w-]+="[^"]*")*)\s*>/g;
+  let expanded = "";
+  let position = 0;
+  for (let match; (match = openTagPattern.exec(html));) {
+    const [openTag, name, attributesText] = match;
+    const closeTag = `</bicpema-${name}>`;
+    const closeStart = html.indexOf(closeTag, openTagPattern.lastIndex);
+    if (closeStart === -1) continue;
+    const rawInnerHtml = html.slice(match.index + openTag.length, closeStart);
+    expanded +=
+      html.slice(position, match.index) +
+      renderTag(name, attributesText, rawInnerHtml, context);
+    position = closeStart + closeTag.length;
+    openTagPattern.lastIndex = position;
+  }
+  return expanded + html.slice(position);
+}
+
+/**
+ * 1つの`<bicpema-*>`タグを共通マークアップに変換する。
+ * @param {string} name タグ名の`bicpema-`より後の部分
+ * @param {string} attributesText 開始タグの属性部分
+ * @param {string} rawInnerHtml タグの中身
+ * @param {{ pageTitle: string, backHref?: string }} context
+ * @returns {string}
+ */
+function renderTag(name, attributesText, rawInnerHtml, context) {
+  const attributes = parseAttributes(attributesText);
+  const innerHtml = expandTags(rawInnerHtml, context);
+  switch (name) {
+    case "nav-bar":
+      return renderNavBar({
+        title: attributes.title ?? context.pageTitle,
+        backHref: context.backHref
+      });
+    case "loading-spinner":
+      return renderLoadingSpinner();
+    case "settings-button":
+      return renderSettingsButton({
+        id: attributes.id,
+        positionClass: attributes.class
+      });
+    case "settings-modal":
+      return renderSettingsModal({
+        id: attributes.id,
+        title: attributes.title,
+        variant: attributes.variant,
+        panelClass: attributes["panel-class"],
+        bodyHtml: innerHtml
+      });
+    case "icon":
+      return renderIcon({
+        name: attributes.name,
+        size: attributes.size,
+        className: attributes.class
+      });
+    default:
+      throw new Error(`未知の共通コンポーネントです: <bicpema-${name}>`);
+  }
 }
 
 /**

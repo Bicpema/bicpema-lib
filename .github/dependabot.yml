@@ -1,0 +1,33 @@
+---
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "依存関係"
+    # p5のメジャーバージョンはBicpema/bicpema本体に合わせて手動で更新する
+    ignore:
+      - dependency-name: "p5"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/p5"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/.github/workflows"
+      - "/.github/actions/*"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "依存関係"
+      - "github actions"
+    # codeql-action の init と analyze は同じバージョンで揃える必要があるため、1つのPRにまとめる
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action/*"

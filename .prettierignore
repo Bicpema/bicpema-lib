@@ -1,0 +1,5 @@
+node_modules
+
+# YAML（コメント前の空白数の規則がPrettierと衝突するため）
+*.yml
+*.yaml

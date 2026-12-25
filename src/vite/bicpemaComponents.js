@@ -336,17 +336,24 @@ function expandTags(html, context) {
   const openTagPattern = /<bicpema-([\w-]+)((?:\s+[\w-]+="[^"]*")*)\s*>/g;
   let expanded = "";
   let position = 0;
-  for (let match; (match = openTagPattern.exec(html));) {
+  for (const match of html.matchAll(openTagPattern)) {
     const [openTag, name, attributesText] = match;
     const closeTag = `</bicpema-${name}>`;
-    const closeStart = html.indexOf(closeTag, openTagPattern.lastIndex);
-    if (closeStart === -1) continue;
-    const rawInnerHtml = html.slice(match.index + openTag.length, closeStart);
-    expanded +=
-      html.slice(position, match.index) +
-      renderTag(name, attributesText, rawInnerHtml, context);
-    position = closeStart + closeTag.length;
-    openTagPattern.lastIndex = position;
+    const innerStart = match.index + openTag.length;
+    // 展開済みのタグの中身にある開始タグは読み飛ばす
+    const closeStart =
+      match.index < position ? -1 : html.indexOf(closeTag, innerStart);
+    if (closeStart !== -1) {
+      expanded +=
+        html.slice(position, match.index) +
+        renderTag(
+          name,
+          attributesText,
+          html.slice(innerStart, closeStart),
+          context
+        );
+      position = closeStart + closeTag.length;
+    }
   }
   return expanded + html.slice(position);
 }

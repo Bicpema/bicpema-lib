@@ -55,5 +55,10 @@
     "zensical",
     "zizmor"
   ],
-  "ignorePaths": ["**/node_modules/**", "package-lock.json", "test/**"]
+  "ignorePaths": [
+    "storybook-static/**",
+    "**/node_modules/**",
+    "package-lock.json",
+    "test/**"
+  ]
 }

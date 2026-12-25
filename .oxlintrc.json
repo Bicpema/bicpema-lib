@@ -336,6 +336,7 @@
   ],
   "ignorePatterns": [
     "static/**",
+    "storybook-static/**",
     "public/**",
     "themes/**",
     "vite/_templates/**",

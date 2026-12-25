@@ -2,6 +2,10 @@
 
 [Bicpema](https://github.com/Bicpema/bicpema) の共通部品（描画部品・UI部品・物理計算・Viteプラグイン）を管理するリポジトリです。パッケージ名は `@bicpema/lib` で、TypeScriptのソースのまま配布します。
 
+部品の表示を確認するStorybookも本リポジトリで管理します。
+
+公開URL: <https://bicpema.github.io/bicpema-lib/>（`main` へのpushで自動更新されます）
+
 ## 利用方法
 
 npmのgit依存として、タグを指定してインストールします。
@@ -28,6 +32,8 @@ npm test
 npm run typecheck
 npm run lint
 npm run format:check
+npm run storybook        # http://localhost:6006
+npm run build:storybook  # storybook-static/ に静的ビルド
 ```
 
 利用側のリポジトリで変更中の内容を確認するには、利用側で `npm install ../bicpema-lib --no-save` を実行します。
@@ -36,7 +42,14 @@ npm run format:check
 
 1. `npm run new:component` でひな形（`src/components/<name>.ts` と `test/components/<name>.test.js`）を生成します。
 1. 実装とtestを書き、公開する関数・クラス・メソッドにTSDocを付けます。
+1. `stories/<name>.stories.js` にstoryを追加します（下記「storyの追加」を参照）。
 1. `main` へのマージ後、`package.json` の `version` に合わせたタグ（`vX.Y.Z`）を作成します。
-1. 利用側のリポジトリで参照するタグを更新します。storyは [bicpema-components](https://github.com/Bicpema/bicpema-components) に追加します。
+1. 利用側のリポジトリで参照するタグを更新します。
 
-公開名やパスを変更する場合は、利用側（bicpema・bicpema-components）の追従も行ってください。
+公開名やパスを変更する場合は、利用側（bicpema）の追従も行ってください。
+
+## storyの追加
+
+- storyは `stories/<name>.stories.js` に置きます。部品は利用側と同じく `@bicpema/lib/<path>.js`（例: `@bicpema/lib/components/arrow.js`）からimportします。
+- p5を使うstoryは、`stories/p5-decorator.js` の `createP5Story()` で作成します。
+- `<bicpema-*>` タグを使うUI部品のstoryは、`stories/<name>.html` を `?bicpema` 付きでimportします（ビルドと同じ処理でタグが展開されます）。

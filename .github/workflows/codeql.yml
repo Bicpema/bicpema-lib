@@ -6,6 +6,8 @@ name: コードのセキュリティ解析（CodeQL）
     paths:
       - "src/**"
       - "scripts/**"
+      - "stories/**"
+      - ".storybook/**"
       - ".github/workflows/codeql.yml"
   push:
     branches:
@@ -13,6 +15,8 @@ name: コードのセキュリティ解析（CodeQL）
     paths:
       - "src/**"
       - "scripts/**"
+      - "stories/**"
+      - ".storybook/**"
       - ".github/workflows/codeql.yml"
   schedule:
     - cron: "0 3 * * 1"

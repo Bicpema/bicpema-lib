@@ -9,12 +9,20 @@ updates:
       default-days: 7
     labels:
       - "依存関係"
-    # p5のメジャーバージョンはBicpema/bicpema本体に合わせて手動で更新する
+    # p5とchart.jsのメジャーバージョンはBicpema/bicpema本体に合わせて手動で更新する
     ignore:
       - dependency-name: "p5"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/p5"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "chart.js"
+        update-types: ["version-update:semver-major"]
+    # storybook本体と@storybook/*はバージョンを揃える必要があるため、1つのPRにまとめる
+    groups:
+      storybook:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
   - package-ecosystem: "github-actions"
     directories:
       - "/.github/workflows"

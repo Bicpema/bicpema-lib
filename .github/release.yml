@@ -1,0 +1,26 @@
+---
+changelog:
+  exclude:
+    labels:
+      - "not triaged"
+      - "リリース"
+  categories:
+    - title: "✨ 機能追加"
+      labels:
+        - "enhancement"
+    - title: "🐛 不具合修正"
+      labels:
+        - "bug"
+    - title: "📦 依存関係の更新"
+      labels:
+        - "依存関係"
+    - title: "🛠️ 開発環境改善"
+      labels:
+        - "開発環境改善"
+        - "github actions"
+    - title: "🔒 セキュリティ"
+      labels:
+        - "セキュリティ"
+    - title: "📌 その他"
+      labels:
+        - "*"

@@ -1,4 +1,4 @@
-import { initTabs } from "@bicpema/lib/bicpema-modal-controller.js";
+import { initTabs } from "@bicpema/lib/ui/tabs.js";
 
 export default {
   title: "UI/タブ",

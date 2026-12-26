@@ -8,7 +8,10 @@ import { VACUUM_PERMEABILITY } from "./constants.js";
  * @param radius - 距離 r (m)
  * @returns 磁束密度の大きさ (T)。r が0以下のとき Infinity
  */
-export function computeStraightCurrentField(current: number, radius: number) {
+export function computeStraightCurrentMagneticFluxDensity(
+  current: number,
+  radius: number
+) {
   if (!(radius > 0)) return Infinity;
   return (VACUUM_PERMEABILITY * Math.abs(current)) / (2 * Math.PI * radius);
 }

@@ -1,7 +1,7 @@
 import type p5 from "p5";
 import type { Chart, ChartConfiguration, ChartType } from "chart.js";
-import { createLazyImporter } from "../bicpema-lazy-import.js";
-import { getCanvasElement } from "../bicpema-dom.js";
+import { createLazyImporter } from "../utils/lazy-import.js";
+import { getCanvasElement } from "../utils/dom.js";
 import type { SimComponent } from "./sim-component.js";
 
 const loadChart = createLazyImporter(() =>

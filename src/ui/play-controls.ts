@@ -1,5 +1,5 @@
 /**
- * bicpema-controls-controller
+ * play-controls
  *
  * 再生・停止・リセットボタンのDOM要素へのバインディングを共通化するユーティリティ。
  * シミュレーションごとに再実装されがちだったaria-labelの付与とイベント登録を

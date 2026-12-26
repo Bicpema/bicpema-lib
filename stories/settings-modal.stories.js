@@ -1,4 +1,4 @@
-import { initModal } from "@bicpema/lib/bicpema-modal-controller.js";
+import { initModal } from "@bicpema/lib/ui/modal.js";
 import html from "./settings-modal.html?bicpema";
 import darkHtml from "./settings-modal-dark.html?bicpema";
 import darkWideHtml from "./settings-modal-dark-wide.html?bicpema";
@@ -17,9 +17,9 @@ function render(args, { id }, markup = html) {
   root.className = "relative h-[480px] w-full";
   queueMicrotask(() =>
     initModal({
-      openSelectors: `#${id}-root .settings-modal-open`,
+      openSelectors: `#${id}-root .js-settings-modal-open`,
       modalSelector: `#${id}-modal`,
-      closeSelectors: `#${id}-modal .modal-close`
+      closeSelectors: `#${id}-modal .js-modal-close`
     })
   );
   root.id = `${id}-root`;

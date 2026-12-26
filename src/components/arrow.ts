@@ -22,7 +22,7 @@ const MIN_ARROW_LENGTH = 2;
  * @param fromY - 始点のY座標
  * @param toX - 終点のX座標
  * @param toY - 終点のY座標
- * @param col - 矢印の色
+ * @param color - 矢印の色
  * @param style - 見た目のオプション
  */
 export function drawArrow(
@@ -31,7 +31,7 @@ export function drawArrow(
   fromY: number,
   toX: number,
   toY: number,
-  col: p5.Color,
+  color: p5.Color,
   { weight = 3, headSize = 12, headWidthDivisor = 2.2 }: ArrowStyle = {}
 ): void {
   const dx = toX - fromX;
@@ -39,9 +39,9 @@ export function drawArrow(
   if (Math.hypot(dx, dy) < MIN_ARROW_LENGTH) return;
 
   p.push();
-  p.stroke(col);
+  p.stroke(color);
   p.strokeWeight(weight);
-  p.fill(col);
+  p.fill(color);
   p.line(fromX, fromY, toX, toY);
 
   p.translate(toX, toY);
@@ -69,7 +69,7 @@ export interface ArrowLabelStyle extends ArrowStyle {
  * @param fromY - 始点のY座標
  * @param toX - 終点のX座標
  * @param toY - 終点のY座標
- * @param col - 矢印とラベルの色
+ * @param color - 矢印とラベルの色
  * @param label - 表示するテキスト
  * @param style - 見た目のオプション
  */
@@ -79,7 +79,7 @@ export function drawArrowWithLabel(
   fromY: number,
   toX: number,
   toY: number,
-  col: p5.Color,
+  color: p5.Color,
   label: string,
   { labelFontSize = 16, labelOffset = 18, ...arrowStyle }: ArrowLabelStyle = {}
 ): void {
@@ -89,12 +89,12 @@ export function drawArrowWithLabel(
   if (len < MIN_ARROW_LENGTH) return;
 
   p.push();
-  drawArrow(p, fromX, fromY, toX, toY, col, arrowStyle);
+  drawArrow(p, fromX, fromY, toX, toY, color, arrowStyle);
 
   p.noStroke();
   p.textSize(labelFontSize);
   p.textAlign(p.CENTER, p.CENTER);
-  p.fill(col);
+  p.fill(color);
   p.text(
     label,
     (fromX + toX) / 2 + (-dy / len) * labelOffset,

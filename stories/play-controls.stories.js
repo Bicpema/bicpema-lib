@@ -2,7 +2,7 @@ import {
   bindResetControl,
   bindStartStopControls,
   bindToggleControls
-} from "@bicpema/lib/bicpema-controls-controller.js";
+} from "@bicpema/lib/ui/play-controls.js";
 
 /**
  * コンテナ内の要素をp.select()相当で取得するスタブを返す。

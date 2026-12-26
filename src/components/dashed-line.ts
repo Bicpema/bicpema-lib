@@ -17,24 +17,24 @@ const MIN_DASHED_LENGTH = 1;
  * 始点から終点まで点線を描画する。長さが極端に短い場合は何も描画しない。
  * 描画状態（stroke/strokeWeight）は`push()`/`pop()`で閉じており、呼び出し側へ副作用を残さない。
  * @param p - p5インスタンス
- * @param x1 - 始点のX座標
- * @param y1 - 始点のY座標
- * @param x2 - 終点のX座標
- * @param y2 - 終点のY座標
- * @param col - 線の色
+ * @param fromX - 始点のX座標
+ * @param fromY - 始点のY座標
+ * @param toX - 終点のX座標
+ * @param toY - 終点のY座標
+ * @param color - 線の色
  * @param style - 見た目のオプション
  */
 export function drawDashedLine(
   p: p5,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  col: p5.Color,
+  fromX: number,
+  fromY: number,
+  toX: number,
+  toY: number,
+  color: p5.Color,
   { weight = 1.5, dashLength = 8, gapLength = 6 }: DashedLineStyle = {}
 ): void {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
+  const dx = toX - fromX;
+  const dy = toY - fromY;
   const len = Math.hypot(dx, dy);
   if (len < MIN_DASHED_LENGTH) return;
 
@@ -43,16 +43,16 @@ export function drawDashedLine(
   let d = 0;
   let drawing = true;
   p.push();
-  p.stroke(col);
+  p.stroke(color);
   p.strokeWeight(weight);
   while (d < len) {
     const segLen = Math.min(drawing ? dashLength : gapLength, len - d);
     if (drawing) {
       p.line(
-        x1 + ux * d,
-        y1 + uy * d,
-        x1 + ux * (d + segLen),
-        y1 + uy * (d + segLen)
+        fromX + ux * d,
+        fromY + uy * d,
+        fromX + ux * (d + segLen),
+        fromY + uy * (d + segLen)
       );
     }
     d += segLen;

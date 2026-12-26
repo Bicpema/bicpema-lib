@@ -1,14 +1,14 @@
 import { describe, it, expect } from "vitest";
 import {
-  expandBicpemaComponents,
+  expandUiTags,
   parseAttributes,
   renderIcon,
   renderLoadingSpinner,
   renderNavBar,
   renderSettingsButton,
   renderSettingsModal,
-  bicpemaComponentsPlugin
-} from "../../src/vite/bicpemaComponents.js";
+  uiTagsPlugin
+} from "../../src/vite/ui-tags.js";
 
 /**
  * 文字列をHTMLとして解釈できる最小限の形に整えるため、テスト用のページを組み立てる。
@@ -96,11 +96,9 @@ describe("renderNavBar", () => {
   });
 });
 
-describe("expandBicpemaComponents", () => {
+describe("expandUiTags", () => {
   it("<bicpema-nav-bar>を<title>をタイトルにしたナビバーへ展開する", () => {
-    const html = expandBicpemaComponents(
-      page("<bicpema-nav-bar></bicpema-nav-bar>")
-    );
+    const html = expandUiTags(page("<bicpema-nav-bar></bicpema-nav-bar>"));
 
     expect(html).toContain('id="navBar"');
     expect(html).toContain(renderNavBar({ title: "振り子の実験" }));
@@ -108,10 +106,9 @@ describe("expandBicpemaComponents", () => {
   });
 
   it("<bicpema-nav-bar>の戻るボタンにbackHrefを設定する", () => {
-    const html = expandBicpemaComponents(
-      page("<bicpema-nav-bar></bicpema-nav-bar>"),
-      { backHref: "/post/a/" }
-    );
+    const html = expandUiTags(page("<bicpema-nav-bar></bicpema-nav-bar>"), {
+      backHref: "/post/a/"
+    });
 
     expect(html).toContain(
       renderNavBar({ title: "振り子の実験", backHref: "/post/a/" })
@@ -119,7 +116,7 @@ describe("expandBicpemaComponents", () => {
   });
 
   it("<bicpema-nav-bar>のtitle属性を<title>より優先する", () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page('<bicpema-nav-bar title="短いタイトル"></bicpema-nav-bar>')
     );
 
@@ -127,7 +124,7 @@ describe("expandBicpemaComponents", () => {
   });
 
   it("<bicpema-loading-spinner>をローディングスピナーへ展開する", () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page("<bicpema-loading-spinner></bicpema-loading-spinner>")
     );
 
@@ -136,7 +133,7 @@ describe("expandBicpemaComponents", () => {
   });
 
   it("<bicpema-settings-button>を.settings-modal-openを持つボタンへ展開する", () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page(
         '<bicpema-settings-button id="toggleModal" class="absolute bottom-0 m-3"></bicpema-settings-button>'
       )
@@ -149,13 +146,13 @@ describe("expandBicpemaComponents", () => {
       })
     );
     expect(html).toContain(
-      'class="settings-modal-open btn-settings-modal-open"'
+      'class="js-settings-modal-open btn-settings-modal-open"'
     );
     expect(html).toContain('id="toggleModal"');
   });
 
   it("<bicpema-settings-modal>の中身を設定モーダルの外枠に差し込む", () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page(
         '<bicpema-settings-modal id="myModal" title="設定">\n<input id="massInput" />\n</bicpema-settings-modal>'
       )
@@ -175,7 +172,7 @@ describe("expandBicpemaComponents", () => {
   });
 
   it("<bicpema-settings-modal>の属性を省略した場合は既定のid・見出しを使う", () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page("<bicpema-settings-modal></bicpema-settings-modal>")
     );
 
@@ -184,7 +181,7 @@ describe("expandBicpemaComponents", () => {
   });
 
   it('<bicpema-settings-modal variant="dark">を背景を暗くしない暗色パネルへ展開する', () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page(
         '<bicpema-settings-modal id="settingsModal" variant="dark" panel-class="w-[340px]"><input /></bicpema-settings-modal>'
       )
@@ -201,7 +198,7 @@ describe("expandBicpemaComponents", () => {
     expect(html).toContain(
       '<div class="modal-panel max-h-[85vh] overflow-y-auto w-[340px]">'
     );
-    expect(html).toContain('class="modal-close modal-close-solid mt-2"');
+    expect(html).toContain('class="js-modal-close modal-close-solid mt-2"');
     expect(html).not.toContain("bg-black/50");
     expect(html).not.toContain("modal-close-icon");
   });
@@ -219,14 +216,14 @@ describe("expandBicpemaComponents", () => {
 
   it("未知のvariantはエラーにする", () => {
     expect(() =>
-      expandBicpemaComponents(
+      expandUiTags(
         page('<bicpema-settings-modal variant="blue"></bicpema-settings-modal>')
       )
     ).toThrow("blue");
   });
 
   it("設定モーダルの中身に含まれるHTMLコメントは保持したまま展開する", () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page(
         "<bicpema-settings-modal><!-- 質量 --><input /></bicpema-settings-modal>"
       )
@@ -237,7 +234,7 @@ describe("expandBicpemaComponents", () => {
   });
 
   it("<bicpema-icon>をSVGアイコンへ展開する", () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page(
         '<button>撮影<bicpema-icon name="camera" size="20" class="pb-1"></bicpema-icon></button>'
       )
@@ -250,7 +247,7 @@ describe("expandBicpemaComponents", () => {
   });
 
   it("設定モーダルの中身に含まれる<bicpema-icon>も展開する", () => {
-    const html = expandBicpemaComponents(
+    const html = expandUiTags(
       page(
         '<bicpema-settings-modal>\n<button><bicpema-icon\n  name="plus-circle"\n  size="20"\n></bicpema-icon>追加</button>\n</bicpema-settings-modal>'
       )
@@ -266,22 +263,22 @@ describe("expandBicpemaComponents", () => {
   it("HTMLコメント内のタグは展開しない", () => {
     const body =
       "<!-- <bicpema-settings-button></bicpema-settings-button> --><!-- <bicpema-*> -->";
-    expect(expandBicpemaComponents(page(body))).toBe(page(body));
+    expect(expandUiTags(page(body))).toBe(page(body));
   });
 
   it("<bicpema-*>タグがなければHTMLを変更しない", () => {
     const html = page('<div id="p5Canvas"></div>');
-    expect(expandBicpemaComponents(html)).toBe(html);
+    expect(expandUiTags(html)).toBe(html);
   });
 
   it("未知のタグ名はエラーにする", () => {
     expect(() =>
-      expandBicpemaComponents(page("<bicpema-navbar></bicpema-navbar>"))
+      expandUiTags(page("<bicpema-navbar></bicpema-navbar>"))
     ).toThrow("<bicpema-navbar>");
   });
 
   it("閉じタグがないタグはエラーにする", () => {
-    expect(() => expandBicpemaComponents(page("<bicpema-nav-bar />"))).toThrow(
+    expect(() => expandUiTags(page("<bicpema-nav-bar />"))).toThrow(
       "<bicpema-nav-bar"
     );
   });
@@ -291,16 +288,16 @@ describe("expandBicpemaComponents", () => {
   });
 });
 
-describe("expandBicpemaComponentsのコメントの扱い", () => {
+describe("expandUiTagsのコメントの扱い", () => {
   it("複数のコメント内のタグは展開せず、閉じられていないコメントはそのまま残す", () => {
     const body =
       "<!-- <bicpema-a></bicpema-a> --><p></p><!-- <bicpema-b></bicpema-b> --><!-- 未完";
 
-    expect(expandBicpemaComponents(page(body))).toBe(page(body));
+    expect(expandUiTags(page(body))).toBe(page(body));
   });
 });
 
-describe("bicpemaComponentsPlugin", () => {
+describe("uiTagsPlugin", () => {
   /**
    * プラグインのtransformIndexHtmlを呼び出す。
    * @param {import("vite").Plugin} plugin
@@ -315,7 +312,7 @@ describe("bicpemaComponentsPlugin", () => {
 
   it("resolveBackHrefの戻り値を戻るボタンの遷移先にする", () => {
     const html = transform(
-      bicpemaComponentsPlugin({
+      uiTagsPlugin({
         resolveBackHref: (filename) =>
           filename?.endsWith("sim-a/index.html") ? "/post/a/" : "/"
       })
@@ -325,7 +322,7 @@ describe("bicpemaComponentsPlugin", () => {
   });
 
   it("resolveBackHrefを省略した場合はトップページへ戻る", () => {
-    expect(transform(bicpemaComponentsPlugin())).toContain(
+    expect(transform(uiTagsPlugin())).toContain(
       'aria-label="トップページへ戻る"'
     );
   });

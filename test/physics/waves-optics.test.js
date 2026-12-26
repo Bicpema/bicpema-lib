@@ -4,8 +4,8 @@ import * as o from "../../src/physics/optics.js";
 
 describe("waves", () => {
   it("進行波・定常波", () => {
-    expect(w.computeTravelingWave(2, 4, 8, 0, 0)).toBeCloseTo(0);
-    expect(w.computeTravelingWave(2, 4, 8, 0, 1)).toBeCloseTo(2);
+    expect(w.computeSineWaveByPeriod(2, 4, 8, 0, 0)).toBeCloseTo(0);
+    expect(w.computeSineWaveByPeriod(2, 4, 8, 0, 1)).toBeCloseTo(2);
     expect(w.computeStandingWave(1, 4, 8, 0, 0)).toBeCloseTo(0);
     expect(w.computeStandingWave(1, 4, 8, 2, 0)).toBeCloseTo(2);
   });
@@ -13,11 +13,11 @@ describe("waves", () => {
   it("角波数表記の正弦波（進行方向）と波面", () => {
     const k = Math.PI / 2;
     const omega = Math.PI;
-    expect(w.computeSineWave(2, k, 1, omega, 0)).toBeCloseTo(2);
-    expect(w.computeSineWave(2, k, 1, omega, 0.5, 1)).toBeCloseTo(
+    expect(w.computeSineWaveByAngular(2, k, 1, omega, 0)).toBeCloseTo(2);
+    expect(w.computeSineWaveByAngular(2, k, 1, omega, 0.5, 1)).toBeCloseTo(
       2 * Math.sin(k - omega * 0.5)
     );
-    expect(w.computeSineWave(2, k, 1, omega, 0.5, -1)).toBeCloseTo(
+    expect(w.computeSineWaveByAngular(2, k, 1, omega, 0.5, -1)).toBeCloseTo(
       2 * Math.sin(k + omega * 0.5)
     );
     expect(w.computeWaveFrontDistance(2, 3, 10)).toBe(6);

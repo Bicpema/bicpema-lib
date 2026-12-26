@@ -107,7 +107,7 @@ export function renderNavBar({ title, backHref = TOP_PAGE_PATH }) {
 
 /**
  * 初期化完了まで画面全体を覆うローディングスピナー（#loadingSpinner）。
- * 非表示にする処理はsrc/bicpema-loading-spinner.tsのhideLoadingSpinner()が担う。
+ * 非表示にする処理はsrc/ui/loading-spinner.tsのhideLoadingSpinner()が担う。
  * @returns {string}
  */
 export function renderLoadingSpinner() {
@@ -123,7 +123,7 @@ export function renderLoadingSpinner() {
 }
 
 /**
- * 設定モーダルを開くボタン。開閉はinitModal()の`.settings-modal-open`で行う。
+ * 設定モーダルを開くボタン。開閉はinitModal()の`.js-settings-modal-open`で行う。
  * @param {{ id?: string, positionClass?: string }} options
  *   id: ボタンに付与するid。positionClass: ラッパーの配置クラス（未指定時は右上）
  * @returns {string}
@@ -136,7 +136,7 @@ export function renderSettingsButton({
   return `<div class="${escapeAttribute(positionClass)}">
         <button
           type="button"${idAttribute}
-          class="settings-modal-open btn-settings-modal-open"
+          class="js-settings-modal-open btn-settings-modal-open"
           aria-label="${DEFAULT_SETTINGS_LABEL}"
         >
           ⚙ 設定
@@ -147,7 +147,7 @@ export function renderSettingsButton({
 /**
  * 設定モーダルの外枠（オーバーレイ・見出し・閉じるボタン）。
  * 設定項目はシミュレーション固有のため、bodyHtmlとして差し込む。
- * 開閉はinitModal()の`.modal-close`で行う。
+ * 開閉はinitModal()の`.js-modal-close`で行う。
  * @param {{
  *   id?: string,
  *   title?: string,
@@ -181,16 +181,16 @@ export function renderSettingsModal({
       ? `<div class="${["modal-panel max-h-[85vh] overflow-y-auto", widthClass].filter(Boolean).join(" ")}">
         <h1 class="mb-5 text-center text-lg font-semibold text-white" id="${escapeAttribute(labelId)}">${title}</h1>
         ${bodyHtml.trim()}
-        <button type="button" class="modal-close modal-close-solid mt-2">閉じる</button>
+        <button type="button" class="js-modal-close modal-close-solid mt-2">閉じる</button>
       </div>`
       : `<div class="max-h-[85vh] ${widthClass} overflow-y-auto rounded bg-white p-4 text-neutral-900">
         <div class="mb-3 flex items-center justify-between border-b border-neutral-200 pb-2">
           <h1 class="text-lg font-semibold" id="${escapeAttribute(labelId)}">${title}</h1>
-          <button type="button" class="modal-close modal-close-icon" aria-label="閉じる">&times;</button>
+          <button type="button" class="js-modal-close modal-close-icon" aria-label="閉じる">&times;</button>
         </div>
         ${bodyHtml.trim()}
         <div class="flex justify-end border-t border-neutral-200 pt-2">
-          <button type="button" class="modal-close modal-close-outline">閉じる</button>
+          <button type="button" class="js-modal-close modal-close-outline">閉じる</button>
         </div>
       </div>`;
   // 暗色パネルは設定を変えながらシミュレーションを見られるよう、背景を暗くしない
@@ -293,7 +293,7 @@ function maskComments(html) {
  *   backHref: ナビバーの戻るボタンの遷移先（既定はトップページ）
  * @returns {string}
  */
-export function expandBicpemaComponents(html, { backHref } = {}) {
+export function expandUiTags(html, { backHref } = {}) {
   const pageTitle = html.match(/<title>([^<]*)<\/title>/)?.[1].trim() ?? "";
 
   // コメントを一時的にプレースホルダーへ退避し、展開後に元へ戻す
@@ -317,7 +317,7 @@ function expandMasked(html, context) {
   const unexpandedTag = expanded.match(/<\/?bicpema-[\w-]+/);
   if (unexpandedTag) {
     throw new Error(
-      `共通コンポーネントを展開できませんでした（閉じタグの有無・属性の書式を確認してください）: ${unexpandedTag[0]}`
+      `UIタグを展開できませんでした（閉じタグの有無・属性の書式を確認してください）: ${unexpandedTag[0]}`
     );
   }
   return expanded;
@@ -397,7 +397,7 @@ function renderTag(name, attributesText, rawInnerHtml, context) {
         className: attributes.class
       });
     default:
-      throw new Error(`未知の共通コンポーネントです: <bicpema-${name}>`);
+      throw new Error(`未知のUIタグです: <bicpema-${name}>`);
   }
 }
 
@@ -408,13 +408,13 @@ function renderTag(name, attributesText, rawInnerHtml, context) {
  *   （既定はトップページ）
  * @returns {import("vite").Plugin}
  */
-export function bicpemaComponentsPlugin({ resolveBackHref } = {}) {
+export function uiTagsPlugin({ resolveBackHref } = {}) {
   return {
-    name: "bicpema-components",
+    name: "bicpema-ui-tags",
     transformIndexHtml: {
       order: "pre",
       handler: (html, ctx) =>
-        expandBicpemaComponents(html, {
+        expandUiTags(html, {
           backHref: resolveBackHref?.(ctx.filename)
         })
     }

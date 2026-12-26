@@ -1,4 +1,4 @@
-import { hideLoadingSpinner } from "@bicpema/lib/bicpema-loading-spinner.js";
+import { hideLoadingSpinner } from "@bicpema/lib/ui/loading-spinner.js";
 import html from "./loading-spinner.html?bicpema";
 
 export default {

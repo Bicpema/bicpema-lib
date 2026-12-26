@@ -26,10 +26,16 @@ describe("thermodynamics", () => {
 
 describe("electromagnetism", () => {
   it("直線電流の磁場", () => {
-    expect(e.computeStraightCurrentField(1, 1)).toBeCloseTo(2e-7, 10);
-    expect(e.computeStraightCurrentField(-1, 1)).toBeCloseTo(2e-7, 10);
-    expect(e.computeStraightCurrentField(0, 1)).toBe(0);
-    expect(e.computeStraightCurrentField(1, 0)).toBe(Infinity);
+    expect(e.computeStraightCurrentMagneticFluxDensity(1, 1)).toBeCloseTo(
+      2e-7,
+      10
+    );
+    expect(e.computeStraightCurrentMagneticFluxDensity(-1, 1)).toBeCloseTo(
+      2e-7,
+      10
+    );
+    expect(e.computeStraightCurrentMagneticFluxDensity(0, 1)).toBe(0);
+    expect(e.computeStraightCurrentMagneticFluxDensity(1, 0)).toBe(Infinity);
   });
 
   it("変圧器", () => {

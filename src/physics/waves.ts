@@ -8,7 +8,7 @@
  * @param x - 位置
  * @param t - 時刻
  */
-export function computeTravelingWave(
+export function computeSineWaveByPeriod(
   amplitude: number,
   period: number,
   wavelength: number,
@@ -94,7 +94,7 @@ export function computeOpenTubeWavelength(length: number, mode: number) {
  * @param t - 時刻
  * @param direction - 進行方向。1 で +x 方向、-1 で −x 方向
  */
-export function computeSineWave(
+export function computeSineWaveByAngular(
   amplitude: number,
   k: number,
   x: number,

@@ -18,7 +18,7 @@ class FakeChart {
   }
 }
 vi.mock("chart.js/auto", () => ({ default: FakeChart }));
-vi.mock("../../src/bicpema-dom.js", () => ({
+vi.mock("../../src/utils/dom.js", () => ({
   getCanvasElement: vi.fn((id) => (id === "missing" ? null : { id }))
 }));
 

@@ -15,7 +15,7 @@ export interface PlotBackgroundStyle {
 }
 
 /** 目盛りの値ラベルのオプション */
-export interface PlotTicksStyle {
+export interface PlotTicksOptions {
   /** X方向の目盛りの物理座標での間隔。省略時はX方向の値ラベルを描画しない */
   stepX?: number;
   /** Y方向の目盛りの物理座標での間隔。省略時はY方向の値ラベルを描画しない */
@@ -37,7 +37,7 @@ export interface PlotAxisLineStyle {
 }
 
 /** 軸タイトル・グラフタイトルのオプション */
-export interface PlotLabelsStyle {
+export interface PlotLabelsOptions {
   /** X軸タイトル（枠の下に描画） */
   xTitle?: string;
   /** Y軸タイトル（枠の左に縦書きで描画） */
@@ -75,7 +75,7 @@ export interface PlotLegendStyle {
 }
 
 /** drawPlotAreaのオプション */
-export interface PlotAreaStyle {
+export interface PlotAreaOptions {
   /** グラフ枠のピクセル範囲 */
   bounds: GridBounds;
   /** 背景矩形（省略時は既定の見た目で描画。`false`で描画しない） */
@@ -91,9 +91,9 @@ export interface PlotAreaStyle {
   /** 原点を通る軸線（省略時は描画しない） */
   axisLine?: PlotAxisLineStyle;
   /** 目盛りの値ラベル（省略時は描画しない） */
-  ticks?: PlotTicksStyle;
+  ticks?: PlotTicksOptions;
   /** 軸タイトル・グラフタイトル（省略時は描画しない） */
-  labels?: PlotLabelsStyle;
+  labels?: PlotLabelsOptions;
   /** 凡例（`series`の`label`を持つ系列を表示。省略時は描画しない） */
   legend?: PlotLegendStyle;
 }
@@ -135,48 +135,48 @@ export function drawPolyline(
  * 描画状態は`push()`/`pop()`で閉じており、呼び出し側へ副作用を残さない。
  * @param p - p5インスタンス
  * @param cs - 原点とスケールを持つ座標系
- * @param style - 描画範囲・データ・各要素のオプション
+ * @param options - 描画範囲・データ・各要素のオプション
  */
 export function drawPlotArea(
   p: p5,
   cs: CoordinateSystem,
-  style: PlotAreaStyle
+  options: PlotAreaOptions
 ): void {
-  const { left, top, right, bottom } = style.bounds;
+  const { left, top, right, bottom } = options.bounds;
 
   p.push();
-  if (style.background !== false) {
-    const bg = style.background ?? {};
+  if (options.background !== false) {
+    const bg = options.background ?? {};
     p.fill(bg.fill ?? p.color(250));
     p.stroke(bg.stroke ?? p.color(180));
     p.strokeWeight(bg.weight ?? 1.5);
     p.rect(left, top, right - left, bottom - top, bg.radius ?? 8);
   }
 
-  if (style.gridStepX !== undefined || style.gridStepY !== undefined) {
+  if (options.gridStepX !== undefined || options.gridStepY !== undefined) {
     drawGrid(p, cs, {
-      stepX: style.gridStepX,
-      stepY: style.gridStepY,
-      color: style.gridColor,
-      bounds: style.bounds
+      stepX: options.gridStepX,
+      stepY: options.gridStepY,
+      color: options.gridColor,
+      bounds: options.bounds
     });
   }
 
-  for (const s of style.series ?? []) {
+  for (const s of options.series ?? []) {
     drawPolyline(p, cs, s.points, s.color, s.weight);
   }
 
-  if (style.axisLine) {
-    p.stroke(style.axisLine.color ?? p.color(100));
-    p.strokeWeight(style.axisLine.weight ?? 1.5);
+  if (options.axisLine) {
+    p.stroke(options.axisLine.color ?? p.color(100));
+    p.strokeWeight(options.axisLine.weight ?? 1.5);
     p.line(left, cs.originY, right, cs.originY);
     p.line(cs.originX, top, cs.originX, bottom);
   }
 
-  if (style.ticks) drawTickLabels(p, cs, style.bounds, style.ticks);
-  if (style.labels) drawPlotLabels(p, style.bounds, style.labels);
-  if (style.legend) {
-    drawLegend(p, style.bounds, style.series ?? [], style.legend);
+  if (options.ticks) drawTickLabels(p, cs, options.bounds, options.ticks);
+  if (options.labels) drawPlotLabels(p, options.bounds, options.labels);
+  if (options.legend) {
+    drawLegend(p, options.bounds, options.series ?? [], options.legend);
   }
   p.pop();
 }
@@ -193,7 +193,7 @@ function drawTickLabels(
   p: p5,
   cs: CoordinateSystem,
   bounds: GridBounds,
-  ticks: PlotTicksStyle
+  ticks: PlotTicksOptions
 ): void {
   const { format = String, fontSize = 13, color } = ticks;
   p.noStroke();
@@ -222,7 +222,7 @@ function drawTickLabels(
 function drawPlotLabels(
   p: p5,
   bounds: GridBounds,
-  labels: PlotLabelsStyle
+  labels: PlotLabelsOptions
 ): void {
   const { axisFontSize = 14, titleFontSize = 16, color } = labels;
   const midX = (bounds.left + bounds.right) / 2;

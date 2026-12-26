@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { drawWebglText } from "../../src/webgl-text.js";
+import { drawWebglText } from "../../src/components/webgl-text.js";
 
 /** @returns {any} 2D p5.Graphicsのモック */
 function createMockGraphics() {

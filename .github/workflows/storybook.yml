@@ -5,10 +5,14 @@ name: Storybookのビルドと公開
   push:
     branches:
       - main
+    # 公開ページは利用側が参照する正式版に合わせるため、デプロイは正式版のタグのみで行う
+    tags:
+      - "v*.*.*"
+      - "!v*.*.*-Beta*"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # mainでのデプロイは中断せず、PRのみ古い実行を打ち切る
+  # デプロイは中断せず、PRのみ古い実行を打ち切る
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: {}
@@ -34,13 +38,13 @@ jobs:
         run: npm run build:storybook
 
       - name: GitHub Pages用の成果物のアップロード
-        if: github.event_name == 'push'
+        if: github.ref_type == 'tag'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: storybook-static
 
   deploy:
-    if: github.event_name == 'push'
+    if: github.ref_type == 'tag'
     needs: build-storybook
     permissions:
       pages: write

@@ -4,7 +4,7 @@
 
 部品の表示を確認するStorybookも本リポジトリで管理します。
 
-公開URL: <https://bicpema.github.io/bicpema-lib/>（`main` へのpushで自動更新されます）
+公開URL: <https://bicpema.github.io/bicpema-lib/>（正式版のタグ `vX.Y.Z` のpushで更新されます。`main` へのマージやBeta版のタグでは更新されません）
 
 ## 利用方法
 

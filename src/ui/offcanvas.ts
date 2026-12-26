@@ -1,3 +1,5 @@
+import { addClickListeners, closeOnEscape } from "../utils/events.js";
+
 interface InitOffcanvasOptions {
   /** 開く要素のCSSセレクタ（複数要素にマッチしてよい） */
   openSelectors: string;
@@ -45,13 +47,7 @@ export function initOffcanvas({
 
   syncOpenState(panel.classList.contains("is-open"));
 
-  toggles.forEach((el) => {
-    el.addEventListener("click", open);
-  });
-  document.querySelectorAll(closeSelectors).forEach((el) => {
-    el.addEventListener("click", close);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && panel.classList.contains("is-open")) close();
-  });
+  addClickListeners(toggles, open);
+  addClickListeners(document.querySelectorAll(closeSelectors), close);
+  closeOnEscape(() => panel.classList.contains("is-open"), close);
 }

@@ -86,6 +86,74 @@ export interface ChartLineOptions {
 }
 
 /**
+ * 軸1本分のChart.jsの設定を生成する。
+ * @param axis - 軸設定
+ * @returns `scales` の1要素
+ */
+function buildScale(axis: ChartLineAxis): object {
+  return {
+    type: "linear",
+    min: axis.min ?? 0,
+    max: axis.max,
+    ...(axis.position ? { position: axis.position } : {}),
+    title: {
+      display: true,
+      text: axis.title,
+      font: { size: axis.titleFontSize ?? 12 },
+      ...(axis.color ? { color: axis.color } : {})
+    },
+    ticks: { font: { size: axis.tickFontSize ?? 11 } },
+    ...(axis.hideGrid ? { grid: { drawOnChartArea: false } } : {})
+  };
+}
+
+/**
+ * データセット1件分のChart.jsの設定を生成する。
+ * @param d - データセット設定
+ * @returns `data.datasets` の1要素
+ */
+function buildDataset(d: ChartLineDataset): object {
+  return {
+    label: d.label,
+    data: d.data,
+    showLine: true,
+    pointRadius: d.pointRadius ?? 2,
+    pointBackgroundColor: d.color,
+    borderColor: d.color,
+    borderWidth: 2,
+    fill: d.fillColor !== undefined,
+    ...(d.fillColor !== undefined ? { backgroundColor: d.fillColor } : {}),
+    ...(d.borderDash ? { borderDash: d.borderDash } : {}),
+    ...(d.tension !== undefined ? { tension: d.tension } : {}),
+    ...(d.yAxisID ? { yAxisID: d.yAxisID } : {})
+  };
+}
+
+/**
+ * タイトルと凡例のプラグイン設定を生成する。
+ * @param options - ChartLineの設定
+ * @returns `options.plugins`
+ */
+function buildPlugins({
+  title,
+  titleFontSize,
+  showLegend,
+  legendFontSize
+}: ChartLineOptions): object {
+  return {
+    title: {
+      display: !!title,
+      text: title ?? "",
+      font: { size: titleFontSize ?? 14 }
+    },
+    legend: {
+      display: !!showLegend,
+      ...(legendFontSize ? { labels: { font: { size: legendFontSize } } } : {})
+    }
+  };
+}
+
+/**
  * Chart.jsの折れ線・散布図を扱う部品。
  * `update()` は `destroy()` せず、`data` と `scales.*.max` のみ更新して `chart.update("none")` を呼ぶ。
  * Chart.jsは遅延読み込みし、読み込み完了までの `update()` は読み込み待ちになる。
@@ -110,17 +178,9 @@ export class ChartLine implements SimComponent {
       this.loadAndCreate();
       return;
     }
-    const chart = this.chart;
-    this.options.datasets.forEach((d, i) => {
-      chart.data.datasets[i].data = d.data;
-    });
-    for (const axis of this.options.axes) {
-      const scale = chart.options.scales?.[axis.id];
-      if (scale && axis.maxRatio !== undefined) {
-        scale.max = this.computeMax(axis);
-      }
-    }
-    chart.update("none");
+    this.applyToChart(this.chart, (axis) =>
+      axis.maxRatio === undefined ? undefined : this.computeMax(axis)
+    );
   }
 
   /**
@@ -141,16 +201,8 @@ export class ChartLine implements SimComponent {
   /** データ配列を空にし、軸の最大値を初期値へ戻して再描画する */
   reset(): void {
     for (const d of this.options.datasets) d.data.length = 0;
-    const chart = this.chart;
-    if (!chart) return;
-    this.options.datasets.forEach((d, i) => {
-      chart.data.datasets[i].data = d.data;
-    });
-    for (const axis of this.options.axes) {
-      const scale = chart.options.scales?.[axis.id];
-      if (scale) scale.max = axis.max;
-    }
-    chart.update("none");
+    if (!this.chart) return;
+    this.applyToChart(this.chart, (axis) => axis.max);
   }
 
   /** Chart.jsのインスタンスを破棄する。呼んだ後は再利用しない */
@@ -183,6 +235,26 @@ export class ChartLine implements SimComponent {
   }
 
   /**
+   * データと軸の最大値をChart.jsへ再設定して再描画する。
+   * @param chart - 反映先のChart.jsインスタンス
+   * @param getMax - 軸の新しい最大値を返す関数（`undefined`なら変更しない）
+   */
+  private applyToChart(
+    chart: Chart,
+    getMax: (axis: ChartLineAxis) => number | undefined
+  ): void {
+    this.options.datasets.forEach((d, i) => {
+      chart.data.datasets[i].data = d.data;
+    });
+    for (const axis of this.options.axes) {
+      const scale = chart.options.scales?.[axis.id];
+      const max = getMax(axis);
+      if (scale && max !== undefined) scale.max = max;
+    }
+    chart.update("none");
+  }
+
+  /**
    * 実データの最大値から軸の最大値を求める。
    * @param axis - 軸設定
    * @returns 実データの最大値 × 倍率（下限は `minMax`、小数1桁に丸める）
@@ -201,67 +273,15 @@ export class ChartLine implements SimComponent {
 
   /** @returns Chart.jsの生成時に渡す設定 */
   private buildConfig(): ChartConfiguration {
-    const {
-      axes,
-      datasets,
-      title,
-      showLegend,
-      type,
-      titleFontSize,
-      legendFontSize
-    } = this.options;
-    const scales: Record<string, object> = {};
-    for (const axis of axes) {
-      scales[axis.id] = {
-        type: "linear",
-        min: axis.min ?? 0,
-        max: axis.max,
-        ...(axis.position ? { position: axis.position } : {}),
-        title: {
-          display: true,
-          text: axis.title,
-          font: { size: axis.titleFontSize ?? 12 },
-          ...(axis.color ? { color: axis.color } : {})
-        },
-        ticks: { font: { size: axis.tickFontSize ?? 11 } },
-        ...(axis.hideGrid ? { grid: { drawOnChartArea: false } } : {})
-      };
-    }
+    const { axes, datasets, type } = this.options;
     return {
       type: type ?? "scatter",
-      data: {
-        datasets: datasets.map((d) => ({
-          label: d.label,
-          data: d.data,
-          showLine: true,
-          pointRadius: d.pointRadius ?? 2,
-          pointBackgroundColor: d.color,
-          borderColor: d.color,
-          borderWidth: 2,
-          fill: d.fillColor !== undefined,
-          ...(d.fillColor !== undefined
-            ? { backgroundColor: d.fillColor }
-            : {}),
-          ...(d.borderDash ? { borderDash: d.borderDash } : {}),
-          ...(d.tension !== undefined ? { tension: d.tension } : {}),
-          ...(d.yAxisID ? { yAxisID: d.yAxisID } : {})
-        }))
-      },
+      data: { datasets: datasets.map(buildDataset) },
       options: {
-        plugins: {
-          title: {
-            display: !!title,
-            text: title ?? "",
-            font: { size: titleFontSize ?? 14 }
-          },
-          legend: {
-            display: !!showLegend,
-            ...(legendFontSize
-              ? { labels: { font: { size: legendFontSize } } }
-              : {})
-          }
-        },
-        scales,
+        plugins: buildPlugins(this.options),
+        scales: Object.fromEntries(
+          axes.map((axis) => [axis.id, buildScale(axis)])
+        ),
         animation: false,
         maintainAspectRatio: false
       }

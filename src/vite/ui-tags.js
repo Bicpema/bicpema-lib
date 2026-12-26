@@ -145,6 +145,39 @@ export function renderSettingsButton({
 }
 
 /**
+ * 設定モーダルの暗色パネル。
+ * @param {{ labelId: string, title: string, widthClass: string, bodyHtml: string }} options
+ *   labelId・widthClassはエスケープ済みの値を渡す
+ * @returns {string}
+ */
+function renderDarkPanel({ labelId, title, widthClass, bodyHtml }) {
+  return `<div class="${["modal-panel max-h-[85vh] overflow-y-auto", widthClass].filter(Boolean).join(" ")}">
+        <h1 class="mb-5 text-center text-lg font-semibold text-white" id="${labelId}">${title}</h1>
+        ${bodyHtml}
+        <button type="button" class="js-modal-close modal-close-solid mt-2">閉じる</button>
+      </div>`;
+}
+
+/**
+ * 設定モーダルの白背景パネル。
+ * @param {{ labelId: string, title: string, widthClass: string, bodyHtml: string }} options
+ *   labelId・widthClassはエスケープ済みの値を渡す
+ * @returns {string}
+ */
+function renderLightPanel({ labelId, title, widthClass, bodyHtml }) {
+  return `<div class="max-h-[85vh] ${widthClass} overflow-y-auto rounded bg-white p-4 text-neutral-900">
+        <div class="mb-3 flex items-center justify-between border-b border-neutral-200 pb-2">
+          <h1 class="text-lg font-semibold" id="${labelId}">${title}</h1>
+          <button type="button" class="js-modal-close modal-close-icon" aria-label="閉じる">&times;</button>
+        </div>
+        ${bodyHtml}
+        <div class="flex justify-end border-t border-neutral-200 pt-2">
+          <button type="button" class="js-modal-close modal-close-outline">閉じる</button>
+        </div>
+      </div>`;
+}
+
+/**
  * 設定モーダルの外枠（オーバーレイ・見出し・閉じるボタン）。
  * 設定項目はシミュレーション固有のため、bodyHtmlとして差し込む。
  * 開閉はinitModal()の`.js-modal-close`で行う。
@@ -176,23 +209,13 @@ export function renderSettingsModal({
   const widthClass = escapeAttribute(
     panelClass ?? (variant === "dark" ? "" : DEFAULT_LIGHT_PANEL_WIDTH_CLASS)
   );
-  const panel =
-    variant === "dark"
-      ? `<div class="${["modal-panel max-h-[85vh] overflow-y-auto", widthClass].filter(Boolean).join(" ")}">
-        <h1 class="mb-5 text-center text-lg font-semibold text-white" id="${escapeAttribute(labelId)}">${title}</h1>
-        ${bodyHtml.trim()}
-        <button type="button" class="js-modal-close modal-close-solid mt-2">閉じる</button>
-      </div>`
-      : `<div class="max-h-[85vh] ${widthClass} overflow-y-auto rounded bg-white p-4 text-neutral-900">
-        <div class="mb-3 flex items-center justify-between border-b border-neutral-200 pb-2">
-          <h1 class="text-lg font-semibold" id="${escapeAttribute(labelId)}">${title}</h1>
-          <button type="button" class="js-modal-close modal-close-icon" aria-label="閉じる">&times;</button>
-        </div>
-        ${bodyHtml.trim()}
-        <div class="flex justify-end border-t border-neutral-200 pt-2">
-          <button type="button" class="js-modal-close modal-close-outline">閉じる</button>
-        </div>
-      </div>`;
+  const renderPanel = variant === "dark" ? renderDarkPanel : renderLightPanel;
+  const panel = renderPanel({
+    labelId: escapeAttribute(labelId),
+    title,
+    widthClass,
+    bodyHtml: bodyHtml.trim()
+  });
   // 暗色パネルは設定を変えながらシミュレーションを見られるよう、背景を暗くしない
   const overlayClass = variant === "dark" ? "" : " bg-black/50";
   return `<div

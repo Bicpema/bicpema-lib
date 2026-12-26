@@ -1,3 +1,5 @@
+import { addClickListeners } from "../utils/events.js";
+
 interface InitCollapseOptions {
   /** トグルする要素のCSSセレクタ（複数要素にマッチしてよい） */
   toggleSelectors: string;
@@ -30,10 +32,8 @@ export function initCollapse({
 
   syncExpandedState();
 
-  toggles.forEach((el) => {
-    el.addEventListener("click", () => {
-      target.classList.toggle("hidden");
-      syncExpandedState();
-    });
+  addClickListeners(toggles, () => {
+    target.classList.toggle("hidden");
+    syncExpandedState();
   });
 }

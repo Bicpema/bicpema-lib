@@ -1,5 +1,5 @@
 import type p5 from "p5";
-import { drawArrow } from "./arrow.js";
+import { drawArrow, type ArrowStyle } from "./arrow.js";
 import type { CoordinateSystem, Point } from "./coordinate-system.js";
 
 /** 軸の矢印先端のピクセル位置（省略した辺はキャンバスの端から`margin`内側） */
@@ -53,58 +53,61 @@ export interface AxesOptions {
 }
 
 /**
- * 座標系の原点を通るX軸・Y軸を矢印で描画する。
- * 軸の長さはピクセル位置（`extent`）で指定し、原点の位置は`CoordinateSystem`から取る。
- * `translate`済みの座標系で描画する場合は、その座標系の原点を渡す。
- * 描画状態（stroke/fill/textSize/textAlignなど）は`push()`/`pop()`で閉じており、呼び出し側へ副作用を残さない。
+ * X軸・Y軸の矢印を描画する。
  * @param p - p5インスタンス
- * @param cs - 軸の原点を決める座標系
- * @param options - ラベル・軸の範囲・見た目のオプション
+ * @param origin - 原点のピクセル位置
+ * @param ends - 矢印先端のピクセル位置
+ * @param color - 軸の色
+ * @param options - 描画する軸と矢印の見た目
  */
-export function drawAxes(
+function drawAxisArrows(
   p: p5,
-  cs: CoordinateSystem,
+  { x: ox, y: oy }: Point,
+  { right, left, top, bottom }: Required<AxesExtent>,
+  color: p5.Color,
+  {
+    showXAxis,
+    showYAxis,
+    bothDirections,
+    ...style
+  }: {
+    showXAxis: boolean;
+    showYAxis: boolean;
+    bothDirections: boolean;
+  } & ArrowStyle
+): void {
+  if (showXAxis) {
+    drawArrow(p, ox, oy, right, oy, color, style);
+    if (bothDirections) drawArrow(p, ox, oy, left, oy, color, style);
+  }
+  if (showYAxis) {
+    drawArrow(p, ox, oy, ox, top, color, style);
+    if (bothDirections) drawArrow(p, ox, oy, ox, bottom, color, style);
+  }
+}
+
+/**
+ * 軸ラベル（X・Y）と原点ラベルを描画する。
+ * @param p - p5インスタンス
+ * @param origin - 原点のピクセル位置
+ * @param ends - 矢印先端のピクセル位置（ラベルの既定位置に使う）
+ * @param options - ラベルの文字列と見た目
+ */
+function drawAxisLabels(
+  p: p5,
+  { x: ox, y: oy }: Point,
+  { right, top }: Required<AxesExtent>,
   {
     xLabel,
     yLabel,
     originLabel,
-    bothDirections = false,
-    showXAxis = true,
-    showYAxis = true,
-    extent = {},
-    margin = 10,
-    color,
-    weight = 2,
-    headSize = 10,
-    headWidthDivisor = 2,
     labelFontSize = 18,
     originLabelFontSize = 16,
     xLabelPosition,
     yLabelPosition,
     yLabelVertical = false
-  }: AxesOptions = {}
+  }: AxesOptions
 ): void {
-  const { originX: ox, originY: oy } = cs;
-  const right = extent.right ?? p.width - margin;
-  const left = extent.left ?? margin;
-  const top = extent.top ?? margin;
-  const bottom = extent.bottom ?? p.height - margin;
-  const style = { weight, headSize, headWidthDivisor };
-
-  p.push();
-  const axisColor = color ?? p.color(0);
-
-  if (showXAxis) {
-    drawArrow(p, ox, oy, right, oy, axisColor, style);
-    if (bothDirections) drawArrow(p, ox, oy, left, oy, axisColor, style);
-  }
-  if (showYAxis) {
-    drawArrow(p, ox, oy, ox, top, axisColor, style);
-    if (bothDirections) drawArrow(p, ox, oy, ox, bottom, axisColor, style);
-  }
-
-  p.noStroke();
-  p.fill(axisColor);
   p.textAlign(p.CENTER, p.CENTER);
 
   p.textSize(labelFontSize);
@@ -122,5 +125,53 @@ export function drawAxes(
     p.textSize(originLabelFontSize);
     p.text(originLabel, ox - 14, oy + 14);
   }
+}
+
+/**
+ * 座標系の原点を通るX軸・Y軸を矢印で描画する。
+ * 軸の長さはピクセル位置（`extent`）で指定し、原点の位置は`CoordinateSystem`から取る。
+ * `translate`済みの座標系で描画する場合は、その座標系の原点を渡す。
+ * 描画状態（stroke/fill/textSize/textAlignなど）は`push()`/`pop()`で閉じており、呼び出し側へ副作用を残さない。
+ * @param p - p5インスタンス
+ * @param cs - 軸の原点を決める座標系
+ * @param options - ラベル・軸の範囲・見た目のオプション
+ */
+export function drawAxes(
+  p: p5,
+  cs: CoordinateSystem,
+  options: AxesOptions = {}
+): void {
+  const {
+    bothDirections = false,
+    showXAxis = true,
+    showYAxis = true,
+    extent = {},
+    margin = 10,
+    color,
+    weight = 2,
+    headSize = 10,
+    headWidthDivisor = 2
+  } = options;
+  const origin = { x: cs.originX, y: cs.originY };
+  const ends = {
+    right: extent.right ?? p.width - margin,
+    left: extent.left ?? margin,
+    top: extent.top ?? margin,
+    bottom: extent.bottom ?? p.height - margin
+  };
+
+  p.push();
+  const axisColor = color ?? p.color(0);
+  drawAxisArrows(p, origin, ends, axisColor, {
+    showXAxis,
+    showYAxis,
+    bothDirections,
+    weight,
+    headSize,
+    headWidthDivisor
+  });
+  p.noStroke();
+  p.fill(axisColor);
+  drawAxisLabels(p, origin, ends, options);
   p.pop();
 }

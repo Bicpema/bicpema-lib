@@ -4,7 +4,7 @@ import {
   bindStartStopControls,
   bindToggleControls,
   bindResetControl
-} from "../../src/bicpema-controls-controller.js";
+} from "../../src/ui/play-controls.js";
 
 /** @returns {any} p.select()だけを持つp5インスタンスのモック */
 function createMockP() {

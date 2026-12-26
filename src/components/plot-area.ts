@@ -128,6 +128,42 @@ export function drawPolyline(
 }
 
 /**
+ * グラフ枠の背景矩形を描画する。
+ * @param p - p5インスタンス
+ * @param bounds - グラフ枠
+ * @param background - 背景のオプション
+ */
+function drawBackground(
+  p: p5,
+  { left, top, right, bottom }: GridBounds,
+  background: PlotBackgroundStyle
+): void {
+  p.fill(background.fill ?? p.color(250));
+  p.stroke(background.stroke ?? p.color(180));
+  p.strokeWeight(background.weight ?? 1.5);
+  p.rect(left, top, right - left, bottom - top, background.radius ?? 8);
+}
+
+/**
+ * 原点を通る軸線を描画する。
+ * @param p - p5インスタンス
+ * @param cs - 座標系
+ * @param bounds - グラフ枠
+ * @param axisLine - 軸線のオプション
+ */
+function drawAxisLine(
+  p: p5,
+  cs: CoordinateSystem,
+  { left, top, right, bottom }: GridBounds,
+  axisLine: PlotAxisLineStyle
+): void {
+  p.stroke(axisLine.color ?? p.color(100));
+  p.strokeWeight(axisLine.weight ?? 1.5);
+  p.line(left, cs.originY, right, cs.originY);
+  p.line(cs.originX, top, cs.originX, bottom);
+}
+
+/**
  * p5版グラフの共通部分を描画する。
  * 背景矩形 → グリッド → 折れ線 → 軸線 → 目盛りの値ラベル → 軸タイトル・グラフタイトル → 凡例の順に重ねる。
  * 座標変換は`CoordinateSystem`、グリッドは`drawGrid`を使う。矢印付きの軸は`drawAxes`を別に呼ぶ。
@@ -142,15 +178,9 @@ export function drawPlotArea(
   cs: CoordinateSystem,
   options: PlotAreaOptions
 ): void {
-  const { left, top, right, bottom } = options.bounds;
-
   p.push();
   if (options.background !== false) {
-    const bg = options.background ?? {};
-    p.fill(bg.fill ?? p.color(250));
-    p.stroke(bg.stroke ?? p.color(180));
-    p.strokeWeight(bg.weight ?? 1.5);
-    p.rect(left, top, right - left, bottom - top, bg.radius ?? 8);
+    drawBackground(p, options.bounds, options.background ?? {});
   }
 
   if (options.gridStepX !== undefined || options.gridStepY !== undefined) {
@@ -167,10 +197,7 @@ export function drawPlotArea(
   }
 
   if (options.axisLine) {
-    p.stroke(options.axisLine.color ?? p.color(100));
-    p.strokeWeight(options.axisLine.weight ?? 1.5);
-    p.line(left, cs.originY, right, cs.originY);
-    p.line(cs.originX, top, cs.originX, bottom);
+    drawAxisLine(p, cs, options.bounds, options.axisLine);
   }
 
   if (options.ticks) drawTickLabels(p, cs, options.bounds, options.ticks);

@@ -41,6 +41,26 @@ function bindClick(element: any, handler: () => void): void {
   element?.elt?.addEventListener("click", handler);
 }
 
+/**
+ * 操作ボタンを取得し、aria-labelの補完とclickハンドラの登録を行う。
+ * @param p - p5インスタンス
+ * @param selector - ボタンのCSSセレクタ
+ * @param label - aria-labelが未設定の場合に付ける値（省略時は付けない）
+ * @param handler - クリック時の処理
+ * @returns p.select()で取得したボタン要素
+ */
+function setupControl(
+  p: any,
+  selector: string,
+  label: string | undefined,
+  handler: () => void
+): any {
+  const element = p.select(selector);
+  if (label !== undefined) ensureAriaLabel(element, label);
+  bindClick(element, handler);
+  return element;
+}
+
 interface StartStopControlsOptions {
   /** 再生ボタンのCSSセレクタ */
   startSelector: string;
@@ -81,17 +101,24 @@ export function bindStartStopControls(
     resetAriaLabel
   }: StartStopControlsOptions
 ): { startButton: any; stopButton: any; resetButton: any } {
-  const startButton = p.select(startSelector);
-  const stopButton = p.select(stopSelector);
-  const resetButton = p.select(resetSelector);
-
-  ensureAriaLabel(startButton, startAriaLabel ?? DEFAULT_ARIA_LABELS.start);
-  ensureAriaLabel(stopButton, stopAriaLabel ?? DEFAULT_ARIA_LABELS.stop);
-  ensureAriaLabel(resetButton, resetAriaLabel ?? DEFAULT_ARIA_LABELS.reset);
-
-  bindClick(startButton, onStart);
-  bindClick(stopButton, onStop);
-  bindClick(resetButton, onReset);
+  const startButton = setupControl(
+    p,
+    startSelector,
+    startAriaLabel ?? DEFAULT_ARIA_LABELS.start,
+    onStart
+  );
+  const stopButton = setupControl(
+    p,
+    stopSelector,
+    stopAriaLabel ?? DEFAULT_ARIA_LABELS.stop,
+    onStop
+  );
+  const resetButton = setupControl(
+    p,
+    resetSelector,
+    resetAriaLabel ?? DEFAULT_ARIA_LABELS.reset,
+    onReset
+  );
 
   return { startButton, stopButton, resetButton };
 }
@@ -133,14 +160,18 @@ export function bindToggleControls(
     resetAriaLabel
   }: ToggleControlsOptions
 ): { toggleButton: any; resetButton: any } {
-  const toggleButton = p.select(toggleSelector);
-  const resetButton = p.select(resetSelector);
-
-  if (toggleAriaLabel) ensureAriaLabel(toggleButton, toggleAriaLabel);
-  ensureAriaLabel(resetButton, resetAriaLabel ?? DEFAULT_ARIA_LABELS.reset);
-
-  bindClick(toggleButton, onToggle);
-  bindClick(resetButton, onReset);
+  const toggleButton = setupControl(
+    p,
+    toggleSelector,
+    toggleAriaLabel || undefined,
+    onToggle
+  );
+  const resetButton = setupControl(
+    p,
+    resetSelector,
+    resetAriaLabel ?? DEFAULT_ARIA_LABELS.reset,
+    onReset
+  );
 
   return { toggleButton, resetButton };
 }
@@ -163,10 +194,12 @@ export function bindResetControl(
   p: any,
   { resetSelector, onReset, resetAriaLabel }: ResetControlOptions
 ): { resetButton: any } {
-  const resetButton = p.select(resetSelector);
-
-  ensureAriaLabel(resetButton, resetAriaLabel ?? DEFAULT_ARIA_LABELS.reset);
-  bindClick(resetButton, onReset);
+  const resetButton = setupControl(
+    p,
+    resetSelector,
+    resetAriaLabel ?? DEFAULT_ARIA_LABELS.reset,
+    onReset
+  );
 
   return { resetButton };
 }

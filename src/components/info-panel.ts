@@ -155,6 +155,107 @@ function drawValueCell(
 }
 
 /**
+ * 背景の影つきの白いカードを描画する。
+ * @param p - p5インスタンス
+ * @param layout - 配置結果
+ */
+function drawCard(p: p5, { x, y, width, height }: InfoPanelLayout) {
+  const s = INFO_PANEL_STYLE;
+  p.push();
+  const ctx = p.drawingContext as CanvasRenderingContext2D;
+  ctx.shadowColor = s.shadowColor;
+  ctx.shadowBlur = s.shadowBlur;
+  ctx.shadowOffsetY = s.shadowOffsetY;
+  p.fill(s.backgroundColor);
+  p.stroke(s.borderColor);
+  p.strokeWeight(1);
+  p.rect(x, y, width, height, s.radius);
+  p.pop();
+}
+
+/**
+ * 行の上の区切り線を描画する。
+ * @param p - p5インスタンス
+ * @param left - 左端のX座標
+ * @param right - 右端のX座標
+ * @param y - 線のY座標
+ */
+function drawDivider(p: p5, left: number, right: number, y: number) {
+  p.push();
+  p.stroke(INFO_PANEL_STYLE.dividerColor);
+  p.strokeWeight(1);
+  p.line(left, y, right, y);
+  p.pop();
+}
+
+/**
+ * 項目名を左揃えで描画する。
+ * @param p - p5インスタンス
+ * @param label - 項目名
+ * @param left - 左端のX座標
+ * @param centerY - 行の中心のY座標
+ * @param font - フォント
+ */
+function drawLabel(
+  p: p5,
+  label: string,
+  left: number,
+  centerY: number,
+  font: p5.Font | string | undefined
+) {
+  const s = INFO_PANEL_STYLE;
+  p.push();
+  p.noStroke();
+  p.textAlign(p.LEFT, p.CENTER);
+  if (font) p.textFont(font);
+  p.textSize(s.labelSize);
+  p.fill(s.mutedColor);
+  p.text(label, left, centerY);
+  p.pop();
+}
+
+/**
+ * 1行分（区切り線・項目名・数値と単位）を描画する。
+ * @param p - p5インスタンス
+ * @param row - 行
+ * @param top - 行の上端のY座標
+ * @param layout - 配置結果
+ * @param font - ラベル・単位のフォント
+ * @param hasDivider - 行の上に区切り線を引く場合は `true`
+ */
+function drawRow(
+  p: p5,
+  row: InfoPanelRow,
+  top: number,
+  { x, width, columns }: InfoPanelLayout,
+  font: p5.Font | string | undefined,
+  hasDivider: boolean
+) {
+  const s = INFO_PANEL_STYLE;
+  const left = x + s.paddingX;
+  const right = x + width - s.paddingX;
+  const firstUnitRight =
+    columns === 2 ? right - (s.valueWidth + s.unitGap + s.unitWidth) : right;
+  const centerY = top + s.rowHeight / 2;
+  const color = row.color ?? s.valueColor;
+
+  if (hasDivider) drawDivider(p, left, right, top);
+  drawLabel(p, row.label, left, centerY, font);
+  drawValueCell(p, row.value, row.unit, firstUnitRight, centerY, color, font);
+  if (row.secondValue !== undefined) {
+    drawValueCell(
+      p,
+      row.secondValue,
+      row.secondUnit,
+      right,
+      centerY,
+      color,
+      font
+    );
+  }
+}
+
+/**
  * 情報パネル（影つきの白いカードに「ラベル・数値・単位」の行を並べたもの）を描画する。
  * 数値は等幅フォントの太字で右揃えにし、値が変わっても桁がぶれないようにする。
  * 描画状態（fill/stroke/textSizeなど）は`push()`/`pop()`で閉じており、呼び出し側へ副作用を残さない。
@@ -168,70 +269,11 @@ export function drawInfoPanel(
   rows: InfoPanelRow[],
   options: InfoPanelOptions = {}
 ): InfoPanelLayout {
-  const s = INFO_PANEL_STYLE;
   const layout = layoutInfoPanel(rows, options);
-  const { x, y, width, height, rowTops, columns } = layout;
-  const left = x + s.paddingX;
-  const right = x + width - s.paddingX;
-  const secondUnitRight = right;
-  const firstUnitRight =
-    columns === 2 ? right - (s.valueWidth + s.unitGap + s.unitWidth) : right;
-
-  // 背景（影つきの白いカード）
-  p.push();
-  const ctx = p.drawingContext as CanvasRenderingContext2D;
-  ctx.shadowColor = s.shadowColor;
-  ctx.shadowBlur = s.shadowBlur;
-  ctx.shadowOffsetY = s.shadowOffsetY;
-  p.fill(s.backgroundColor);
-  p.stroke(s.borderColor);
-  p.strokeWeight(1);
-  p.rect(x, y, width, height, s.radius);
-  p.pop();
-
+  drawCard(p, layout);
   rows.forEach((row, i) => {
-    const top = rowTops[i];
-    const centerY = top + s.rowHeight / 2;
-
-    if (i > 0 && row.dividerAbove) {
-      p.push();
-      p.stroke(s.dividerColor);
-      p.strokeWeight(1);
-      p.line(left, top, right, top);
-      p.pop();
-    }
-
-    p.push();
-    p.noStroke();
-    p.textAlign(p.LEFT, p.CENTER);
-    if (options.font) p.textFont(options.font);
-    p.textSize(s.labelSize);
-    p.fill(s.mutedColor);
-    p.text(row.label, left, centerY);
-    p.pop();
-
-    const color = row.color ?? s.valueColor;
-    drawValueCell(
-      p,
-      row.value,
-      row.unit,
-      firstUnitRight,
-      centerY,
-      color,
-      options.font
-    );
-    if (row.secondValue !== undefined) {
-      drawValueCell(
-        p,
-        row.secondValue,
-        row.secondUnit,
-        secondUnitRight,
-        centerY,
-        color,
-        options.font
-      );
-    }
+    const hasDivider = i > 0 && !!row.dividerAbove;
+    drawRow(p, row, layout.rowTops[i], layout, options.font, hasDivider);
   });
-
   return layout;
 }

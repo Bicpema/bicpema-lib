@@ -202,3 +202,48 @@ describe("ChartLine", () => {
     expect(() => line.draw(/** @type {any} */ (p))).not.toThrow();
   });
 });
+
+describe("ChartLineの生成設定", () => {
+  it("省略可能な項目をすべて指定した設定", async () => {
+    chartInstances.length = 0;
+    const line = new ChartLine(
+      createOptions({
+        type: "line",
+        showLegend: true,
+        titleFontSize: 20,
+        legendFontSize: 9,
+        axes: [
+          {
+            id: "y1",
+            direction: "y",
+            title: "a",
+            color: "blue",
+            min: -1,
+            max: 2,
+            position: "right",
+            titleFontSize: 8,
+            tickFontSize: 7,
+            hideGrid: true
+          },
+          { id: "x", direction: "x", title: "b", max: 3 }
+        ],
+        datasets: [
+          {
+            label: "v",
+            color: "red",
+            data: [],
+            yAxisID: "y1",
+            pointRadius: 0,
+            borderDash: [4, 2],
+            fillColor: "pink",
+            tension: 0
+          },
+          { label: "w", color: "green", data: [] }
+        ]
+      })
+    );
+    line.update();
+    await flush();
+    expect(chartInstances[0].config).toMatchSnapshot();
+  });
+});

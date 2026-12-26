@@ -1,3 +1,5 @@
+import { addClickListeners, closeOnEscape } from "../utils/events.js";
+
 interface InitModalOptions {
   /** モーダルを開く要素のCSSセレクタ（複数要素にマッチしてよい） */
   openSelectors: string;
@@ -47,17 +49,11 @@ export function initModal({
 
   setModalVisibility(modal.classList.contains("hidden"));
 
-  document.querySelectorAll(openSelectors).forEach((el) => {
-    el.addEventListener("click", open);
-  });
-  document.querySelectorAll(closeSelectors).forEach((el) => {
-    el.addEventListener("click", close);
-  });
+  addClickListeners(document.querySelectorAll(openSelectors), open);
+  addClickListeners(document.querySelectorAll(closeSelectors), close);
   // モーダル背景（オーバーレイ部分）のクリックでも閉じる
   modal.addEventListener("click", (event) => {
     if (event.target === modal) close();
   });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.classList.contains("hidden")) close();
-  });
+  closeOnEscape(() => !modal.classList.contains("hidden"), close);
 }

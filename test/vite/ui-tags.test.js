@@ -327,3 +327,15 @@ describe("uiTagsPlugin", () => {
     );
   });
 });
+
+describe("renderSettingsModalの出力", () => {
+  it.each([
+    { variant: "light", panelClass: undefined },
+    { variant: "dark", panelClass: undefined },
+    { variant: "dark", panelClass: "w-[340px]" }
+  ])("$variant $panelClass", (options) => {
+    expect(
+      renderSettingsModal({ ...options, bodyHtml: " <p>body</p> " })
+    ).toMatchSnapshot();
+  });
+});

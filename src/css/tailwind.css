@@ -48,6 +48,13 @@
   .form-control {
     @apply block w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900;
   }
+  /* select・rangeは同じpaddingだと低くなるため、他の入力欄と高さ（38px）を揃える */
+  select.form-control {
+    @apply py-2;
+  }
+  input[type="range"].form-control {
+    @apply py-2.5;
+  }
 
   /*
    * 設定モーダル内のラベルの共通スタイル。

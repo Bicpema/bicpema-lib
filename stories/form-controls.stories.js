@@ -37,15 +37,6 @@ export const Default = {
     `)
 };
 
-/** 入力欄を小さくしたい場合は、`.form-control` に続けて `px-2 py-1 text-sm` を指定する。 */
-export const Compact = {
-  render: () =>
-    render(`
-      <label for="compact" class="form-label">振幅</label>
-      <input type="number" class="form-control px-2 py-1 text-sm" id="compact" value="3" />
-    `)
-};
-
 /** `disabled` の入力欄。 */
 export const Disabled = {
   render: () =>

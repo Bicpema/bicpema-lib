@@ -1,4 +1,4 @@
-import { drawWebglText } from "@bicpema/lib/webgl-text.js";
+import { drawWebglText } from "@bicpema/lib/components/webgl-text.js";
 import { createP5Story } from "./p5-decorator.js";
 
 export default {

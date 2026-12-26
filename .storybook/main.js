@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { mergeConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-import { expandBicpemaComponents } from "@bicpema/lib/vite-plugin";
+import { expandUiTags } from "@bicpema/lib/vite-plugin";
 
 /**
  * `?bicpema` を付けてimportしたHTMLの<bicpema-*>タグを、ビルド時に共通マークアップへ展開して文字列として返す。
@@ -14,7 +14,7 @@ function bicpemaHtmlPlugin() {
     name: "storybook-bicpema-html",
     transform(code, id) {
       if (!id.endsWith(suffix)) return null;
-      const html = expandBicpemaComponents(code);
+      const html = expandUiTags(code);
       return `export default ${JSON.stringify(html)};`;
     }
   };

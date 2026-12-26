@@ -1,4 +1,4 @@
-import { initCollapse } from "@bicpema/lib/bicpema-modal-controller.js";
+import { initCollapse } from "@bicpema/lib/ui/collapse.js";
 
 export default {
   title: "UI/開閉表示",

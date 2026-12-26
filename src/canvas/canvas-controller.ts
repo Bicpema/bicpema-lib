@@ -33,7 +33,7 @@ interface BicpemaCanvasControllerOptions {
  * 各シミュレーションから共通のユーティリティとしてimportして利用する。
  */
 export class BicpemaCanvasController {
-  fixed: boolean;
+  fixedAspectRatio: boolean;
   is3D: boolean;
   widthRatio: number;
   heightRatio: number;
@@ -54,7 +54,7 @@ export class BicpemaCanvasController {
     bottomBarSelector = null,
     heightMode = "aspect"
   }: BicpemaCanvasControllerOptions = {}) {
-    this.fixed = fixedAspectRatio;
+    this.fixedAspectRatio = fixedAspectRatio;
     this.is3D = is3D;
     this.widthRatio = widthRatio;
     this.heightRatio = heightRatio;
@@ -89,7 +89,7 @@ export class BicpemaCanvasController {
   }
 
   /**
-   * 利用可能領域を元に、fixed・heightModeの設定に応じたキャンバスサイズ（widthRatio・heightRatio適用前）を求める。
+   * 利用可能領域を元に、fixedAspectRatio・heightModeの設定に応じたキャンバスサイズ（widthRatio・heightRatio適用前）を求める。
    * @param p - p5インスタンス。
    */
   _getSize(p: any): { w: number; h: number } {
@@ -99,7 +99,7 @@ export class BicpemaCanvasController {
       return { w: availW, h: availH / 2 };
     }
 
-    if (!this.fixed) {
+    if (!this.fixedAspectRatio) {
       return { w: availW, h: availH };
     }
 
@@ -117,7 +117,7 @@ export class BicpemaCanvasController {
    * HTML要素で生成している#p5Canvasと#navBarを元にcanvasを生成する。
    * @param p - p5インスタンス。
    */
-  fullScreen(p: any): void {
+  createCanvas(p: any): void {
     p.pixelDensity(Math.min(p.displayDensity(), MAX_PIXEL_DENSITY));
     const P5_CANVAS = p.select("#p5Canvas");
     const { w, h } = this._getSize(p);
@@ -131,7 +131,7 @@ export class BicpemaCanvasController {
    * HTML要素で生成している#p5Canvasと#navBarを元にcanvasをリサイズする。
    * @param p - p5インスタンス。
    */
-  resizeScreen(p: any): void {
+  resizeCanvas(p: any): void {
     const { w, h } = this._getSize(p);
     p.resizeCanvas(w * this.widthRatio, h * this.heightRatio);
   }

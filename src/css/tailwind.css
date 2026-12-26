@@ -1,6 +1,6 @@
 @import "tailwindcss";
 /* 共通UIパーツ（<bicpema-*>タグ）のマークアップはビルド時に展開されるため、明示的に検出対象へ含める */
-@source "../vite/bicpemaComponents.js";
+@source "../vite/ui-tags.js";
 /* 利用側ではnode_modules内が自動検出されないため、部品のクラス名も検出対象にする */
 @source "../**/*.ts";
 
@@ -81,7 +81,7 @@
    * - .modal-close-solid  : 暗色モーダル（.modal-panel）フッターの全幅「閉じる」ボタン
    * - .modal-close-outline: 白背景モーダルフッターの枠線付き「閉じる」ボタン
    * - .modal-close-icon   : 白背景モーダルヘッダーの「×」アイコンボタン
-   * いずれもJS側でのクリック検知には`.modal-close`クラス（見た目を持たないフック用）を使う。
+   * いずれもJS側でのクリック検知には`.js-modal-close`クラス（見た目を持たないフック用）を使う。
    */
   .modal-close-solid {
     @apply w-full rounded bg-neutral-600 px-3 py-2 text-white hover:bg-neutral-500;

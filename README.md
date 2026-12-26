@@ -11,16 +11,16 @@
 npmのgit依存として、タグを指定してインストールします。
 
 ```bash
-npm install github:Bicpema/bicpema-lib#v0.1.0
+npm install github:Bicpema/bicpema-lib#v0.2.0
 ```
 
 `p5`・`chart.js`・`tailwindcss`・`vite` はpeerDependenciesです。
 
-| import先                    | 内容                                                                   |
-| --------------------------- | ---------------------------------------------------------------------- |
-| `@bicpema/lib/<path>.js`    | `src/<path>.ts`（例: `@bicpema/lib/components/arrow.js`）              |
-| `@bicpema/lib/tailwind.css` | 共通のスタイル                                                         |
-| `@bicpema/lib/vite-plugin`  | `<bicpema-*>`タグを展開するViteプラグイン（`bicpemaComponentsPlugin`） |
+| import先                    | 内容                                                        |
+| --------------------------- | ----------------------------------------------------------- |
+| `@bicpema/lib/<path>.js`    | `src/<path>.ts`（例: `@bicpema/lib/components/arrow.js`）   |
+| `@bicpema/lib/tailwind.css` | 共通のスタイル                                              |
+| `@bicpema/lib/vite-plugin`  | `<bicpema-*>`タグを展開するViteプラグイン（`uiTagsPlugin`） |
 
 ナビバーの戻るボタンの遷移先は、プラグインの `resolveBackHref` オプションで指定します（既定はトップページ）。
 

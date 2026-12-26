@@ -14,7 +14,7 @@ export interface GridBounds {
 }
 
 /** グリッドの見た目に関するオプション */
-export interface GridStyle {
+export interface GridOptions {
   /** X方向（縦線）の物理座標での間隔。省略時は縦線を描画しない */
   stepX?: number;
   /** Y方向（横線）の物理座標での間隔。省略時は横線を描画しない */
@@ -41,7 +41,7 @@ const DEFAULT_COLOR: [number, number, number] = [168, 206, 221];
 export function drawGrid(
   p: p5,
   cs: CoordinateSystem,
-  { stepX, stepY, color, weight = 1, bounds }: GridStyle = {}
+  { stepX, stepY, color, weight = 1, bounds }: GridOptions = {}
 ): void {
   const { left, top, right, bottom } = bounds ?? {
     left: 0,

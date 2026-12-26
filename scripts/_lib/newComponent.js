@@ -86,17 +86,17 @@ export interface ${toPascalCase(name)}Style {
  * @param p - p5インスタンス
  * @param x - 中心のX座標
  * @param y - 中心のY座標
- * @param col - 線の色
+ * @param color - 線の色
  * @param style - 見た目のオプション
  */
 export function ${fn}(
   p: p5,
   x: number,
   y: number,
-  col: p5.Color,
+  color: p5.Color,
   { weight = 2 }: ${toPascalCase(name)}Style = {}
 ): void {
-  p.stroke(col);
+  p.stroke(color);
   p.strokeWeight(weight);
   p.line(x - 10, y, x + 10, y);
 }

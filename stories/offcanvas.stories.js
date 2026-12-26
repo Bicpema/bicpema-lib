@@ -1,4 +1,4 @@
-import { initOffcanvas } from "@bicpema/lib/bicpema-modal-controller.js";
+import { initOffcanvas } from "@bicpema/lib/ui/offcanvas.js";
 
 export default {
   title: "UI/オフキャンバス",

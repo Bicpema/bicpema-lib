@@ -7,10 +7,10 @@ changelog:
   categories:
     - title: "✨ 機能追加"
       labels:
-        - "enhancement"
+        - "機能追加"
     - title: "🐛 不具合修正"
       labels:
-        - "bug"
+        - "不具合"
     - title: "📦 依存関係の更新"
       labels:
         - "依存関係"

@@ -8,6 +8,7 @@ const CONSTANTS = {
   TOP: "top",
   BOTTOM: "bottom",
   BOLD: "bold",
+  CORNER: "corner",
   HALF_PI: Math.PI / 2
 };
 

@@ -13,7 +13,7 @@ argument-hint: "起票内容（例: 矢印部品に線の太さの指定を追�
 ## 前提
 
 - `gh` での操作は本スキルの実行者（Claude Code本体）が行います。
-- 本文は日本語で、[general-template.md](../../../.github/ISSUE_TEMPLATE/general-template.md) の見出し構成に従います。
+- 本文は日本語で、組織共通の [general-template.md](https://github.com/Bicpema/.github/blob/main/.github/ISSUE_TEMPLATE/general-template.md) の見出し構成に従います。
 
 ## 手順
 

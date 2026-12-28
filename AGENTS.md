@@ -33,6 +33,6 @@
 
 ## Pull Requestの作成手順
 
-- 本文は [.github/pull_request_template.md](.github/pull_request_template.md) の項目を省略せず記入します。対応するIssueがある場合は `Closes #<番号>` で紐付けます。
+- 本文は 組織共通の[pull_request_template.md](https://github.com/Bicpema/.github/blob/main/.github/pull_request_template.md) の項目を省略せず記入します。対応するIssueがある場合は `Closes #<番号>` で紐付けます。
 - タイトルはコミットメッセージと同じ `<type>: <変更内容の要約>` 形式にします。
 - ラベルは [.github/release.yml](.github/release.yml) のカテゴリに対応するものを付けます。

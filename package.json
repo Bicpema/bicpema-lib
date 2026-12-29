@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@google/design.md": "0.5.0",
-    "@storybook/html-vite": "^10.6.5",
+    "@storybook/html-vite": "^11.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/p5": "^1.7.7",
@@ -57,7 +57,7 @@
     "oxlint": "^1.100.0",
     "p5": "^1.11.13",
     "prettier": "3.10.3",
-    "storybook": "^10.6.5",
+    "storybook": "^11.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",

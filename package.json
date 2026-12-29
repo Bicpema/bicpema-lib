@@ -9,12 +9,14 @@
     "url": "git+https://github.com/Bicpema/bicpema-lib.git"
   },
   "files": [
-    "src"
+    "src",
+    "DESIGN.md"
   ],
   "exports": {
     "./*.js": "./src/*.ts",
     "./tailwind.css": "./src/css/tailwind.css",
-    "./vite-plugin": "./src/vite/ui-tags.js"
+    "./vite-plugin": "./src/vite/ui-tags.js",
+    "./DESIGN.md": "./DESIGN.md"
   },
   "scripts": {
     "format": "prettier --write .",

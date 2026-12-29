@@ -16,11 +16,12 @@ npm install github:Bicpema/bicpema-lib#v0.2.0
 
 `p5`・`chart.js`・`tailwindcss`・`vite` はpeerDependenciesです。
 
-| import先                    | 内容                                                        |
-| --------------------------- | ----------------------------------------------------------- |
-| `@bicpema/lib/<path>.js`    | `src/<path>.ts`（例: `@bicpema/lib/components/arrow.js`）   |
-| `@bicpema/lib/tailwind.css` | 共通のスタイル                                              |
-| `@bicpema/lib/vite-plugin`  | `<bicpema-*>`タグを展開するViteプラグイン（`uiTagsPlugin`） |
+| import先                    | 内容                                                            |
+| --------------------------- | --------------------------------------------------------------- |
+| `@bicpema/lib/<path>.js`    | `src/<path>.ts`（例: `@bicpema/lib/components/arrow.js`）       |
+| `@bicpema/lib/tailwind.css` | 共通のスタイル                                                  |
+| `@bicpema/lib/vite-plugin`  | `<bicpema-*>`タグを展開するViteプラグイン（`uiTagsPlugin`）     |
+| `@bicpema/lib/DESIGN.md`    | デザインシステムの定義（`node_modules/@bicpema/lib/DESIGN.md`） |
 
 ナビバーの戻るボタンの遷移先は、プラグインの `resolveBackHref` オプションで指定します（既定はトップページ）。
 

@@ -13,6 +13,8 @@
 //   <bicpema-nav-bar></bicpema-nav-bar>
 //   <bicpema-loading-spinner></bicpema-loading-spinner>
 //   <bicpema-settings-button></bicpema-settings-button>
+//   <bicpema-play-controls></bicpema-play-controls>
+//   <bicpema-play-controls mode="start-stop">...追加のボタン...</bicpema-play-controls>
 //   <bicpema-settings-modal>...設定項目...</bicpema-settings-modal>
 //   <bicpema-settings-modal variant="dark" panel-class="w-[340px]">...</bicpema-settings-modal>
 //   <bicpema-icon name="camera" size="20" class="pb-1"></bicpema-icon>
@@ -31,6 +33,26 @@ const DEFAULT_SETTINGS_MODAL_ID = "simulationSettingModal";
 const DEFAULT_LIGHT_PANEL_WIDTH_CLASS = "w-full max-w-lg";
 const DEFAULT_SETTINGS_BUTTON_POSITION_CLASS =
   "absolute top-bicpema-xl right-bicpema-xl z-[1000] max-[576px]:top-2.5 max-[576px]:right-2.5";
+const DEFAULT_PLAY_CONTROLS_POSITION_CLASS =
+  "absolute bottom-bicpema-xl left-bicpema-xl z-[1000] flex flex-wrap gap-2.5 max-[576px]:bottom-2.5 max-[576px]:left-2.5 max-[576px]:gap-2";
+// idはsrc/ui/play-controls.tsのbind*Controls()に渡すセレクタとして使う
+const RESET_CONTROL = {
+  id: "resetButton",
+  text: "🔄 リセット",
+  colorClass: "btn-neutral"
+};
+const PLAY_CONTROLS = {
+  toggle: [
+    RESET_CONTROL,
+    { id: "playPauseButton", text: "▶ 開始", colorClass: "btn-primary" }
+  ],
+  "start-stop": [
+    RESET_CONTROL,
+    { id: "startButton", text: "▶ 開始", colorClass: "btn-primary" },
+    { id: "stopButton", text: "⏸ 一時停止", colorClass: "btn-primary" }
+  ],
+  reset: [RESET_CONTROL]
+};
 const DEFAULT_ICON_SIZE = "16";
 const TOP_PAGE_PATH = "/";
 // 直前のページが戻り先と同じ場合のみ履歴を1つ戻り、スクロール位置を保ったまま解説ページへ戻す。
@@ -141,6 +163,38 @@ export function renderSettingsButton({
         >
           ⚙ 設定
         </button>
+      </div>`;
+}
+
+/**
+ * 再生操作ボタン（開始・一時停止・リセット）。
+ * クリック時の処理はsrc/ui/play-controls.tsのbind*Controls()で登録する。
+ * @param {{ mode?: string, positionClass?: string, bodyHtml?: string }} [options]
+ *   mode: "toggle"（既定。#resetButtonと#playPauseButton）、
+ *   "start-stop"（#resetButton・#startButton・#stopButton）、"reset"（#resetButtonのみ）。
+ *   positionClass: ラッパーの配置クラス（未指定時は左下）。
+ *   bodyHtml: 後ろに並べるシミュレーション固有のボタン
+ * @returns {string}
+ */
+export function renderPlayControls({
+  mode = "toggle",
+  positionClass = DEFAULT_PLAY_CONTROLS_POSITION_CLASS,
+  bodyHtml = ""
+} = {}) {
+  if (!Object.hasOwn(PLAY_CONTROLS, mode)) {
+    throw new Error(
+      `<bicpema-play-controls>のmodeは"toggle"・"start-stop"・"reset"のいずれかを指定してください: ${mode}`
+    );
+  }
+  const buttons = PLAY_CONTROLS[
+    /** @type {keyof typeof PLAY_CONTROLS} */ (mode)
+  ].map(
+    ({ id, text, colorClass }) =>
+      `<button type="button" id="${id}" class="${colorClass} btn-floating">${text}</button>`
+  );
+  const body = bodyHtml.trim();
+  return `<div class="${escapeAttribute(positionClass)}">
+        ${[...buttons, ...(body ? [body] : [])].join("\n        ")}
       </div>`;
 }
 
@@ -404,6 +458,12 @@ function renderTag(name, attributesText, rawInnerHtml, context) {
       return renderSettingsButton({
         id: attributes.id,
         positionClass: attributes.class
+      });
+    case "play-controls":
+      return renderPlayControls({
+        mode: attributes.mode,
+        positionClass: attributes.class,
+        bodyHtml: innerHtml
       });
     case "settings-modal":
       return renderSettingsModal({

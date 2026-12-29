@@ -288,6 +288,46 @@ describe("expandUiTags", () => {
   });
 });
 
+describe("<bicpema-play-controls>の展開", () => {
+  /**
+   * タグを展開し、ボタンのidを並び順に返す。
+   * @param {string} markup
+   */
+  function buttonIds(markup) {
+    return Array.from(
+      expandUiTags(markup).matchAll(/id="(\w+)"/g),
+      (m) => m[1]
+    );
+  }
+
+  it.each([
+    ["", ["resetButton", "playPauseButton"]],
+    [' mode="start-stop"', ["resetButton", "startButton", "stopButton"]],
+    [' mode="reset"', ["resetButton"]]
+  ])("属性%sのボタンを展開する", (attributes, ids) => {
+    expect(
+      buttonIds(`<bicpema-play-controls${attributes}></bicpema-play-controls>`)
+    ).toEqual(ids);
+  });
+
+  it("中身のボタンを後ろに並べ、classで配置を置き換える", () => {
+    const html = expandUiTags(
+      '<bicpema-play-controls mode="reset" class="bottom-0"><button id="clearButton">最大値クリア</button></bicpema-play-controls>'
+    );
+
+    expect(html).toContain('<div class="bottom-0">');
+    expect(html.indexOf("clearButton")).toBeGreaterThan(
+      html.indexOf("resetButton")
+    );
+  });
+
+  it("未知のmodeはエラーにする", () => {
+    expect(() =>
+      expandUiTags('<bicpema-play-controls mode="x"></bicpema-play-controls>')
+    ).toThrow("mode");
+  });
+});
+
 describe("expandUiTagsのコメントの扱い", () => {
   it("複数のコメント内のタグは展開せず、閉じられていないコメントはそのまま残す", () => {
     const body =

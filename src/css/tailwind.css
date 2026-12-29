@@ -63,6 +63,45 @@
   }
 
   /*
+   * 汎用ボタン。塗り（.btn-*）と枠線（.btn-outline-*）があり、色は役割で選ぶ。
+   * primary: 主要な操作、neutral: 補助の操作、danger: 削除。
+   */
+  .btn-primary,
+  .btn-neutral,
+  .btn-danger,
+  .btn-outline-primary,
+  .btn-outline-neutral,
+  .btn-outline-danger {
+    @apply rounded-bicpema-sm border border-transparent px-3 py-1.5 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-bicpema-primary text-bicpema-on-primary hover:bg-bicpema-primary-hover;
+  }
+  .btn-neutral {
+    @apply bg-bicpema-button-neutral text-bicpema-on-primary hover:bg-bicpema-button-neutral-hover;
+  }
+  .btn-danger {
+    @apply bg-bicpema-danger text-bicpema-on-primary hover:bg-bicpema-danger-hover;
+  }
+  .btn-outline-primary {
+    @apply border-bicpema-primary bg-bicpema-surface text-bicpema-primary hover:bg-bicpema-surface-hover;
+  }
+  .btn-outline-neutral {
+    @apply border-bicpema-border-outline bg-bicpema-surface text-bicpema-on-surface hover:bg-bicpema-surface-hover;
+  }
+  .btn-outline-danger {
+    @apply border-bicpema-danger bg-bicpema-surface text-bicpema-danger hover:bg-bicpema-surface-hover;
+  }
+
+  /*
+   * シミュレーションの上に重ねるボタン。.btn-primary等に続けて指定する。
+   * 大きさと影は設定ボタン（.btn-settings-modal-open）と揃える。
+   */
+  .btn-floating {
+    @apply rounded-bicpema-lg border-0 px-5 py-2.5 text-bicpema-button/6 font-bold whitespace-nowrap shadow-[0_4px_6px_rgba(0,0,0,0.3)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_8px_rgba(0,0,0,0.4)] active:translate-y-0 active:shadow-[0_2px_4px_rgba(0,0,0,0.3)] max-[576px]:px-[15px] max-[576px]:py-2 max-[576px]:text-sm max-[400px]:px-3 max-[400px]:py-1.5 max-[400px]:text-xs;
+  }
+
+  /*
    * 設定モーダル内の入力欄（input/select）の共通スタイル。
    * サイズを変えたい場合は、このクラスに続けて px-2 py-1 text-sm 等の
    * 上書き用ユーティリティクラスを追加で指定する。
@@ -76,6 +115,36 @@
   }
   input[type="range"].form-control {
     @apply py-2.5;
+  }
+
+  /* スライダー。枠を付けずに表示する */
+  .form-range {
+    @apply block w-full py-2.5 accent-bicpema-primary;
+  }
+
+  /* チェックボックス・ラジオボタン。input要素に指定する */
+  .form-check {
+    @apply h-4 w-4 shrink-0 accent-bicpema-primary;
+  }
+
+  /*
+   * 入力欄の前後に見出しや単位（.input-group-text）を付けるまとまり。
+   * 中の入力欄には.form-controlを指定する。
+   */
+  .input-group {
+    @apply flex;
+  }
+  .input-group-text {
+    @apply inline-flex items-center rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface-hover px-3 text-sm whitespace-nowrap text-bicpema-on-surface;
+  }
+  .input-group > .form-control {
+    @apply min-w-0 flex-1;
+  }
+  .input-group > :not(:first-child) {
+    @apply rounded-l-none border-l-0;
+  }
+  .input-group > :not(:last-child) {
+    @apply rounded-r-none;
   }
 
   /*

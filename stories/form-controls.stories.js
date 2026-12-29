@@ -45,3 +45,40 @@ export const Disabled = {
       <input type="number" class="form-control" id="disabled" value="9.8" disabled />
     `)
 };
+
+/** `.form-range`（スライダー）と `.form-check`（チェックボックス・ラジオボタン）。 */
+export const RangeAndCheck = {
+  render: () =>
+    render(`
+      <label for="gravity" class="form-label">重力加速度</label>
+      <input type="range" class="form-range mb-3" id="gravity" min="1" max="20" value="10" />
+      <label class="mb-2 flex items-center gap-2">
+        <input type="checkbox" class="form-check" checked />
+        ベクトルを表示
+      </label>
+      <label class="mr-4 inline-flex items-center gap-2">
+        <input type="radio" class="form-check" name="material" checked />
+        アルミニウム
+      </label>
+      <label class="inline-flex items-center gap-2">
+        <input type="radio" class="form-check" name="material" />
+        鉄
+      </label>
+    `)
+};
+
+/** `.input-group`。入力欄の前後に見出しや単位を付ける。 */
+export const InputGroup = {
+  render: () =>
+    render(`
+      <div class="input-group mb-3">
+        <label class="input-group-text" for="length">紐の長さ</label>
+        <input type="number" class="form-control" id="length" value="10" />
+        <span class="input-group-text">cm</span>
+      </div>
+      <div class="input-group">
+        <label class="input-group-text" for="angle">振れ角度 (°)</label>
+        <input type="number" class="form-control" id="angle" value="20" />
+      </div>
+    `)
+};

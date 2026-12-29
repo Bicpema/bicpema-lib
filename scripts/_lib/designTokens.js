@@ -127,6 +127,11 @@ export async function generateTokenFiles(rootDir) {
       "フォント",
       pick("font").map(([name, value]) => [name, value.replaceAll('"', "")])
     ),
+    renderConstant(
+      "FONT_WEIGHTS",
+      "文字の太さ",
+      pick("font-weight").map(([name, value]) => [name, Number(value)])
+    ),
     renderConstant("RADII", "角丸の半径（px）", pixels("radius")),
     renderConstant("SPACING", "余白と寸法（px）", pixels("spacing"))
   ].join("\n");

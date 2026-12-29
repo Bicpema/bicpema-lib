@@ -14,7 +14,7 @@ export const Default = {
       "relative h-[320px] w-full overflow-hidden bg-neutral-100 p-4 text-neutral-900 [transform:translateZ(0)]";
     // .offcanvasの見た目は呼び出し側で定義するため、シミュレーションと同じクラスを指定する
     root.innerHTML = `
-      <button type="button" class="cursor-pointer rounded-full bg-blue-600 px-3 py-2 text-white hover:bg-blue-500" id="${id}-open">凡例を表示</button>
+      <button type="button" class="cursor-pointer rounded-full bg-bicpema-primary px-3 py-2 text-bicpema-on-primary hover:bg-bicpema-primary-hover" id="${id}-open">凡例を表示</button>
       <div
         class="offcanvas fixed top-0 bottom-0 left-0 z-[1200] w-[320px] max-w-[90vw] -translate-x-full overflow-y-auto bg-white shadow-[2px_0_8px_rgba(0,0,0,0.15)] transition-transform duration-200 ease-in-out [&.is-open]:translate-x-0"
         id="${id}-panel"

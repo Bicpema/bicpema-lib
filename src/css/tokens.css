@@ -1,9 +1,8 @@
 /* このファイルはDESIGN.mdから生成しています。直接編集せず、`npm run build:tokens`で更新してください。 */
 @theme {
-  --color-bicpema-primary: #0092b8;
-  --color-bicpema-primary-hover: #00b8db;
+  --color-bicpema-primary: #007595;
+  --color-bicpema-primary-hover: #005f78;
   --color-bicpema-on-primary: #ffffff;
-  --color-bicpema-spinner: #2b7fff;
   --color-bicpema-surface: #ffffff;
   --color-bicpema-on-surface: #171717;
   --color-bicpema-surface-inverse: #171717;
@@ -36,6 +35,7 @@
   --color-bicpema-canvas-grid: #a8cedd;
   --color-bicpema-canvas-plot-background: #fafafa;
   --color-bicpema-canvas-plot-border: #b4b4b4;
+  --color-bicpema-spinner: #007595;
   --font-bicpema-info-value: ui-monospace, "Menlo", "Consolas", monospace;
   --text-bicpema-modal-title: 18px;
   --text-bicpema-body: 16px;

@@ -6,6 +6,25 @@
 /* 利用側ではnode_modules内が自動検出されないため、部品のクラス名も検出対象にする */
 @source "../**/*.ts";
 
+/*
+ * キーボードフォーカスの共通スタイル。利用側の要素にも適用する。
+ * :where()で詳細度を下げ、ユーティリティクラスで上書きできるようにしている。
+ */
+@layer base {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]
+  ):focus-visible {
+    outline: 2px solid var(--color-bicpema-primary);
+    outline-offset: 2px;
+  }
+}
+
 @layer components {
   /* 情報パネル（DOM版）。p5版の共通コンポーネント src/components/info-panel.ts の INFO_PANEL_STYLE と値を揃える */
   /* info-valueは色と文字サイズの両方にあるため、text-*には変数と型を指定する */

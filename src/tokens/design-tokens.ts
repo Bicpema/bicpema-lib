@@ -97,6 +97,14 @@ export const FONT_FAMILIES = {
   infoValue: "ui-monospace, Menlo, Consolas, monospace"
 } as const;
 
+/** 文字の太さ */
+export const FONT_WEIGHTS = {
+  modalTitle: 600,
+  body: 400,
+  button: 700,
+  infoValue: 700
+} as const;
+
 /** 角丸の半径（px） */
 export const RADII = { sm: 4, lg: 8, xl: 12, full: 9999 } as const;
 

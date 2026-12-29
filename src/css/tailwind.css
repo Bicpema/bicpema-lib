@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* DESIGN.mdから生成したトークン */
+@import "./tokens.css";
 /* 共通UIパーツ（<bicpema-*>タグ）のマークアップはビルド時に展開されるため、明示的に検出対象へ含める */
 @source "../vite/ui-tags.js";
 /* 利用側ではnode_modules内が自動検出されないため、部品のクラス名も検出対象にする */
@@ -6,26 +8,27 @@
 
 @layer components {
   /* 情報パネル（DOM版）。p5版の共通コンポーネント src/components/info-panel.ts の INFO_PANEL_STYLE と値を揃える */
+  /* info-valueは色と文字サイズの両方にあるため、text-*には変数と型を指定する */
   .info-panel {
-    @apply rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-[0_2px_8px_rgba(0,0,0,0.18)];
+    @apply rounded-bicpema-xl border border-bicpema-info-border bg-bicpema-surface px-bicpema-lg py-2.5 text-(color:--color-bicpema-info-value) shadow-[0_2px_8px_rgba(0,0,0,0.18)];
   }
   .info-panel-row {
     @apply flex min-h-8 items-center gap-1.5;
   }
   .info-panel-row-divided {
-    @apply border-t border-gray-200;
+    @apply border-t border-bicpema-info-divider;
   }
   .info-panel-label {
-    @apply flex-1 text-[13px] text-gray-500;
+    @apply flex-1 text-bicpema-info-label text-bicpema-info-muted;
   }
   .info-panel-value {
-    @apply min-w-[5.5rem] text-right font-mono text-xl font-bold text-gray-900 tabular-nums;
+    @apply min-w-[5.5rem] text-right font-mono text-(length:--text-bicpema-info-value)/7 font-bold text-(color:--color-bicpema-info-value) tabular-nums;
   }
   .info-panel-unit {
-    @apply w-11 text-[13px] text-gray-500;
+    @apply w-11 text-bicpema-info-label text-bicpema-info-muted;
   }
   .info-panel-note {
-    @apply border-t border-gray-200 pt-2 text-[13px] text-gray-500;
+    @apply border-t border-bicpema-info-divider pt-2 text-bicpema-info-label text-bicpema-info-muted;
   }
 
   /*
@@ -37,7 +40,7 @@
    * 同じプロパティ・同じメディアクエリでも常にユーティリティ側が勝つ）。
    */
   .btn-settings-modal-open {
-    @apply rounded-lg bg-cyan-600 px-5 py-2.5 text-base font-bold whitespace-nowrap text-white shadow-[0_4px_6px_rgba(0,0,0,0.3)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-cyan-500 hover:shadow-[0_6px_8px_rgba(0,0,0,0.4)] active:translate-y-0 active:shadow-[0_2px_4px_rgba(0,0,0,0.3)] max-[576px]:px-[15px] max-[576px]:py-2 max-[576px]:text-sm max-[400px]:px-3 max-[400px]:py-1.5 max-[400px]:text-xs;
+    @apply rounded-bicpema-lg bg-bicpema-primary px-5 py-2.5 text-bicpema-button/6 font-bold whitespace-nowrap text-bicpema-on-primary shadow-[0_4px_6px_rgba(0,0,0,0.3)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-bicpema-primary-hover hover:shadow-[0_6px_8px_rgba(0,0,0,0.4)] active:translate-y-0 active:shadow-[0_2px_4px_rgba(0,0,0,0.3)] max-[576px]:px-[15px] max-[576px]:py-2 max-[576px]:text-sm max-[400px]:px-3 max-[400px]:py-1.5 max-[400px]:text-xs;
   }
 
   /*
@@ -46,7 +49,7 @@
    * 上書き用ユーティリティクラスを追加で指定する。
    */
   .form-control {
-    @apply block w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-neutral-900;
+    @apply block w-full rounded-bicpema-sm border border-bicpema-border-input bg-bicpema-surface px-3 py-1.5 text-bicpema-on-surface;
   }
   /* select・rangeは同じpaddingだと低くなるため、他の入力欄と高さ（38px）を揃える */
   select.form-control {
@@ -73,7 +76,7 @@
    * w-[340px] max-[576px]:w-[290px] 等の上書き用ユーティリティクラスを追加で指定する。
    */
   .modal-panel {
-    @apply z-[2000] w-[350px] max-w-[90vw] rounded-xl border-2 border-white/30 bg-black/90 p-[30px] text-white shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-[15px] max-[576px]:w-[300px] max-[576px]:p-5;
+    @apply z-[2000] w-bicpema-modal-width max-w-[90vw] rounded-bicpema-xl border-2 border-bicpema-modal-panel-border bg-bicpema-modal-panel p-bicpema-modal-padding text-bicpema-on-surface-inverse shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-[15px] max-[576px]:w-[300px] max-[576px]:p-bicpema-xl;
   }
 
   /*
@@ -84,14 +87,14 @@
    * いずれもJS側でのクリック検知には`.js-modal-close`クラス（見た目を持たないフック用）を使う。
    */
   .modal-close-solid {
-    @apply w-full rounded bg-neutral-600 px-3 py-2 text-white hover:bg-neutral-500;
+    @apply w-full rounded-bicpema-sm bg-bicpema-button-neutral px-3 py-2 text-bicpema-on-primary hover:bg-bicpema-button-neutral-hover;
   }
 
   .modal-close-outline {
-    @apply rounded border border-neutral-400 px-3 py-1.5 hover:bg-neutral-100;
+    @apply rounded-bicpema-sm border border-bicpema-border-outline px-3 py-1.5 hover:bg-bicpema-surface-hover;
   }
 
   .modal-close-icon {
-    @apply text-xl leading-none text-neutral-500 hover:text-neutral-700;
+    @apply text-xl leading-none text-bicpema-icon-muted hover:text-bicpema-icon-muted-hover;
   }
 }

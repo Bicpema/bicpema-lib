@@ -30,7 +30,7 @@ const DEFAULT_SETTINGS_LABEL = "シミュレーションの設定";
 const DEFAULT_SETTINGS_MODAL_ID = "simulationSettingModal";
 const DEFAULT_LIGHT_PANEL_WIDTH_CLASS = "w-full max-w-lg";
 const DEFAULT_SETTINGS_BUTTON_POSITION_CLASS =
-  "absolute top-5 right-5 z-[1000] max-[576px]:top-2.5 max-[576px]:right-2.5";
+  "absolute top-bicpema-xl right-bicpema-xl z-[1000] max-[576px]:top-2.5 max-[576px]:right-2.5";
 const DEFAULT_ICON_SIZE = "16";
 const TOP_PAGE_PATH = "/";
 // 直前のページが戻り先と同じ場合のみ履歴を1つ戻り、スクロール位置を保ったまま解説ページへ戻す。
@@ -89,19 +89,19 @@ export function renderNavBar({ title, backHref = TOP_PAGE_PATH }) {
   const backLabel =
     backHref === TOP_PAGE_PATH ? "トップページへ戻る" : "解説ページへ戻る";
   return `<nav
-      class="fixed inset-x-0 top-0 z-50 flex h-[60px] items-center border-b border-neutral-700 bg-neutral-900 px-4 max-[576px]:px-2"
+      class="fixed inset-x-0 top-0 z-50 flex h-bicpema-nav-height items-center border-b border-bicpema-border-inverse bg-bicpema-surface-inverse px-bicpema-lg max-[576px]:px-2"
       id="navBar"
     >
       <a
         id="navBackButton"
-        class="mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded text-neutral-300 no-underline hover:bg-neutral-700 hover:text-white max-[576px]:mr-2"
+        class="mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-bicpema-sm text-bicpema-on-surface-inverse-muted no-underline hover:bg-bicpema-surface-inverse-hover hover:text-bicpema-on-surface-inverse max-[576px]:mr-2"
         href="${escapeAttribute(backHref)}"
         aria-label="${backLabel}"
         title="${backLabel}"
         onclick="${NAV_BACK_ONCLICK}"
       >${renderIcon({ name: "arrow-left", size: "20" })}</a>
-      <a class="shrink-0 font-semibold text-white no-underline" href="/">Bicpema</a>
-      <span class="ml-3 min-w-0 truncate font-light text-neutral-300">${title}</span>
+      <a class="shrink-0 font-semibold text-bicpema-on-surface-inverse no-underline" href="/">Bicpema</a>
+      <span class="ml-3 min-w-0 truncate font-light text-bicpema-on-surface-inverse-muted">${title}</span>
     </nav>`;
 }
 
@@ -113,12 +113,12 @@ export function renderNavBar({ title, backHref = TOP_PAGE_PATH }) {
 export function renderLoadingSpinner() {
   return `<div
       id="loadingSpinner"
-      class="fixed inset-0 z-[2000] flex items-center justify-center bg-neutral-900"
+      class="fixed inset-0 z-[2000] flex items-center justify-center bg-bicpema-surface-inverse"
       role="status"
       aria-live="polite"
       aria-label="読み込み中"
     >
-      <div class="h-12 w-12 animate-spin rounded-full border-4 border-neutral-600 border-t-blue-500"></div>
+      <div class="h-12 w-12 animate-spin rounded-bicpema-full border-4 border-bicpema-spinner-track border-t-bicpema-spinner"></div>
     </div>`;
 }
 
@@ -152,7 +152,7 @@ export function renderSettingsButton({
  */
 function renderDarkPanel({ labelId, title, widthClass, bodyHtml }) {
   return `<div class="${["modal-panel max-h-[85vh] overflow-y-auto", widthClass].filter(Boolean).join(" ")}">
-        <h1 class="mb-5 text-center text-lg font-semibold text-white" id="${labelId}">${title}</h1>
+        <h1 class="mb-5 text-center text-bicpema-modal-title/7 font-semibold text-bicpema-on-surface-inverse" id="${labelId}">${title}</h1>
         ${bodyHtml}
         <button type="button" class="js-modal-close modal-close-solid mt-2">閉じる</button>
       </div>`;
@@ -165,13 +165,13 @@ function renderDarkPanel({ labelId, title, widthClass, bodyHtml }) {
  * @returns {string}
  */
 function renderLightPanel({ labelId, title, widthClass, bodyHtml }) {
-  return `<div class="max-h-[85vh] ${widthClass} overflow-y-auto rounded bg-white p-4 text-neutral-900">
-        <div class="mb-3 flex items-center justify-between border-b border-neutral-200 pb-2">
-          <h1 class="text-lg font-semibold" id="${labelId}">${title}</h1>
+  return `<div class="max-h-[85vh] ${widthClass} overflow-y-auto rounded-bicpema-sm bg-bicpema-surface p-bicpema-lg text-bicpema-on-surface">
+        <div class="mb-3 flex items-center justify-between border-b border-bicpema-border pb-2">
+          <h1 class="text-bicpema-modal-title/7 font-semibold" id="${labelId}">${title}</h1>
           <button type="button" class="js-modal-close modal-close-icon" aria-label="閉じる">&times;</button>
         </div>
         ${bodyHtml}
-        <div class="flex justify-end border-t border-neutral-200 pt-2">
+        <div class="flex justify-end border-t border-bicpema-border pt-2">
           <button type="button" class="js-modal-close modal-close-outline">閉じる</button>
         </div>
       </div>`;
@@ -217,7 +217,7 @@ export function renderSettingsModal({
     bodyHtml: bodyHtml.trim()
   });
   // 暗色パネルは設定を変えながらシミュレーションを見られるよう、背景を暗くしない
-  const overlayClass = variant === "dark" ? "" : " bg-black/50";
+  const overlayClass = variant === "dark" ? "" : " bg-bicpema-scrim";
   return `<div
       class="fixed inset-0 z-[1100] hidden flex items-center justify-center${overlayClass}"
       id="${escapeAttribute(id)}"

@@ -1,4 +1,11 @@
 import type p5 from "p5";
+import {
+  CSS_COLORS,
+  FONT_FAMILIES,
+  RADII,
+  SPACING,
+  TEXT_SIZES
+} from "../tokens/design-tokens.js";
 
 /**
  * 情報パネルの見た目の共通定数。サイズ・色・余白・角丸・影・行間はここで一元管理する。
@@ -6,21 +13,21 @@ import type p5 from "p5";
  */
 export const INFO_PANEL_STYLE = {
   /** ラベルの文字サイズ */
-  labelSize: 13,
+  labelSize: TEXT_SIZES.infoLabel,
   /** 数値の文字サイズ */
-  valueSize: 20,
+  valueSize: TEXT_SIZES.infoValue,
   /** 単位の文字サイズ */
-  unitSize: 13,
+  unitSize: TEXT_SIZES.infoLabel,
   /** 数値に使う等幅フォント（桁ずれ防止） */
-  numberFont: "ui-monospace, Menlo, Consolas, monospace",
+  numberFont: FONT_FAMILIES.infoValue,
   /** パネル内側の余白（左右） */
-  paddingX: 16,
+  paddingX: SPACING.lg,
   /** パネル内側の余白（上下） */
   paddingY: 10,
   /** 1行の高さ */
   rowHeight: 32,
   /** 角丸半径 */
-  radius: 12,
+  radius: RADII.xl,
   /** 画面端からの既定の余白 */
   margin: 14,
   /** 数値列の幅（等幅フォント8桁分） */
@@ -31,11 +38,11 @@ export const INFO_PANEL_STYLE = {
   unitGap: 6,
   /** ラベル列の既定の幅 */
   labelWidth: 110,
-  backgroundColor: "rgb(255, 255, 255)",
-  borderColor: "rgb(209, 213, 219)",
-  dividerColor: "rgb(229, 231, 235)",
-  mutedColor: "rgb(107, 114, 128)",
-  valueColor: "rgb(17, 24, 39)",
+  backgroundColor: CSS_COLORS.surface,
+  borderColor: CSS_COLORS.infoBorder,
+  dividerColor: CSS_COLORS.infoDivider,
+  mutedColor: CSS_COLORS.infoMuted,
+  valueColor: CSS_COLORS.infoValue,
   shadowColor: "rgba(0, 0, 0, 0.18)",
   shadowBlur: 8,
   shadowOffsetY: 2

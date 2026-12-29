@@ -167,7 +167,7 @@ describe("expandUiTags", () => {
     );
     expect(html).toContain('aria-labelledby="myModalLabel"');
     expect(html).toContain(
-      '<h1 class="text-lg font-semibold" id="myModalLabel">設定</h1>'
+      '<h1 class="text-bicpema-modal-title/7 font-semibold" id="myModalLabel">設定</h1>'
     );
   });
 
@@ -257,7 +257,7 @@ describe("expandUiTags", () => {
       `<button>${renderIcon({ name: "plus-circle", size: "20" })}追加</button>`
     );
     expect(html).toContain('id="simulationSettingModal"');
-    expect(html).not.toContain("bicpema-");
+    expect(html).not.toContain("<bicpema-");
   });
 
   it("HTMLコメント内のタグは展開しない", () => {

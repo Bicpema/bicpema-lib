@@ -8,13 +8,15 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   [
     "color",
     0,
+    0,
+    0,
   ],
   [
     "push",
   ],
   [
     "stroke",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "strokeWeight",
@@ -22,7 +24,7 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   ],
   [
     "fill",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "line",
@@ -60,7 +62,7 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   ],
   [
     "stroke",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "strokeWeight",
@@ -68,7 +70,7 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   ],
   [
     "fill",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "line",
@@ -106,7 +108,7 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   ],
   [
     "stroke",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "strokeWeight",
@@ -114,7 +116,7 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   ],
   [
     "fill",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "line",
@@ -152,7 +154,7 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   ],
   [
     "stroke",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "strokeWeight",
@@ -160,7 +162,7 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   ],
   [
     "fill",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "line",
@@ -198,7 +200,7 @@ exports[`p5の呼び出し順 > drawAxes 1`] = `
   ],
   [
     "fill",
-    "color(0)",
+    "color(0,0,0)",
   ],
   [
     "textAlign",
@@ -265,7 +267,7 @@ exports[`p5の呼び出し順 > drawInfoPanel 1`] = `
   ],
   [
     "stroke",
-    "rgb(209, 213, 219)",
+    "rgb(209, 213, 220)",
   ],
   [
     "strokeWeight",
@@ -303,7 +305,7 @@ exports[`p5の呼び出し順 > drawInfoPanel 1`] = `
   ],
   [
     "fill",
-    "rgb(107, 114, 128)",
+    "rgb(106, 114, 130)",
   ],
   [
     "text",
@@ -339,7 +341,7 @@ exports[`p5の呼び出し順 > drawInfoPanel 1`] = `
   ],
   [
     "fill",
-    "rgb(17, 24, 39)",
+    "rgb(16, 24, 40)",
   ],
   [
     "text",
@@ -371,7 +373,7 @@ exports[`p5の呼び出し順 > drawInfoPanel 1`] = `
   ],
   [
     "fill",
-    "rgb(107, 114, 128)",
+    "rgb(106, 114, 130)",
   ],
   [
     "text",
@@ -424,7 +426,7 @@ exports[`p5の呼び出し順 > drawInfoPanel 1`] = `
   ],
   [
     "fill",
-    "rgb(107, 114, 128)",
+    "rgb(106, 114, 130)",
   ],
   [
     "text",
@@ -528,7 +530,7 @@ exports[`p5の呼び出し順 > drawInfoPanel 1`] = `
   ],
   [
     "fill",
-    "rgb(107, 114, 128)",
+    "rgb(106, 114, 130)",
   ],
   [
     "text",
@@ -550,18 +552,22 @@ exports[`p5の呼び出し順 > drawPlotArea 1`] = `
   [
     "color",
     250,
+    250,
+    250,
   ],
   [
     "fill",
-    "color(250)",
+    "color(250,250,250)",
   ],
   [
     "color",
     180,
+    180,
+    180,
   ],
   [
     "stroke",
-    "color(180)",
+    "color(180,180,180)",
   ],
   [
     "strokeWeight",
@@ -657,10 +663,12 @@ exports[`p5の呼び出し順 > drawPlotArea 1`] = `
   [
     "color",
     100,
+    100,
+    100,
   ],
   [
     "stroke",
-    "color(100)",
+    "color(100,100,100)",
   ],
   [
     "strokeWeight",
@@ -686,10 +694,12 @@ exports[`p5の呼び出し順 > drawPlotArea 1`] = `
   [
     "color",
     80,
+    80,
+    80,
   ],
   [
     "fill",
-    "color(80)",
+    "color(80,80,80)",
   ],
   [
     "textSize",
@@ -759,10 +769,12 @@ exports[`p5の呼び出し順 > drawPlotArea 1`] = `
   [
     "color",
     60,
+    60,
+    60,
   ],
   [
     "fill",
-    "color(60)",
+    "color(60,60,60)",
   ],
   [
     "textSize",

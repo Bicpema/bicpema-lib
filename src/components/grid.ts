@@ -1,5 +1,6 @@
 import type p5 from "p5";
 import type { CoordinateSystem } from "./coordinate-system.js";
+import { COLOR_CHANNELS } from "../tokens/design-tokens.js";
 
 /** グリッドを描画するピクセル範囲 */
 export interface GridBounds {
@@ -27,9 +28,6 @@ export interface GridOptions {
   bounds?: GridBounds;
 }
 
-/** 線の色を省略したときのRGB */
-const DEFAULT_COLOR: [number, number, number] = [168, 206, 221];
-
 /**
  * 座標系の原点を基準にした等間隔のグリッド線を描画する。
  * 原点を必ず通る位置から左右・上下へ線を引き、`bounds`の範囲内にだけ描画する。
@@ -51,7 +49,7 @@ export function drawGrid(
   };
 
   p.push();
-  p.stroke(color ?? p.color(...DEFAULT_COLOR));
+  p.stroke(color ?? p.color(...COLOR_CHANNELS.canvasGrid));
   p.strokeWeight(weight);
   if (stepX !== undefined) {
     for (const x of cs.gridValuesX(left, right, stepX)) {

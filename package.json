@@ -28,6 +28,7 @@
     "new:component": "node scripts/new-component.js",
     "lint": "oxlint",
     "lint:md": "markdownlint-cli2 \"**/*.md\"",
+    "lint:design": "design.md lint DESIGN.md",
     "lint:spell": "cspell \"**\" --no-progress"
   },
   "dependencies": {

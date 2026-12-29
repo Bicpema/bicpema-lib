@@ -1,0 +1,35 @@
+name: DESIGN.mdと生成物のチェック
+
+"on":
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  design:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.jsのセットアップと依存パッケージのインストール
+        uses: ./.github/actions/setup-node-deps
+
+      - name: DESIGN.mdのリントチェック
+        run: npm run lint:design
+
+      - name: 生成物の差分チェック
+        run: |
+          npm run build:tokens
+          # 未追跡の生成物も差分として検出する
+          git add --intent-to-add .
+          git diff --exit-code

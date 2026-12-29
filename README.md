@@ -29,6 +29,7 @@ npm install github:Bicpema/bicpema-lib#v0.2.0
 ```bash
 npm ci
 npm run build:tokens     # DESIGN.mdからトークンの定義を生成
+npm run lint:design      # DESIGN.mdのlint
 npm test
 npm run typecheck
 npm run lint

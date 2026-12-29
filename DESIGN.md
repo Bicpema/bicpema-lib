@@ -3,10 +3,10 @@ version: alpha
 name: Bicpema
 description: 物理シミュレーション教材Bicpemaの共通部品のデザインシステム
 colors:
-    primary: "oklch(60.9% 0.126 221.723)" # cyan-600
-    primary-hover: "oklch(71.5% 0.143 215.221)" # cyan-500
+    primary: "oklch(52% 0.105 223.128)" # cyan-700
+    primary-hover: "oklch(45% 0.085 224.283)" # cyan-800
     on-primary: "#ffffff"
-    spinner: "oklch(62.3% 0.214 259.815)" # blue-500
+    spinner: "{colors.primary}"
     surface: "#ffffff"
     on-surface: "oklch(20.5% 0 0)" # neutral-900
     surface-inverse: "oklch(20.5% 0 0)" # neutral-900
@@ -150,8 +150,9 @@ Bicpemaは物理を学ぶためのシミュレーション教材です。画面�
 
 ## Colors
 
-- `primary`（cyan系）は主要な操作に使います。
-- `spinner`（blue系）はローディング表示の現在の色です。今後`primary`に統一します。
+- `primary`（cyan系）は主要な操作とキーボードフォーカスの表示に使います。
+- `spinner`はローディング表示の色で、`primary`を参照します。
+- 文字と背景の組み合わせは、WCAG AAのコントラスト比（4.5:1）以上にします。
 - `surface`は白背景のUI、`surface-inverse`はナビバーとローディング画面に使います。
 - `info.*`は情報パネル専用です。
 - `canvas.*`はp5の描画部品で色を省略したときの既定値です。
@@ -201,6 +202,11 @@ Bicpemaは物理を学ぶためのシミュレーション教材です。画面�
 
 - 設定ボタンのhoverは`hover`で、位置と影を変化させます。
 - ローディングスピナーは`spin`で回転し続けます。
+
+## Focus
+
+- リンク、ボタン、入力欄などのキーボードフォーカスは、`primary`の2pxの枠線を要素の2px外側に表示します。
+- 枠線は`tailwind.css`の共通スタイルで指定します。部品側で`outline-none`などを使って消さないでください。
 
 ## Voice & Content Strategy
 

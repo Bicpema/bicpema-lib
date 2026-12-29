@@ -23,6 +23,7 @@ UIや描画部品を変更するときは、[DESIGN.md](./DESIGN.md) を読ん�
 - TypeScript・JavaScript: `npm run lint` / `npm run typecheck` / `npm test`
 - Markdown: `npm run lint:md`
 - story: `npm run build:storybook`
+- DESIGN.md・トークンの生成処理: `npm run lint:design` / `npm run build:tokens`（生成物の差分もコミットする）
 - すべての変更: `npm run format:check` / `npm run lint:spell`
 
 ## コミットメッセージ

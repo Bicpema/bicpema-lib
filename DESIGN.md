@@ -143,6 +143,7 @@ components:
 Bicpemaは物理を学ぶためのシミュレーション教材です。画面の主役はシミュレーションであり、UIはその操作と読み取りを助けます。
 
 - 上記のYAMLを、デザインの値の定義元とします。
+- このファイルは`@bicpema/lib/DESIGN.md`として利用側にも配布します。値の追加・変更はbicpema-libリポジトリで行います。
 - 部品はHTMLのUI（`<bicpema-*>`タグと共通CSSクラス）と、p5のcanvasに描く部品の2種類です。
 - 値を変えるときは、このファイルを編集して`npm run build:tokens`を実行し、生成された`src/css/tokens.css`と`src/tokens/design-tokens.ts`もコミットします。
 - CSSではトークン名に`bicpema-`を付けて参照します（例: `bg-bicpema-primary`）。色と文字サイズで同じ名前のトークン（`info-value`）は、`text-(color:--color-bicpema-info-value)`、`text-(length:--text-bicpema-info-value)`のように型と変数で指定します。TypeScriptでは生成された定数を参照します。

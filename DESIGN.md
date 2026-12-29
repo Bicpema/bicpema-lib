@@ -6,6 +6,8 @@ colors:
     primary: "oklch(52% 0.105 223.128)" # cyan-700
     primary-hover: "oklch(45% 0.085 224.283)" # cyan-800
     on-primary: "#ffffff"
+    danger: "oklch(50.5% 0.213 27.518)" # red-700
+    danger-hover: "oklch(44.4% 0.177 26.899)" # red-800
     spinner: "{colors.primary}"
     surface: "#ffffff"
     on-surface: "oklch(20.5% 0 0)" # neutral-900
@@ -107,6 +109,31 @@ components:
     button-close-outline-hover:
         backgroundColor: "{colors.surface-hover}"
         textColor: "{colors.on-surface}"
+    button-primary:
+        backgroundColor: "{colors.primary}"
+        textColor: "{colors.on-primary}"
+        rounded: "{rounded.sm}"
+    button-primary-hover:
+        backgroundColor: "{colors.primary-hover}"
+        textColor: "{colors.on-primary}"
+    button-neutral:
+        backgroundColor: "{colors.button-neutral}"
+        textColor: "{colors.on-primary}"
+        rounded: "{rounded.sm}"
+    button-neutral-hover:
+        backgroundColor: "{colors.button-neutral-hover}"
+        textColor: "{colors.on-primary}"
+    button-danger:
+        backgroundColor: "{colors.danger}"
+        textColor: "{colors.on-primary}"
+        rounded: "{rounded.sm}"
+    button-danger-hover:
+        backgroundColor: "{colors.danger-hover}"
+        textColor: "{colors.on-primary}"
+    input-group-text:
+        backgroundColor: "{colors.surface-hover}"
+        textColor: "{colors.on-surface}"
+        rounded: "{rounded.sm}"
     nav-bar:
         backgroundColor: "{colors.surface-inverse}"
         textColor: "{colors.on-surface-inverse}"
@@ -152,6 +179,7 @@ Bicpemaは物理を学ぶためのシミュレーション教材です。画面�
 ## Colors
 
 - `primary`（cyan系）は主要な操作とキーボードフォーカスの表示に使います。
+- ボタンは、主要な操作（開始・一時停止など）に`primary`、補助の操作（リセットなど）に`button-neutral`、削除に`danger`を使います。
 - `spinner`はローディング表示の色で、`primary`を参照します。
 - 文字と背景の組み合わせは、WCAG AAのコントラスト比（4.5:1）以上にします。
 - `surface`は白背景のUI、`surface-inverse`はナビバーとローディング画面に使います。
@@ -224,6 +252,11 @@ Bicpemaは物理を学ぶためのシミュレーション教材です。画面�
 | 設定モーダル（明色） | `<bicpema-settings-modal>`                | 既定。背景を暗くして設定に集中させる         |
 | 設定モーダル（暗色） | `<bicpema-settings-modal variant="dark">` | 設定を変えながらシミュレーションを見る       |
 | 入力欄               | `.form-control`、`.form-label`            | 設定モーダル内の入力                         |
+| 再生操作ボタン       | `<bicpema-play-controls>`                 | 画面左下の開始・一時停止・リセット           |
+| 汎用ボタン           | `.btn-primary`など                        | 塗りと枠線（`.btn-outline-*`）の2種類        |
+| スライダー           | `.form-range`                             | 値を連続的に変える入力                       |
+| 選択                 | `.form-check`                             | チェックボックスとラジオボタン               |
+| 見出し付き入力欄     | `.input-group`、`.input-group-text`       | 入力欄の前後に見出しや単位を付ける           |
 | 情報パネル           | `drawInfoPanel()`、`.info-panel`          | 数値の表示。canvas内は前者、DOMは後者        |
 | アイコン             | `<bicpema-icon>`（Bootstrap Icons）       | アイコンのみのボタンには`aria-label`を付ける |
 

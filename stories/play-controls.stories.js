@@ -3,6 +3,7 @@ import {
   bindStartStopControls,
   bindToggleControls
 } from "@bicpema/lib/ui/play-controls.js";
+import tagHtml from "./play-controls.html?bicpema";
 
 /**
  * コンテナ内の要素をp.select()相当で取得するスタブを返す。
@@ -30,8 +31,8 @@ export const Toggle = {
     const root = document.createElement("div");
     root.className = "flex gap-2";
     root.innerHTML = `
-      <button type="button" class="cursor-pointer rounded bg-neutral-600 px-3 py-1.5 text-white hover:bg-neutral-500" id="playPauseButton">開始</button>
-      <button type="button" class="cursor-pointer rounded bg-red-600 px-3 py-1.5 text-white hover:bg-red-500" id="resetButton">リセット</button>
+      <button type="button" class="btn-primary cursor-pointer" id="playPauseButton">開始</button>
+      <button type="button" class="btn-neutral cursor-pointer" id="resetButton">リセット</button>
     `;
     let isPlaying = false;
     const { toggleButton } = bindToggleControls(createSelectStub(root), {
@@ -70,14 +71,14 @@ function createControls(buttons, status) {
 }
 
 const RESET_BUTTON =
-  '<button type="button" class="cursor-pointer rounded bg-red-600 px-3 py-1.5 text-white hover:bg-red-500" id="resetButton">リセット</button>';
+  '<button type="button" class="btn-neutral cursor-pointer" id="resetButton">リセット</button>';
 
 /** 開始と停止が別のボタンの構成（`bindStartStopControls()`）。 */
 export const StartStop = {
   render: () => {
     const { root, setStatus } = createControls(
-      `<button type="button" class="cursor-pointer rounded bg-neutral-600 px-3 py-1.5 text-white hover:bg-neutral-500" id="startButton">開始</button>
-      <button type="button" class="cursor-pointer rounded bg-neutral-600 px-3 py-1.5 text-white hover:bg-neutral-500" id="stopButton">停止</button>
+      `<button type="button" class="btn-primary cursor-pointer" id="startButton">開始</button>
+      <button type="button" class="btn-primary cursor-pointer" id="stopButton">停止</button>
       ${RESET_BUTTON}`,
       "初期状態"
     );
@@ -105,6 +106,16 @@ export const ResetOnly = {
         setStatus(`リセット${count}回`);
       }
     });
+    return root;
+  }
+};
+
+/** `<bicpema-play-controls>` タグ（`mode`は既定・`start-stop`・`reset`）。 */
+export const Tag = {
+  parameters: { layout: "fullscreen" },
+  render: () => {
+    const root = document.createElement("div");
+    root.innerHTML = tagHtml;
     return root;
   }
 };

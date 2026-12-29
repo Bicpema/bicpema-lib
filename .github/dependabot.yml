@@ -9,6 +9,7 @@ updates:
       default-days: 7
     labels:
       - "依存関係"
+      - "npm"
     # p5とchart.jsのメジャーバージョンはBicpema/bicpema本体に合わせて手動で更新する
     ignore:
       - dependency-name: "p5"

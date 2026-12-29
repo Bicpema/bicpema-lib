@@ -2,10 +2,9 @@
 
 /** 色（0〜255のRGB。半透明の色は4つ目がアルファ値）。`p.color()`に渡す */
 export const COLOR_CHANNELS = {
-  primary: [0, 146, 184],
-  primaryHover: [0, 184, 219],
+  primary: [0, 117, 149],
+  primaryHover: [0, 95, 120],
   onPrimary: [255, 255, 255],
-  spinner: [43, 127, 255],
   surface: [255, 255, 255],
   onSurface: [23, 23, 23],
   surfaceInverse: [23, 23, 23],
@@ -37,15 +36,15 @@ export const COLOR_CHANNELS = {
   canvasAngleLabel: [60, 60, 60],
   canvasGrid: [168, 206, 221],
   canvasPlotBackground: [250, 250, 250],
-  canvasPlotBorder: [180, 180, 180]
+  canvasPlotBorder: [180, 180, 180],
+  spinner: [0, 117, 149]
 } as const;
 
 /** 色（CSSの`rgb()`・`rgba()`表記） */
 export const CSS_COLORS = {
-  primary: "rgb(0, 146, 184)",
-  primaryHover: "rgb(0, 184, 219)",
+  primary: "rgb(0, 117, 149)",
+  primaryHover: "rgb(0, 95, 120)",
   onPrimary: "rgb(255, 255, 255)",
-  spinner: "rgb(43, 127, 255)",
   surface: "rgb(255, 255, 255)",
   onSurface: "rgb(23, 23, 23)",
   surfaceInverse: "rgb(23, 23, 23)",
@@ -77,7 +76,8 @@ export const CSS_COLORS = {
   canvasAngleLabel: "rgb(60, 60, 60)",
   canvasGrid: "rgb(168, 206, 221)",
   canvasPlotBackground: "rgb(250, 250, 250)",
-  canvasPlotBorder: "rgb(180, 180, 180)"
+  canvasPlotBorder: "rgb(180, 180, 180)",
+  spinner: "rgb(0, 117, 149)"
 } as const;
 
 /** 文字サイズ（px） */
@@ -95,6 +95,14 @@ export const TEXT_SIZES = {
 /** フォント */
 export const FONT_FAMILIES = {
   infoValue: "ui-monospace, Menlo, Consolas, monospace"
+} as const;
+
+/** 文字の太さ */
+export const FONT_WEIGHTS = {
+  modalTitle: 600,
+  body: 400,
+  button: 700,
+  infoValue: 700
 } as const;
 
 /** 角丸の半径（px） */

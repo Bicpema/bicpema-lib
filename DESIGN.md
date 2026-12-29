@@ -12,6 +12,7 @@ colors:
     surface-inverse: "oklch(20.5% 0 0)" # neutral-900
     on-surface-inverse: "#ffffff"
     on-surface-inverse-muted: "oklch(87% 0 0)" # neutral-300
+    surface-inverse-hover: "oklch(37.1% 0 0)" # neutral-700
     surface-hover: "oklch(97% 0 0)" # neutral-100
     border: "oklch(92.2% 0 0)" # neutral-200
     border-input: "oklch(87% 0 0)" # neutral-300
@@ -19,6 +20,7 @@ colors:
     border-inverse: "oklch(37.1% 0 0)" # neutral-700
     spinner-track: "oklch(43.9% 0 0)" # neutral-600
     icon-muted: "oklch(55.6% 0 0)" # neutral-500
+    icon-muted-hover: "oklch(37.1% 0 0)" # neutral-700
     button-neutral: "oklch(43.9% 0 0)" # neutral-600
     button-neutral-hover: "oklch(55.6% 0 0)" # neutral-500
     modal-panel: "rgba(0, 0, 0, 0.9)"
@@ -35,6 +37,7 @@ colors:
         tick-label: "rgb(80, 80, 80)"
         title: "rgb(60, 60, 60)"
         angle-arc: "rgba(80, 80, 80, 0.784)"
+        angle-label: "rgb(60, 60, 60)"
         grid: "rgb(168, 206, 221)"
         plot-background: "rgb(250, 250, 250)"
         plot-border: "rgb(180, 180, 180)"
@@ -141,7 +144,9 @@ Bicpemaは物理を学ぶためのシミュレーション教材です。画面�
 
 - 上記のYAMLを、デザインの値の定義元とします。
 - 部品はHTMLのUI（`<bicpema-*>`タグと共通CSSクラス）と、p5のcanvasに描く部品の2種類です。
-- 現時点ではCSSとTypeScriptに値が直接書かれています。値を変えるときは、このファイルと実装の両方を更新してください。
+- 値を変えるときは、このファイルを編集して`npm run build:tokens`を実行し、生成された`src/css/tokens.css`と`src/tokens/design-tokens.ts`もコミットします。
+- CSSではトークン名に`bicpema-`を付けて参照します（例: `bg-bicpema-primary`）。色と文字サイズで同じ名前のトークン（`info-value`）は、`text-(color:--color-bicpema-info-value)`、`text-(length:--text-bicpema-info-value)`のように型と変数で指定します。TypeScriptでは生成された定数を参照します。
+- 影とモーションは生成の対象外です。実装に直接書いているため、値を変えるときはこのファイルと実装の両方を更新してください。
 
 ## Colors
 

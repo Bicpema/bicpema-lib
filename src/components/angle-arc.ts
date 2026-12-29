@@ -1,4 +1,5 @@
 import type p5 from "p5";
+import { COLOR_CHANNELS, TEXT_SIZES } from "../tokens/design-tokens.js";
 
 /** 角度の円弧の見た目に関するオプション */
 export interface AngleArcStyle {
@@ -42,7 +43,7 @@ export function drawAngleArc(
     labelColor,
     weight = 1.5,
     label = "θ",
-    labelFontSize = 14,
+    labelFontSize = TEXT_SIZES.canvasLabel,
     labelOffset = 14
   }: AngleArcStyle = {}
 ): void {
@@ -50,7 +51,7 @@ export function drawAngleArc(
 
   p.push();
   p.noFill();
-  p.stroke(color ?? p.color(80, 80, 80, 200));
+  p.stroke(color ?? p.color(...COLOR_CHANNELS.canvasAngleArc));
   p.strokeWeight(weight);
   // p5のarcは開始角から終了角へ時計回りに描くため、符号を反転して小さい方を開始角にする
   p.arc(x, y, radius * 2, radius * 2, Math.min(-angle, 0), Math.max(-angle, 0));
@@ -58,7 +59,7 @@ export function drawAngleArc(
   if (label) {
     const midAngle = -angle / 2;
     p.noStroke();
-    p.fill(labelColor ?? color ?? p.color(60, 60, 60));
+    p.fill(labelColor ?? color ?? p.color(...COLOR_CHANNELS.canvasAngleLabel));
     p.textSize(labelFontSize);
     p.textAlign(p.CENTER, p.CENTER);
     p.text(

@@ -1,6 +1,7 @@
 import type p5 from "p5";
 import { drawArrow, type ArrowStyle } from "./arrow.js";
 import type { CoordinateSystem, Point } from "./coordinate-system.js";
+import { COLOR_CHANNELS } from "../tokens/design-tokens.js";
 
 /** 軸の矢印先端のピクセル位置（省略した辺はキャンバスの端から`margin`内側） */
 export interface AxesExtent {
@@ -161,7 +162,7 @@ export function drawAxes(
   };
 
   p.push();
-  const axisColor = color ?? p.color(0);
+  const axisColor = color ?? p.color(...COLOR_CHANNELS.canvasAxis);
   drawAxisArrows(p, origin, ends, axisColor, {
     showXAxis,
     showYAxis,

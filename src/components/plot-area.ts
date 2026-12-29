@@ -1,6 +1,7 @@
 import type p5 from "p5";
 import type { CoordinateSystem, Point } from "./coordinate-system.js";
 import { drawGrid, type GridBounds } from "./grid.js";
+import { COLOR_CHANNELS, TEXT_SIZES } from "../tokens/design-tokens.js";
 
 /** 背景矩形のオプション */
 export interface PlotBackgroundStyle {
@@ -138,8 +139,8 @@ function drawBackground(
   { left, top, right, bottom }: GridBounds,
   background: PlotBackgroundStyle
 ): void {
-  p.fill(background.fill ?? p.color(250));
-  p.stroke(background.stroke ?? p.color(180));
+  p.fill(background.fill ?? p.color(...COLOR_CHANNELS.canvasPlotBackground));
+  p.stroke(background.stroke ?? p.color(...COLOR_CHANNELS.canvasPlotBorder));
   p.strokeWeight(background.weight ?? 1.5);
   p.rect(left, top, right - left, bottom - top, background.radius ?? 8);
 }
@@ -157,7 +158,7 @@ function drawAxisLine(
   { left, top, right, bottom }: GridBounds,
   axisLine: PlotAxisLineStyle
 ): void {
-  p.stroke(axisLine.color ?? p.color(100));
+  p.stroke(axisLine.color ?? p.color(...COLOR_CHANNELS.canvasAxisLine));
   p.strokeWeight(axisLine.weight ?? 1.5);
   p.line(left, cs.originY, right, cs.originY);
   p.line(cs.originX, top, cs.originX, bottom);
@@ -222,9 +223,9 @@ function drawTickLabels(
   bounds: GridBounds,
   ticks: PlotTicksOptions
 ): void {
-  const { format = String, fontSize = 13, color } = ticks;
+  const { format = String, fontSize = TEXT_SIZES.canvasTick, color } = ticks;
   p.noStroke();
-  p.fill(color ?? p.color(80));
+  p.fill(color ?? p.color(...COLOR_CHANNELS.canvasTickLabel));
   p.textSize(fontSize);
   if (ticks.stepX !== undefined) {
     p.textAlign(p.CENTER, p.TOP);
@@ -251,11 +252,15 @@ function drawPlotLabels(
   bounds: GridBounds,
   labels: PlotLabelsOptions
 ): void {
-  const { axisFontSize = 14, titleFontSize = 16, color } = labels;
+  const {
+    axisFontSize = TEXT_SIZES.canvasLabel,
+    titleFontSize = TEXT_SIZES.canvasTitle,
+    color
+  } = labels;
   const midX = (bounds.left + bounds.right) / 2;
   const midY = (bounds.top + bounds.bottom) / 2;
   p.noStroke();
-  p.fill(color ?? p.color(60));
+  p.fill(color ?? p.color(...COLOR_CHANNELS.canvasTitle));
 
   if (labels.xTitle) {
     p.textSize(axisFontSize);
@@ -291,7 +296,8 @@ function drawLegend(
   series: readonly PlotSeries[],
   legend: PlotLegendStyle
 ): void {
-  const { fontSize = 13, lineHeight = fontSize + 6 } = legend;
+  const { fontSize = TEXT_SIZES.canvasTick, lineHeight = fontSize + 6 } =
+    legend;
   const origin = legend.position ?? { x: bounds.left + 8, y: bounds.top + 8 };
   p.textSize(fontSize);
   p.textAlign(p.LEFT, p.CENTER);

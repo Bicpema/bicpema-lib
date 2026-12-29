@@ -94,7 +94,7 @@ describe("drawPlotArea", () => {
     const p = createMockP();
     drawPlotArea(p, cs, { bounds });
     expect(p.rect).toHaveBeenCalledWith(100, 50, 200, 200, 8);
-    expect(p.fill).toHaveBeenCalledWith("color(250)");
+    expect(p.fill).toHaveBeenCalledWith("color(250,250,250)");
   });
 
   it("backgroundにfalseを渡すと矩形を描画しない", () => {

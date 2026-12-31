@@ -41,6 +41,24 @@ npm run build:storybook  # storybook-static/ に静的ビルド
 
 利用側のリポジトリで変更中の内容を確認するには、利用側で `npm install ../bicpema-lib --no-save` を実行します。
 
+## Storybookのコマンドで影響を確認する
+
+`npx storybook tools` で、変更の影響を受けるstoryを調べられます。
+
+```bash
+npx storybook tools stories changed   # 未コミットの変更が影響するstory
+npx storybook tools stories find-by-component --componentPaths '["<部品の絶対パス>"]'   # 指定した部品を使うstory
+```
+
+次のコマンドは、`npm run storybook` で開発サーバーを起動してから実行します。
+
+```bash
+npx storybook tools stories preview --stories '[{"storyId":"<storyのID>"}]'   # storyのURLを表示する
+npx storybook tools review create --help   # 変更の確認用ページを作る
+```
+
+`npx storybook tools docs` は、HTMLのstoryに対応していないため使えません。
+
 ## 部品の追加
 
 1. `npm run new:component` でひな形（`src/components/<name>.ts` と `test/components/<name>.test.js`）を生成します。

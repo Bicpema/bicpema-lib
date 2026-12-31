@@ -11,7 +11,6 @@ exports[`ChartLineの生成設定 > 省略可能な項目をすべて指定し�
           4,
           2,
         ],
-        "borderWidth": 2,
         "data": [],
         "fill": true,
         "label": "v",
@@ -23,7 +22,6 @@ exports[`ChartLineの生成設定 > 省略可能な項目をすべて指定し�
       },
       {
         "borderColor": "green",
-        "borderWidth": 2,
         "data": [],
         "fill": false,
         "label": "w",
@@ -57,16 +55,9 @@ exports[`ChartLineの生成設定 > 省略可能な項目をすべて指定し�
       "x": {
         "max": 3,
         "min": 0,
-        "ticks": {
-          "font": {
-            "size": 11,
-          },
-        },
+        "ticks": {},
         "title": {
           "display": true,
-          "font": {
-            "size": 12,
-          },
           "text": "b",
         },
         "type": "linear",
@@ -95,6 +86,12 @@ exports[`ChartLineの生成設定 > 省略可能な項目をすべて指定し�
       },
     },
   },
+  "plugins": [
+    {
+      "afterDatasetsDraw": [Function],
+      "id": "bicpemaPointLabel",
+    },
+  ],
   "type": "line",
 }
 `;

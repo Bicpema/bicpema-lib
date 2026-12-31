@@ -3,6 +3,7 @@ import type { Chart, ChartConfiguration, ChartType, Plugin } from "chart.js";
 import { createLazyImporter } from "../utils/lazy-import.js";
 import { getCanvasElement } from "../utils/dom.js";
 import { applyChartFont } from "../utils/font.js";
+import { FONT_FAMILIES } from "../tokens/design-tokens.js";
 import type { SimComponent } from "./sim-component.js";
 
 /** `color` を省略したデータセットに順に割り当てる色（Chart.jsの標準の配色） */
@@ -265,6 +266,7 @@ function buildPointLabelPlugin(datasets: ChartLineDataset[]): Plugin {
         if (!d.pointLabel) return;
         const elements = chart.getDatasetMeta(i).data;
         ctx.save();
+        ctx.font = `12px '${FONT_FAMILIES.body}', sans-serif`;
         ctx.fillStyle = d.color ?? DEFAULT_COLORS[i % DEFAULT_COLORS.length];
         d.data.forEach((point, j) => {
           const element = elements[j];

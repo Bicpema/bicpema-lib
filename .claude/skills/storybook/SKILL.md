@@ -21,6 +21,6 @@ argument-hint: "対象の部品やstory（例: arrow）"
 
 - storyの置き場所と書き方は、[README.mdの「storyの追加」](../../../README.md#storyの追加)と既存のstoryに合わせます。公式の手順は `title` の省略を指示しますが、このリポジトリでは既存のstoryと同じように `title` を指定します。
 - 次の公式スキルは、HTMLのstoryでは使えないため実行しません。
-  - `component-docs`：部品の情報がないため、ソースコードとstoryを読みます。
-  - `test-stories`：`@storybook/addon-vitest` を導入していません。
-  - `setup`：React・Angular・Vue専用です。
+    - `component-docs`：部品の情報がないため、ソースコードとstoryを読みます。
+    - `test-stories`：`@storybook/addon-vitest` を導入していません。
+    - `setup`：React・Angular・Vue専用です。

@@ -31,5 +31,5 @@ export const LongTitle = {
         "とても長いシミュレーション名がナビバーの幅に収まらない場合の表示確認用タイトル"
       )
     ),
-  parameters: { viewport: { defaultViewport: "mobile1" } }
+  globals: { viewport: { value: "mobile1" } }
 };

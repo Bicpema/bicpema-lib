@@ -3,7 +3,7 @@ import type p5 from "p5";
 
 /** 馬の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const HORSE_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2F2025%3DDGI%3Dcellophane-color2_ELK%2FR.jpg?alt=media&token=9e82b742-fe5b-4332-af54-5796f92bd9ba";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fhorse.jpg?alt=media&token=9e82b742-fe5b-4332-af54-5796f92bd9ba";
 
 /**
  * 馬の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

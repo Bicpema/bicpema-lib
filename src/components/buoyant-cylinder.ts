@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 浮力の円柱の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const BUOYANT_CYLINDER_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/buoyantObject.png?alt=media&token=102dab30-459c-4e10-a002-748b7d3598ce";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fbuoyant-object.png?alt=media&token=102dab30-459c-4e10-a002-748b7d3598ce";
 
 /**
  * 浮力の円柱の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

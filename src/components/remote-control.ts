@@ -3,11 +3,11 @@ import type p5 from "p5";
 
 /** 屈折率を操作するリモコンの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const REFRACTIVE_INDEX_REMOTE_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Frefraction%2FnRemocon.png?alt=media&token=5777700a-453e-4416-a110-bad723a98401";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fn-remocon.png?alt=media&token=5777700a-453e-4416-a110-bad723a98401";
 
 /** 回転角を操作するリモコンの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const ROTATION_ANGLE_REMOTE_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Frefraction%2FrotateRemocon.png?alt=media&token=d23133ee-6729-4f07-829f-64cbf5eefec5";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Frotate-remocon.png?alt=media&token=d23133ee-6729-4f07-829f-64cbf5eefec5";
 
 /**
  * リモコンの画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

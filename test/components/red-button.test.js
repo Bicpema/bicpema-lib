@@ -19,6 +19,6 @@ describe("drawRedButton", () => {
   });
 
   it("赤いボタンの画像のURLを公開する", () => {
-    expect(RED_BUTTON_IMAGE_URL).toContain("redButton.png");
+    expect(RED_BUTTON_IMAGE_URL).toContain("red-button.png");
   });
 });

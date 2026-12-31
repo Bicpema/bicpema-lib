@@ -19,6 +19,6 @@ describe("drawBuilding", () => {
   });
 
   it("ビルの画像のURLを公開する", () => {
-    expect(BUILDING_IMAGE_URL).toContain("tallBuilding.png");
+    expect(BUILDING_IMAGE_URL).toContain("tall-building.png");
   });
 });

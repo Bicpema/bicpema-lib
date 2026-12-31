@@ -20,7 +20,7 @@ describe("drawCart", () => {
   });
 
   it("台車の画像のURLを公開する", () => {
-    expect(SIMPLE_TROLLEY_IMAGE_URL).toContain("simpleTrolley.png");
-    expect(REAL_TROLLEY_IMAGE_URL).toContain("realTrolley.png");
+    expect(SIMPLE_TROLLEY_IMAGE_URL).toContain("simple-trolley.png");
+    expect(REAL_TROLLEY_IMAGE_URL).toContain("real-trolley.png");
   });
 });

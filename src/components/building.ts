@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** ビルの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const BUILDING_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FtallBuilding.png?alt=media&token=0c3ed88a-8055-46f6-a46d-da8c924446e3";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Ftall-building.png?alt=media&token=0c3ed88a-8055-46f6-a46d-da8c924446e3";
 
 /**
  * ビルの画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

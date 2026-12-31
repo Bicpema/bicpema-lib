@@ -21,8 +21,8 @@ describe("drawLensObject", () => {
   });
 
   it("レンズの物体の画像のURLを公開する", () => {
-    expect(CANDLE_IMAGE_URL).toContain("candleImg.png");
-    expect(LETTER_F_IMAGE_URL).toContain("fImg.png");
-    expect(LED_IMAGE_URL).toContain("ledImg.png");
+    expect(CANDLE_IMAGE_URL).toContain("candle.png");
+    expect(LETTER_F_IMAGE_URL).toContain("f.png");
+    expect(LED_IMAGE_URL).toContain("led.png");
   });
 });

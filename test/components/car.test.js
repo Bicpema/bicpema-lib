@@ -21,8 +21,8 @@ describe("drawCar", () => {
   });
 
   it("車の画像のURLを公開する", () => {
-    expect(YELLOW_MODEL_CAR_IMAGE_URL).toContain("yCar.png");
-    expect(RED_MODEL_CAR_IMAGE_URL).toContain("rCar.png");
-    expect(YELLOW_CAR_IMAGE_URL).toContain("yellowCar.png");
+    expect(YELLOW_MODEL_CAR_IMAGE_URL).toContain("y-car.png");
+    expect(RED_MODEL_CAR_IMAGE_URL).toContain("r-car.png");
+    expect(YELLOW_CAR_IMAGE_URL).toContain("yellow-car.png");
   });
 });

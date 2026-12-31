@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 熱量計の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const CALORIMETER_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/stirringVessel.png?alt=media&token=665a56ef-4ff2-487c-bc9d-3089b1609699";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fstirring-vessel.png?alt=media&token=665a56ef-4ff2-487c-bc9d-3089b1609699";
 
 /**
  * 熱量計の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

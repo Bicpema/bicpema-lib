@@ -16,6 +16,6 @@ describe("drawSpring", () => {
   });
 
   it("ばねの画像のURLを公開する", () => {
-    expect(SPRING_IMAGE_URL).toContain("springImg.png");
+    expect(SPRING_IMAGE_URL).toContain("spring.png");
   });
 });

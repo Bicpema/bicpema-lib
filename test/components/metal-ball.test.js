@@ -19,6 +19,6 @@ describe("drawMetalBall", () => {
   });
 
   it("金属球の画像のURLを公開する", () => {
-    expect(METAL_BALL_IMAGE_URL).toContain("metalBallImg.png");
+    expect(METAL_BALL_IMAGE_URL).toContain("metal-ball.png");
   });
 });

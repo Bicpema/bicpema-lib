@@ -19,6 +19,6 @@ describe("drawBuoyantCylinder", () => {
   });
 
   it("浮力の円柱の画像のURLを公開する", () => {
-    expect(BUOYANT_CYLINDER_IMAGE_URL).toContain("buoyantObject.png");
+    expect(BUOYANT_CYLINDER_IMAGE_URL).toContain("buoyant-object.png");
   });
 });

@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 金属球の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const METAL_BALL_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FmetalBallImg.png?alt=media&token=97e75efc-9412-406f-af82-8c6c753a3d2a";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fmetal-ball.png?alt=media&token=97e75efc-9412-406f-af82-8c6c753a3d2a";
 
 /**
  * 金属球の画像を、中心を基準に指定した直径で描画する。

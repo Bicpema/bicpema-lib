@@ -2,11 +2,11 @@ import type p5 from "p5";
 
 /** 台車の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const SIMPLE_TROLLEY_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/simpleTrolley.png?alt=media&token=f614f2c8-188e-4d34-807c-d48ffd21d95c";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fsimple-trolley.png?alt=media&token=f614f2c8-188e-4d34-807c-d48ffd21d95c";
 
 /** 力学台車の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const REAL_TROLLEY_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/realTrolley.png?alt=media&token=dd68620c-22aa-43e7-9963-dc953989662e";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Freal-trolley.png?alt=media&token=dd68620c-22aa-43e7-9963-dc953989662e";
 
 /**
  * 台車の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

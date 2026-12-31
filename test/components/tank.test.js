@@ -20,7 +20,7 @@ describe("drawTank", () => {
   });
 
   it("水槽の画像のURLを公開する", () => {
-    expect(TANK_IMAGE_URL).toContain("waterTank.png");
+    expect(TANK_IMAGE_URL).toContain("water-tank.png");
   });
 });
 

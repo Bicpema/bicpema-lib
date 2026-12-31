@@ -19,6 +19,6 @@ describe("drawCalorimeter", () => {
   });
 
   it("熱量計の画像のURLを公開する", () => {
-    expect(CALORIMETER_IMAGE_URL).toContain("stirringVessel.png");
+    expect(CALORIMETER_IMAGE_URL).toContain("stirring-vessel.png");
   });
 });

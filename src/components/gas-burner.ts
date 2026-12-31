@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** ガスバーナーの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const GAS_BURNER_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/gasBurner.png?alt=media&token=20f7ca3b-dc1d-4459-8bd9-01bd6b5d3b94";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fgas-burner.png?alt=media&token=20f7ca3b-dc1d-4459-8bd9-01bd6b5d3b94";
 
 /**
  * ガスバーナーの画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

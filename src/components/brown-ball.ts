@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 茶色の球の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const BROWN_BALL_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FbrownBall.png?alt=media&token=573180c7-0aff-40cd-b31c-51b5e83dda2e";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fbrown-ball.png?alt=media&token=573180c7-0aff-40cd-b31c-51b5e83dda2e";
 
 /**
  * 茶色の球の画像を、中心を基準に指定した直径で描画する。

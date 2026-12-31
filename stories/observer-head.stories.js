@@ -21,11 +21,9 @@ export const Default = {
     createP5Story((p) => {
       /** @type {import("p5").Image} */
       let image;
-      p.preload = () => {
-        image = p.loadImage(OBSERVER_HEAD_IMAGE_URL);
-      };
-      p.setup = () => {
+      p.setup = async () => {
         p.createCanvas(400, 300);
+        image = await p.loadImage(OBSERVER_HEAD_IMAGE_URL);
       };
       p.draw = () => {
         // 線が薄い画像のため、背景を暗くして表示する

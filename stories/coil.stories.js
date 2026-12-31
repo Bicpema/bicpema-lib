@@ -24,12 +24,12 @@ export const Default = {
       let coil1;
       /** @type {import("p5").Image} */
       let coil2;
-      p.preload = () => {
-        coil1 = p.loadImage(COIL1_IMAGE_URL);
-        coil2 = p.loadImage(COIL2_IMAGE_URL);
-      };
-      p.setup = () => {
+      p.setup = async () => {
         p.createCanvas(400, 300);
+        [coil1, coil2] = await Promise.all([
+          p.loadImage(COIL1_IMAGE_URL),
+          p.loadImage(COIL2_IMAGE_URL)
+        ]);
       };
       p.draw = () => {
         p.background(255);

@@ -50,21 +50,9 @@ let probe: p5.Graphics | null = null;
 /** フォントの読み込み完了時の処理を登録済みかどうか */
 let watchingFonts = false;
 
-/**
- * 2Dのp5.Graphicsを破棄する。
- * p5 1.11系の `remove()` は、内部の2Dレンダラーが存在しない `_elements` を参照して
- * 例外になるため、空の配列を用意してから呼ぶ。
- * @param graphics - 破棄するグラフィックス
- */
-function removeGraphics(graphics: p5.Graphics): void {
-  const target = graphics as p5.Graphics & { _elements?: unknown[] };
-  target._elements ??= [];
-  target.remove();
-}
-
 /** キャッシュしたテクスチャを全て破棄する */
 function clearCache(): void {
-  cache.forEach((c) => removeGraphics(c.graphics));
+  cache.forEach((c) => c.graphics.remove());
   cache.clear();
 }
 
@@ -141,7 +129,7 @@ function getTextTexture(
 /**
  * WEBGLキャンバスにテキストを描画する。
  *
- * p5.js（1.x）のWEBGLでは、`loadFont()` で読み込んだフォントがないと `text()` が
+ * p5.jsのWEBGLでは、`loadFont()` で読み込んだフォントがないと `text()` が
  * 描画されない。外部フォントに依存せずブラウザ・OSのデフォルトフォントで描画するため、
  * 2Dグラフィックスに文字を描いてテクスチャとして貼り付ける。
  * 描画位置は現在の座標変換のXY平面上で、`p.text(str, x, y, z)` と同様に指定する。

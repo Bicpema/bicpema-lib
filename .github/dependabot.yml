@@ -14,8 +14,6 @@ updates:
     ignore:
       - dependency-name: "p5"
         update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/p5"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "chart.js"
         update-types: ["version-update:semver-major"]
     # storybook本体と@storybook/*はバージョンを揃える必要があるため、1つのPRにまとめる

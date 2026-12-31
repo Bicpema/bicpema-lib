@@ -19,6 +19,6 @@ describe("drawObserverHead", () => {
   });
 
   it("観察者の横顔の画像のURLを公開する", () => {
-    expect(OBSERVER_HEAD_IMAGE_URL).toContain("headImg.png");
+    expect(OBSERVER_HEAD_IMAGE_URL).toContain("head.png");
   });
 });

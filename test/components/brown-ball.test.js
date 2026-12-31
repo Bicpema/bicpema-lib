@@ -19,6 +19,6 @@ describe("drawBrownBall", () => {
   });
 
   it("茶色の球の画像のURLを公開する", () => {
-    expect(BROWN_BALL_IMAGE_URL).toContain("brownBall.png");
+    expect(BROWN_BALL_IMAGE_URL).toContain("brown-ball.png");
   });
 });

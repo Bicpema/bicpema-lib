@@ -16,6 +16,6 @@ describe("drawBook", () => {
   });
 
   it("本の画像のURLを公開する", () => {
-    expect(BOOK_IMAGE_URL).toContain("book2.png");
+    expect(BOOK_IMAGE_URL).toContain("book-2.png");
   });
 });

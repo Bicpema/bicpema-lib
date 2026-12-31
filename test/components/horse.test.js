@@ -17,6 +17,6 @@ describe("drawHorse", () => {
   });
 
   it("馬の画像のURLを公開する", () => {
-    expect(HORSE_IMAGE_URL).toContain("R.jpg");
+    expect(HORSE_IMAGE_URL).toContain("horse.jpg");
   });
 });

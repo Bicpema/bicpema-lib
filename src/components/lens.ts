@@ -2,11 +2,11 @@ import type p5 from "p5";
 
 /** 凸レンズの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const CONVEX_LENS_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FconvexLensImg.png?alt=media&token=f1ead4c8-c3d6-48e5-9ce0-9d58472ddc4e";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fconvex-lens.png?alt=media&token=f1ead4c8-c3d6-48e5-9ce0-9d58472ddc4e";
 
 /** 凹レンズの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const CONCAVE_LENS_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FconcaveLensImg.png?alt=media&token=532033e6-c0c0-42bd-9233-299598280f91";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fconcave-lens.png?alt=media&token=532033e6-c0c0-42bd-9233-299598280f91";
 
 /**
  * レンズの画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

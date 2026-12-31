@@ -20,7 +20,7 @@ describe("drawLens", () => {
   });
 
   it("レンズの画像のURLを公開する", () => {
-    expect(CONVEX_LENS_IMAGE_URL).toContain("convexLensImg.png");
-    expect(CONCAVE_LENS_IMAGE_URL).toContain("concaveLensImg.png");
+    expect(CONVEX_LENS_IMAGE_URL).toContain("convex-lens.png");
+    expect(CONCAVE_LENS_IMAGE_URL).toContain("concave-lens.png");
   });
 });

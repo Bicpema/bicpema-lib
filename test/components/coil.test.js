@@ -20,10 +20,10 @@ describe("drawCoil", () => {
   });
 
   it("一次コイルの画像のURLを公開する", () => {
-    expect(COIL1_IMAGE_URL).toContain("coil1.png");
+    expect(COIL1_IMAGE_URL).toContain("coil-1.png");
   });
 
   it("二次コイルの画像のURLを公開する", () => {
-    expect(COIL2_IMAGE_URL).toContain("coil2.png");
+    expect(COIL2_IMAGE_URL).toContain("coil-2.png");
   });
 });

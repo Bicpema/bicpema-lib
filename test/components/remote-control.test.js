@@ -21,7 +21,7 @@ describe("drawRemoteControl", () => {
   });
 
   it("リモコンの画像のURLを公開する", () => {
-    expect(REFRACTIVE_INDEX_REMOTE_IMAGE_URL).toContain("nRemocon.png");
-    expect(ROTATION_ANGLE_REMOTE_IMAGE_URL).toContain("rotateRemocon.png");
+    expect(REFRACTIVE_INDEX_REMOTE_IMAGE_URL).toContain("n-remocon.png");
+    expect(ROTATION_ANGLE_REMOTE_IMAGE_URL).toContain("rotate-remocon.png");
   });
 });

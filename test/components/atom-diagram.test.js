@@ -19,6 +19,6 @@ describe("drawAtomDiagram", () => {
   });
 
   it("原子の図の画像のURLを公開する", () => {
-    expect(ATOM_DIAGRAM_IMAGE_URL).toContain("atomImage.png");
+    expect(ATOM_DIAGRAM_IMAGE_URL).toContain("atom-image.png");
   });
 });

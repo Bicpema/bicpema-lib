@@ -19,6 +19,6 @@ describe("drawTransformerCore", () => {
   });
 
   it("変圧器の鉄心の画像のURLを公開する", () => {
-    expect(TRANSFORMER_CORE_IMAGE_URL).toContain("Transformer.png");
+    expect(TRANSFORMER_CORE_IMAGE_URL).toContain("transformer.png");
   });
 });

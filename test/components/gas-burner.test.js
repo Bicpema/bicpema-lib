@@ -19,6 +19,6 @@ describe("drawGasBurner", () => {
   });
 
   it("ガスバーナーの画像のURLを公開する", () => {
-    expect(GAS_BURNER_IMAGE_URL).toContain("gasBurner.png");
+    expect(GAS_BURNER_IMAGE_URL).toContain("gas-burner.png");
   });
 });

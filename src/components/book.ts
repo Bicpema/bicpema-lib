@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 本の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const BOOK_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/book2.png?alt=media&token=5a1cd40b-af41-424e-90a3-7372fe30957b";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fbook-2.png?alt=media&token=5a1cd40b-af41-424e-90a3-7372fe30957b";
 
 /**
  * 本の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

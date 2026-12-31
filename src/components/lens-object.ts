@@ -2,15 +2,15 @@ import type p5 from "p5";
 
 /** ろうそくの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const CANDLE_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FcandleImg.png?alt=media&token=bd84d70f-cd4a-4982-ad30-14aa8fc3d623";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcandle.png?alt=media&token=bd84d70f-cd4a-4982-ad30-14aa8fc3d623";
 
 /** 文字Fの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const LETTER_F_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FfImg.png?alt=media&token=11fe7f35-31c9-4c5e-900f-a5f36ecfd2bc";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Ff.png?alt=media&token=11fe7f35-31c9-4c5e-900f-a5f36ecfd2bc";
 
 /** LEDの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const LED_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fcommon%2FledImg.png?alt=media&token=b8959687-c7c6-4734-907b-7aedd30bee0f";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fled.png?alt=media&token=b8959687-c7c6-4734-907b-7aedd30bee0f";
 
 /**
  * レンズの物体の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

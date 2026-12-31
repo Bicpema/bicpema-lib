@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 赤いボタンの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const RED_BUTTON_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fred-button.png?alt=media&token=519d5552-ac04-4fc2-8863-b8bc5e2fd174";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fred-button.png?alt=media&token=519d5552-ac04-4fc2-8863-b8bc5e2fd174";
 
 /**
  * 赤いボタンの画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

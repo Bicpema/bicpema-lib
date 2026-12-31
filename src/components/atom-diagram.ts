@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 原子の図の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const ATOM_DIAGRAM_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fatom-image.png?alt=media&token=9583f019-b011-419b-a27e-8e769e435788";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fatom-image.png?alt=media&token=9583f019-b011-419b-a27e-8e769e435788";
 
 /**
  * 原子の図の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

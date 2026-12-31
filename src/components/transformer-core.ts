@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 変圧器の鉄心の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const TRANSFORMER_CORE_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Ftransformer.png?alt=media&token=70310a44-504b-4e40-8180-c0806ca6a925";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Ftransformer.png?alt=media&token=70310a44-504b-4e40-8180-c0806ca6a925";
 
 /**
  * 変圧器の鉄心の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 炎の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const FLAME_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fflame.png?alt=media&token=1e8a3133-f779-47fd-9236-489515c0cbb6";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fflame.png?alt=media&token=1e8a3133-f779-47fd-9236-489515c0cbb6";
 
 /**
  * 炎の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

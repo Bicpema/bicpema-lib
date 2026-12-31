@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 水槽の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const TANK_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fwater-tank.png?alt=media&token=54c843b3-9823-47b0-9a66-0ad3f947afd3";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fwater-tank.png?alt=media&token=54c843b3-9823-47b0-9a66-0ad3f947afd3";
 
 /** 水槽の元画像内で、水面の手前側の線がある帯の上端のY座標（画像を計測した値） */
 const WATER_LINE_SRC_Y_START = 288;

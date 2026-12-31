@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** 地面の画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const GROUND_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fground.png?alt=media&token=b86c838e-5bb3-4ff5-9e1a-befd7f8c5810";
 
 /**
  * 地面の画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

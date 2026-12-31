@@ -2,7 +2,7 @@ import type p5 from "p5";
 
 /** おもりの画像のURL。利用側で`p5.loadImage()`に渡して読み込む */
 export const WEIGHT_IMAGE_URL =
-  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/public%2Fassets%2Fimg%2Fweight.png?alt=media&token=89d6b90d-9d1e-4bf1-ae06-cb7a7b1d9b49";
+  "https://firebasestorage.googleapis.com/v0/b/bicpema.firebasestorage.app/o/img%2Fweight.png?alt=media&token=89d6b90d-9d1e-4bf1-ae06-cb7a7b1d9b49";
 
 /**
  * おもりの画像を、左上を基準に指定した範囲へ引き伸ばして描画する。

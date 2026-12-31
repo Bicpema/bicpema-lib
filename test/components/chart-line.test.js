@@ -250,3 +250,165 @@ describe("ChartLineの生成設定", () => {
     expect(chartInstances[0].config).toMatchSnapshot();
   });
 });
+
+describe("ChartLineの追加設定", () => {
+  beforeEach(() => {
+    chartInstances.length = 0;
+  });
+
+  /**
+   * @param {any} options - ChartLineの設定
+   * @returns {Promise<{ line: any, chart: any }>} 生成した部品とチャート
+   */
+  async function create(options) {
+    const line = new ChartLine(options);
+    line.update();
+    await flush();
+    return { line, chart: chartInstances[0] };
+  }
+
+  it("maxを省略した軸はmin・maxを指定せず、Chart.jsの自動調整に任せる", async () => {
+    const { chart } = await create(
+      createOptions({ axes: [{ id: "x", direction: "x", title: "t" }] })
+    );
+    expect(chart.options.scales.x).not.toHaveProperty("min");
+    expect(chart.options.scales.x).not.toHaveProperty("max");
+  });
+
+  it("目盛りの間隔・表記・非表示と、文字・グリッドの色を渡す", async () => {
+    const { chart } = await create(
+      createOptions({
+        textColor: "white",
+        gridColor: "gray",
+        axes: [
+          {
+            id: "y",
+            direction: "y",
+            title: "N",
+            max: 1,
+            tickStep: 0.5,
+            tickFormat: (/** @type {number} */ value) => `${value}個`,
+            hideTicks: true
+          }
+        ]
+      })
+    );
+    const { ticks, title, grid } = chart.options.scales.y;
+    expect(ticks.stepSize).toBe(0.5);
+    expect(ticks.callback("1")).toBe("1個");
+    expect(ticks.display).toBe(false);
+    expect(ticks.color).toBe("white");
+    expect(title.color).toBe("white");
+    expect(grid.color).toBe("gray");
+    expect(chart.options.plugins.title.color).toBe("white");
+    expect(chart.options.plugins.legend.labels.color).toBe("white");
+  });
+
+  it("colorを省略すると配色を順に割り当てる", async () => {
+    const { chart } = await create(
+      createOptions({
+        datasets: [
+          { label: "a", data: [] },
+          { label: "b", data: [] }
+        ]
+      })
+    );
+    const colors = chart.data.datasets.map(
+      (/** @type {any} */ d) => d.borderColor
+    );
+    expect(colors).toEqual(["#36a2eb", "#ff6384"]);
+  });
+
+  it("labelとcolorの書き換え、setTitleをupdateで反映する", async () => {
+    const opts = createOptions();
+    const { line, chart } = await create(opts);
+    chart.options.plugins = { title: { text: "t", display: true } };
+    opts.datasets[0].label = "w";
+    opts.datasets[0].color = "blue";
+    line.setTitle("new");
+    line.update();
+    expect(chart.data.datasets[0]).toMatchObject({
+      label: "w",
+      borderColor: "blue"
+    });
+    expect(chart.options.plugins.title.text).toBe("new");
+  });
+
+  it("pointLabelの文字列を点の横に描き、端では内側へ寄せる", async () => {
+    const { chart } = await create(
+      createOptions({
+        datasets: [
+          {
+            label: "p",
+            color: "red",
+            data: [
+              { x: 1, y: 2 },
+              { x: 9, y: 9 }
+            ],
+            pointLabel: (/** @type {any} */ point) => `(${point.x}, ${point.y})`
+          }
+        ]
+      })
+    );
+    /** @type {any[]} */
+    const calls = [];
+    /** @type {any} */
+    const ctx = {
+      save: vi.fn(),
+      restore: vi.fn(),
+      measureText: () => ({ width: 30 }),
+      /**
+       * @param {string} text - 文字列
+       * @param {number} x - x座標
+       * @param {number} y - y座標
+       */
+      fillText(text, x, y) {
+        calls.push([text, x, y, this.textAlign, this.textBaseline]);
+      }
+    };
+    chart.config.plugins[0].afterDatasetsDraw({
+      ctx,
+      chartArea: { right: 100, top: 0 },
+      getDatasetMeta: () => ({
+        data: [
+          { x: 10, y: 50 },
+          { x: 90, y: 5 }
+        ]
+      })
+    });
+    expect(calls).toEqual([
+      ["(1, 2)", 18, 42, "left", "bottom"],
+      ["(9, 9)", 82, 13, "right", "top"]
+    ]);
+  });
+});
+
+describe("ChartLineの目盛り・凡例・軸タイトル", () => {
+  beforeEach(() => {
+    chartInstances.length = 0;
+  });
+
+  it("tickValuesの目盛り、凡例の除外、線なし、軸タイトルの更新を反映する", async () => {
+    const opts = createOptions({
+      axes: [{ id: "x", direction: "x", title: "a", tickValues: [1, 4] }],
+      datasets: [
+        { label: "p", data: [], showLine: false, hideInLegend: true },
+        { label: "q", data: [] }
+      ]
+    });
+    const line = new ChartLine(opts);
+    line.update();
+    await flush();
+    const chart = chartInstances[0];
+    const scale = { ticks: [] };
+    chart.options.scales.x.afterBuildTicks(scale);
+    expect(scale.ticks).toEqual([{ value: 1 }, { value: 4 }]);
+    const { filter } = chart.options.plugins.legend.labels;
+    expect(filter({ datasetIndex: 0 })).toBe(false);
+    expect(filter({ datasetIndex: 1 })).toBe(true);
+    expect(chart.data.datasets[0].showLine).toBe(false);
+    opts.axes[0].title = "b";
+    line.update();
+    expect(chart.options.scales.x.title.text).toBe("b");
+  });
+});

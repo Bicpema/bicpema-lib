@@ -1,6 +1,6 @@
 ---
 name: issue-create
-description: "Issue 起票の標準ワークフローを提供するスキルです。テンプレートに沿った本文作成とラベルの付与を行います。使用例: 新規 Issue の起票、残作業の Issue 切り出し。"
+description: "Issue 起票の標準ワークフローを提供するスキルです。テンプレートに沿った本文作成とAssignees・Labels・Milestone・Project などの設定を行います。使用例: 新規 Issue の起票、残作業の Issue 切り出し。"
 argument-hint: "起票内容（例: 矢印部品に線の太さの指定を追加）"
 ---
 
@@ -22,8 +22,8 @@ argument-hint: "起票内容（例: 矢印部品に線の太さの指定を追�
 3. 不明確な仕様（要件・挙動・スコープ・クローズ条件）を洗い出し、`AskUserQuestion` でユーザーに確認します。AI が推測で仕様を決めて本文に書くことはしません。調べて確定できることは先に調べ、質問しません。
 4. 整理した本文をユーザーに提示し、承認を得ます。
 5. ラベルは `gh label list` で確認して選びます。判断できない場合は `not triaged` とします。
-6. 本文を一時ファイルに書き出し、`gh issue create --title ... --body-file ... --label ...` で起票します。
-7. `gh issue view <番号> --json labels` で設定内容を確認し、Issue 番号と URL を報告します。
+6. 本文を一時ファイルに書き出し、`gh issue create --title ... --body-file ... --assignee @me --label ... --milestone ... --project Bicpema` で起票し、[AGENTS.md の「IssueとPull Requestのメタデータ」](../../../AGENTS.md#issueとpull-requestのメタデータ)の残りの項目（Type・Priority・Effort など）を設定します。
+7. `gh issue view <番号> --json assignees,labels,milestone,projectItems,issueType` と Priority・Effort の値を確認し、Issue 番号と URL を報告します。
 
 ## 非対象
 
@@ -35,4 +35,4 @@ argument-hint: "起票内容（例: 矢印部品に線の太さの指定を追�
 - [ ] 本文が日本語で、テンプレート構成に沿っている
 - [ ] 不明点をユーザーに確認し、AI が独断で決めた仕様が含まれていない
 - [ ] 起票前に本文をユーザーへ提示し、承認を得ている
-- [ ] ラベルが設定されている
+- [ ] Assignees・Labels・Milestone・Project・Type・Priority・Effort がすべて設定されている

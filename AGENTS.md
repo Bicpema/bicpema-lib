@@ -30,6 +30,23 @@ UIや描画部品を変更するときは、[DESIGN.md](./DESIGN.md) を読ん�
 
 日本語で記述し、先頭に変更の種類を示す接頭辞を付けてください（`feat:` / `fix:` / `docs:` / `style:` / `refactor:` / `perf:` / `test:` / `chore:`）。
 
+## IssueとPull Requestのメタデータ
+
+IssueとPull Requestは、以下の項目をすべて設定します。作成時に設定し、作成後に `gh issue view` / `gh pr view` で空欄がないことを確認してください。値を決められない項目や、選べる値がない項目（オープンなMilestoneがないなど）は、空欄のままにせずユーザーに確認します。
+
+| 項目             | 対象      | 値                                                                                                                               |
+| ---------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Assignees        | Issue・PR | 作業者（`--assignee @me`）                                                                                                       |
+| Labels           | Issue・PR | `gh label list` から選ぶ。PRは関連Issueと同じ値                                                                                  |
+| Milestone        | Issue・PR | オープンなMilestoneから選ぶ。PRは関連Issueと同じ値                                                                               |
+| Project          | Issue・PR | `Bicpema`（`--project Bicpema`）。Statusは作業状況に合わせる                                                                     |
+| Reviewers        | PR        | `ohiaeni`（`--reviewer ohiaeni`）。作成者が `ohiaeni` の場合は指定できないため空欄                                               |
+| Type             | Issue     | `Task` / `Bug` / `Feature`（`gh issue edit <番号> --type <値>`）                                                                 |
+| Priority・Effort | Issue     | [Priority/Effortの設定](https://github.com/Bicpema/bicpema/blob/main/AGENTS.md#priorityeffortの設定issue-fields-api)の手順で設定 |
+| Blocked by       | Issue     | 依存関係がある場合に[設定](https://github.com/Bicpema/bicpema/blob/main/AGENTS.md#blocked-by--blockingの設定)                    |
+
+関連Issueに空欄がある場合は、先にIssueを設定してからPRに同じ値を付けます。
+
 ## ブランチ運用方針
 
 - ブランチは `main` から `<type>/<内容を表す簡潔な日本語スラッグ>` の形式で作成します。`<type>` は `feat:` の場合は `feature`、それ以外はコミットメッセージの接頭辞と同じです。

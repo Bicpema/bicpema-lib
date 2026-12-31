@@ -1,4 +1,6 @@
 import type p5 from "p5";
+import { FONT_FAMILIES } from "../tokens/design-tokens.js";
+import { onFontsLoaded } from "../utils/font.js";
 
 /** WEBGLテキストの水平方向の揃え */
 export type WebglTextAlign = "left" | "center" | "right";
@@ -45,6 +47,15 @@ const cache = new Map<string, CachedText>();
 /** 文字列の寸法を測るための共用グラフィックス（最初の利用時に生成する） */
 let probe: p5.Graphics | null = null;
 
+/** フォントの読み込み完了時の処理を登録済みかどうか */
+let watchingFonts = false;
+
+/** キャッシュしたテクスチャを全て破棄する */
+function clearCache(): void {
+  cache.forEach((c) => c.graphics.remove());
+  cache.clear();
+}
+
 /**
  * 文字列を2Dのp5.Graphicsに描画してテクスチャ情報を更新する。
  * @param p - p5インスタンス
@@ -61,6 +72,7 @@ function renderText(
   color: number[]
 ): CachedText {
   probe ??= p.createGraphics(1, 1);
+  probe.textFont(FONT_FAMILIES.body);
   probe.textSize(size);
   const width = Math.ceil(probe.textWidth(text)) + 4;
   const ascent = Math.ceil(probe.textAscent()) + 2;
@@ -76,6 +88,7 @@ function renderText(
   graphics.clear();
   graphics.noStroke();
   graphics.fill(...(color as [number]));
+  graphics.textFont(FONT_FAMILIES.body);
   graphics.textSize(size);
   graphics.textAlign(p.LEFT, p.BASELINE);
   graphics.text(text, 2, ascent);
@@ -93,6 +106,11 @@ function getTextTexture(
   text: string,
   options: { size: number; color: number[]; slot?: string }
 ): CachedText {
+  // 代替フォントで作ったテクスチャは、フォントの読み込み後に作り直す
+  if (!watchingFonts) {
+    watchingFonts = true;
+    onFontsLoaded(clearCache);
+  }
   const { size, color, slot } = options;
   const base = `${size}|${color.join(",")}`;
   // スロット指定時は同じスロットのテクスチャを使い回し、文字列が変わったときだけ再描画する
@@ -101,8 +119,7 @@ function getTextTexture(
   if (hit && hit.text === text) return hit;
 
   if (!hit && cache.size >= MAX_CACHE_SIZE) {
-    cache.forEach((c) => c.graphics.remove());
-    cache.clear();
+    clearCache();
   }
   const entry = renderText(p, hit ?? null, text, size, color);
   cache.set(key, entry);

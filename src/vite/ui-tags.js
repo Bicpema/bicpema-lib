@@ -38,22 +38,40 @@ const DEFAULT_PLAY_CONTROLS_POSITION_CLASS =
 // idはsrc/ui/play-controls.tsのbind*Controls()に渡すセレクタとして使う
 const RESET_CONTROL = {
   id: "resetButton",
-  text: "🔄 リセット",
+  icon: "arrow-clockwise",
+  text: "リセット",
   colorClass: "btn-neutral"
 };
 const PLAY_CONTROLS = {
   toggle: [
     RESET_CONTROL,
-    { id: "playPauseButton", text: "▶ 開始", colorClass: "btn-primary" }
+    {
+      id: "playPauseButton",
+      icon: "play-fill",
+      text: "開始",
+      colorClass: "btn-primary"
+    }
   ],
   "start-stop": [
     RESET_CONTROL,
-    { id: "startButton", text: "▶ 開始", colorClass: "btn-primary" },
-    { id: "stopButton", text: "⏸ 一時停止", colorClass: "btn-primary" }
+    {
+      id: "startButton",
+      icon: "play-fill",
+      text: "開始",
+      colorClass: "btn-primary"
+    },
+    {
+      id: "stopButton",
+      icon: "pause-fill",
+      text: "一時停止",
+      colorClass: "btn-primary"
+    }
   ],
   reset: [RESET_CONTROL]
 };
 const DEFAULT_ICON_SIZE = "16";
+// ボタンの文字サイズに追従させる。src/ui/button-icon.tsのICON_CLASSと値を揃える
+const BUTTON_ICON_CLASS = "inline-block h-[1em] w-[1em] align-[-0.125em]";
 const TOP_PAGE_PATH = "/";
 // 直前のページが戻り先と同じ場合のみ履歴を1つ戻り、スクロール位置を保ったまま解説ページへ戻す。
 // 教科書のQRコード等から直接開いた場合（履歴に戻り先がない場合）は、hrefの戻り先へ遷移する。
@@ -145,6 +163,15 @@ export function renderLoadingSpinner() {
 }
 
 /**
+ * ボタンの文言の前に置くアイコン。
+ * @param {string} name
+ * @returns {string}
+ */
+function renderButtonIcon(name) {
+  return renderIcon({ name, className: BUTTON_ICON_CLASS });
+}
+
+/**
  * 設定モーダルを開くボタン。開閉はinitModal()の`.js-settings-modal-open`で行う。
  * @param {{ id?: string, positionClass?: string }} options
  *   id: ボタンに付与するid。positionClass: ラッパーの配置クラス（未指定時は右上）
@@ -161,7 +188,7 @@ export function renderSettingsButton({
           class="js-settings-modal-open btn-settings-modal-open"
           aria-label="${DEFAULT_SETTINGS_LABEL}"
         >
-          ⚙ 設定
+          ${renderButtonIcon("gear-fill")} 設定
         </button>
       </div>`;
 }
@@ -189,8 +216,8 @@ export function renderPlayControls({
   const buttons = PLAY_CONTROLS[
     /** @type {keyof typeof PLAY_CONTROLS} */ (mode)
   ].map(
-    ({ id, text, colorClass }) =>
-      `<button type="button" id="${id}" class="${colorClass} btn-floating">${text}</button>`
+    ({ id, icon, text, colorClass }) =>
+      `<button type="button" id="${id}" class="${colorClass} btn-floating">${renderButtonIcon(icon)} ${text}</button>`
   );
   const body = bodyHtml.trim();
   return `<div class="${escapeAttribute(positionClass)}">

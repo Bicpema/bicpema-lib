@@ -11,6 +11,7 @@ function createMockGraphics() {
     clear: vi.fn(),
     noStroke: vi.fn(),
     fill: vi.fn(),
+    textFont: vi.fn(),
     textSize: vi.fn(),
     textAlign: vi.fn(),
     text: vi.fn(),

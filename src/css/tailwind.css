@@ -1,10 +1,17 @@
 @import "tailwindcss";
+/* 画面とcanvasで使うフォント。文字の範囲ごとに分割され、使う分だけ読み込まれる */
+@import "@fontsource/biz-udpgothic/400.css";
+@import "@fontsource/biz-udpgothic/700.css";
 /* DESIGN.mdから生成したトークン */
 @import "./tokens.css";
 /* 共通UIパーツ（<bicpema-*>タグ）のマークアップはビルド時に展開されるため、明示的に検出対象へ含める */
 @source "../vite/ui-tags.js";
 /* 利用側ではnode_modules内が自動検出されないため、部品のクラス名も検出対象にする */
 @source "../**/*.ts";
+
+@theme {
+  --font-sans: var(--font-bicpema-body), sans-serif;
+}
 
 /*
  * キーボードフォーカスの共通スタイル。利用側の要素にも適用する。

@@ -3,6 +3,9 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 /** @type {any[]} */
 const chartInstances = [];
 class FakeChart {
+  static defaults = { font: {} };
+  static instances = {};
+
   /**
    * @param {any} canvas - canvas
    * @param {any} config - 設定

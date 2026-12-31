@@ -98,6 +98,7 @@ export const TEXT_SIZES = {
 
 /** フォント */
 export const FONT_FAMILIES = {
+  body: "BIZ UDPGothic",
   infoValue: "ui-monospace, Menlo, Consolas, monospace"
 } as const;
 

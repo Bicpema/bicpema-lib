@@ -2,6 +2,7 @@ import type p5 from "p5";
 import type { Chart, ChartConfiguration, ChartType } from "chart.js";
 import { createLazyImporter } from "../utils/lazy-import.js";
 import { getCanvasElement } from "../utils/dom.js";
+import { applyChartFont } from "../utils/font.js";
 import type { SimComponent } from "./sim-component.js";
 
 const loadChart = createLazyImporter(() =>
@@ -222,6 +223,7 @@ export class ChartLine implements SimComponent {
         if (this.disposed || this.chart) return;
         const canvas = getCanvasElement(this.options.canvasId);
         if (!canvas) return;
+        applyChartFont(ChartCtor);
         this.chart = new ChartCtor(canvas, this.buildConfig());
         this.update();
       })

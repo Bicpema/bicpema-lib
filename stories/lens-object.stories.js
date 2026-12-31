@@ -31,11 +31,9 @@ export const Default = {
     createP5Story((p) => {
       /** @type {import("p5").Image} */
       let image;
-      p.preload = () => {
-        image = p.loadImage(IMAGE_URLS[type]);
-      };
-      p.setup = () => {
+      p.setup = async () => {
         p.createCanvas(400, 300);
+        image = await p.loadImage(IMAGE_URLS[type]);
       };
       p.draw = () => {
         p.background(255);

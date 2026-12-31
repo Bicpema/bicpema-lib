@@ -88,25 +88,19 @@ describe("drawWebglText", () => {
 });
 
 describe("テクスチャの破棄", () => {
-  it("p5 1.11の2Dグラフィックスでも、キャッシュの上限超過時に例外を出さない", () => {
+  it("キャッシュの上限を超えたら、保持しているテクスチャを破棄する", () => {
     const p = createMockP();
     /** @type {any[]} */
     const removed = [];
     p.createGraphics = vi.fn((w, h) => {
       const graphics = { ...createMockGraphics(), width: w, height: h };
-      // 2Dのレンダラーが存在しない _elements を参照するp5の挙動を再現する
-      graphics.remove = vi.fn(() => {
-        /** @type {any} */ (graphics)._elements.indexOf(graphics);
-        removed.push(graphics);
-      });
+      graphics.remove = vi.fn(() => removed.push(graphics));
       return graphics;
     });
 
-    expect(() => {
-      for (let i = 0; i <= 200; i++) {
-        drawWebglText(p, `overflow${i}`, 0, 0, 0, { size: 11 });
-      }
-    }).not.toThrow();
+    for (let i = 0; i <= 200; i++) {
+      drawWebglText(p, `overflow${i}`, 0, 0, 0, { size: 11 });
+    }
     expect(removed.length).toBeGreaterThan(0);
   });
 });

@@ -22,11 +22,9 @@ function render(url, { x, y, width, height }) {
   return createP5Story((p) => {
     /** @type {import("p5").Image} */
     let image;
-    p.preload = () => {
-      image = p.loadImage(url);
-    };
-    p.setup = () => {
+    p.setup = async () => {
       p.createCanvas(400, 300);
+      image = await p.loadImage(url);
     };
     p.draw = () => {
       p.background(255);

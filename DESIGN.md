@@ -48,6 +48,7 @@ typography:
         fontSize: 18px
         fontWeight: 600
     body:
+        fontFamily: "BIZ UDPGothic"
         fontSize: 16px
         fontWeight: 400
     button:
@@ -189,7 +190,8 @@ Bicpemaは物理を学ぶためのシミュレーション教材です。画面�
 
 ## Typography
 
-- フォントは、情報パネルの数値以外は指定せず、利用環境の既定を使います。
+- PCやOSによる表示の違いを減らすため、画面とcanvasのフォントは`body`のBIZ UDPゴシックに統一します。`@fontsource/biz-udpgothic`（OFL-1.1）を同梱し、外部からは配信しません。太さは400と700です。
+- DOMは`tailwind.css`、p5のcanvasは`BicpemaCanvasController`、Chart.jsは`applyChartFont()`で指定します。`p.createGraphics()`で作るレイヤーは引き継がないため、`p.textFont(FONT_FAMILIES.body)`を指定します。
 - 情報パネルの数値は等幅の太字で右揃えにし、値が変わっても桁がぶれないようにします。
 - `canvas-*`はp5の描画部品の既定の文字サイズです。
 - 画面幅576px以下と400px以下では、設定ボタンの文字を14px、12pxに縮小します。
@@ -259,6 +261,7 @@ Bicpemaは物理を学ぶためのシミュレーション教材です。画面�
 | 見出し付き入力欄     | `.input-group`、`.input-group-text`       | 入力欄の前後に見出しや単位を付ける           |
 | 情報パネル           | `drawInfoPanel()`、`.info-panel`          | 数値の表示。canvas内は前者、DOMは後者        |
 | アイコン             | `<bicpema-icon>`（Bootstrap Icons）       | アイコンのみのボタンには`aria-label`を付ける |
+| ボタンのアイコン     | `iconLabelHtml()`                         | 実行時にボタンの文言を書き換える             |
 
 canvasに描く部品の一覧と見た目は、Storybookを参照してください。
 

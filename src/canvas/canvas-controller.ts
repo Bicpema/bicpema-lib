@@ -1,3 +1,5 @@
+import { FONT_FAMILIES } from "../tokens/design-tokens.js";
+
 /**
  * pixelDensityの上限値。
  * 高DPI環境（displayDensityが3以上の端末等）でそのまま追従すると、
@@ -125,6 +127,8 @@ export class BicpemaCanvasController {
       ? p.createCanvas(w * this.widthRatio, h * this.heightRatio, p.WEBGL)
       : p.createCanvas(w * this.widthRatio, h * this.heightRatio);
     canvas.parent(P5_CANVAS).class("rounded border border-1");
+    // WEBGLのtext()はloadFont()で読み込んだフォントが必要なため、2Dのみ指定する
+    if (!this.is3D) p.textFont(FONT_FAMILIES.body);
   }
 
   /**

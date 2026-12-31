@@ -20,7 +20,7 @@ class FakeChart {
     chartInstances.push(this);
   }
 }
-vi.mock("chart.js/auto", () => ({ default: FakeChart }));
+vi.mock("../../src/utils/chart-js.js", () => ({ Chart: FakeChart }));
 vi.mock("../../src/utils/dom.js", () => ({
   getCanvasElement: vi.fn((id) => (id === "missing" ? null : { id }))
 }));

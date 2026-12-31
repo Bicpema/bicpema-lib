@@ -21,7 +21,7 @@ const DEFAULT_COLORS = [
 const POINT_LABEL_OFFSET = 8;
 
 const loadChart = createLazyImporter(() =>
-  import("chart.js/auto").then((module) => module.default)
+  import("../utils/chart-js.js").then((module) => module.Chart)
 );
 
 /** データ点（散布図・折れ線の座標） */
@@ -105,7 +105,7 @@ export interface ChartLineOptions {
   type?: Extract<ChartType, "scatter" | "line">;
   /** グラフのタイトル（省略時: 表示しない） */
   title?: string;
-  /** 軸の設定（複数軸可） */
+  /** 軸の設定（複数軸可。IDが `x` の軸を含める。カテゴリ軸は登録していない） */
   axes: ChartLineAxis[];
   /** データセットの設定 */
   datasets: ChartLineDataset[];

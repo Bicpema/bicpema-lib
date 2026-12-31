@@ -25,7 +25,7 @@ Issue単位の作業を、[AGENTS.md](../../../AGENTS.md) の「ブランチ運�
 6. 以降の実装作業は、作成したworktreeディレクトリ内で実施する。最初に `npm ci` を実行する。部品を追加する場合は [README.md の「部品の追加」](../../../README.md#部品の追加)に従う。コードレビュー・簡素化には `code-review` / `simplify` スキルを使用する。
 7. 実装後、[AGENTS.md の「変更後のチェック」](../../../AGENTS.md#変更後のチェック)のうち変更範囲に応じたものが成功することを確認する。
 8. 変更をコミットし、worktree内から `origin` にpushする。
-9. [AGENTS.mdのPull Requestの作成手順](../../../AGENTS.md#pull-requestの作成手順)に従いPRを作成し、`Closes #<Issue番号>` でIssueと紐付ける。Labels・Milestoneは、`gh issue view <Issue番号> --json labels,milestone` で取得した対応するIssueの現在の値のみを設定し（他Issue対応時の値を引き継がない）、PR作成後に `gh pr view <PR番号> --json labels,milestone` で一致を確認する。
+9. [AGENTS.mdのPull Requestの作成手順](../../../AGENTS.md#pull-requestの作成手順)に従いPRを作成し、`Closes #<Issue番号>` でIssueと紐付ける。[AGENTS.md の「IssueとPull Requestのメタデータ」](../../../AGENTS.md#issueとpull-requestのメタデータ)の全項目を設定する。Labels・Milestoneは、`gh issue view <Issue番号> --json labels,milestone` で取得した対応するIssueの現在の値を使い（他Issue対応時の値を引き継がない）、PR作成後に `gh pr view <PR番号> --json assignees,labels,milestone,projectItems,reviewRequests` で確認する。
 10. ユーザーに完了を報告し、後始末（worktree・ブランチ削除）を実施してよいか確認する。承認後、リポジトリルートに戻り以下を実施する。
     - `git worktree remove .claude/worktrees/issue<Issue番号>`
     - `git branch -d <ブランチ名>`（push済みでマージ待ちのブランチを誤って破棄しないよう、強制削除の `-D` は使用しない）

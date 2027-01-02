@@ -39,4 +39,28 @@ describe("initOffcanvas", () => {
     pressEscape();
     expect(panel.classList.contains("is-open")).toBe(false);
   });
+
+  it("パネルの外側のクリックで閉じ、内側のクリックでは閉じない", () => {
+    document.body.innerHTML = `
+      <button class="open" id="o1"><span id="icon"></span></button>
+      <div id="outside"></div>
+      <div id="panel"><button id="inside"></button></div>`;
+    initOffcanvas({
+      openSelectors: ".open",
+      offcanvasSelector: "#panel",
+      closeSelectors: ".close"
+    });
+    const panel = byId("panel");
+    byId("icon").click();
+    expect(panel.classList.contains("is-open")).toBe(true);
+    // クリック処理で自身がDOMから外れる要素も内側として扱う
+    const inside = byId("inside");
+    inside.addEventListener("click", () => inside.remove());
+    inside.click();
+    expect(panel.classList.contains("is-open")).toBe(true);
+    byId("outside").click();
+    expect(panel.classList.contains("is-open")).toBe(false);
+    expect(panel.getAttribute("aria-hidden")).toBe("true");
+    expect(byId("o1").getAttribute("aria-expanded")).toBe("false");
+  });
 });

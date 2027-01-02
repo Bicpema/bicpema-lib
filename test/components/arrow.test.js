@@ -37,7 +37,7 @@ describe("drawArrow", () => {
     const p = createMockP();
     drawArrow(p, 0, 0, 100, 0, /** @type {any} */ ("red"));
     expect(p.strokeWeight).toHaveBeenCalledWith(3);
-    expect(p.line).toHaveBeenCalledWith(0, 0, 100, 0);
+    expect(p.line).toHaveBeenCalledWith(0, 0, 88, 0);
     expect(p.translate).toHaveBeenCalledWith(100, 0);
     expect(p.rotate).toHaveBeenCalledWith(0);
     expect(p.triangle).toHaveBeenCalledWith(
@@ -48,6 +48,23 @@ describe("drawArrow", () => {
       -12,
       -12 / 2.2
     );
+  });
+
+  it("斜めの矢印でも線分を頭の付け根で止める", () => {
+    const p = createMockP();
+    drawArrow(p, 10, 20, 40, 60, /** @type {any} */ ("red"), { headSize: 10 });
+    const [x1, y1, x2, y2] = p.line.mock.calls[0];
+    expect([x1, y1]).toEqual([10, 20]);
+    expect(x2).toBeCloseTo(34);
+    expect(y2).toBeCloseTo(52);
+    expect(p.translate).toHaveBeenCalledWith(40, 60);
+  });
+
+  it("長さが頭の長さ以下の場合は頭だけを描画する", () => {
+    const p = createMockP();
+    drawArrow(p, 0, 0, 12, 0, /** @type {any} */ ("red"));
+    expect(p.line).not.toHaveBeenCalled();
+    expect(p.triangle).toHaveBeenCalledTimes(1);
   });
 
   it("描画状態をpush()/pop()で閉じ、呼び出し側へstroke等を残さない", () => {
@@ -87,7 +104,7 @@ describe("Arrow", () => {
     arrow.set(10, 20, 110, 20);
     arrow.update();
     arrow.draw(p);
-    expect(p.line).toHaveBeenCalledWith(10, 20, 110, 20);
+    expect(p.line).toHaveBeenCalledWith(10, 20, 98, 20);
   });
 });
 

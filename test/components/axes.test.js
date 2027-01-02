@@ -33,23 +33,23 @@ describe("drawAxes", () => {
     const p = createMockP();
     drawAxes(p, cs);
     expect(p.line).toHaveBeenCalledTimes(2);
-    expect(p.line).toHaveBeenCalledWith(200, 150, 390, 150);
-    expect(p.line).toHaveBeenCalledWith(200, 150, 200, 10);
+    expect(p.translate).toHaveBeenCalledWith(390, 150);
+    expect(p.translate).toHaveBeenCalledWith(200, 10);
   });
 
   it("bothDirectionsで左と下にも軸を伸ばす", () => {
     const p = createMockP();
     drawAxes(p, cs, { bothDirections: true });
     expect(p.line).toHaveBeenCalledTimes(4);
-    expect(p.line).toHaveBeenCalledWith(200, 150, 10, 150);
-    expect(p.line).toHaveBeenCalledWith(200, 150, 200, 290);
+    expect(p.translate).toHaveBeenCalledWith(10, 150);
+    expect(p.translate).toHaveBeenCalledWith(200, 290);
   });
 
   it("extentで矢印先端の位置を指定できる", () => {
     const p = createMockP();
     drawAxes(p, cs, { extent: { right: 300, top: 50 } });
-    expect(p.line).toHaveBeenCalledWith(200, 150, 300, 150);
-    expect(p.line).toHaveBeenCalledWith(200, 150, 200, 50);
+    expect(p.translate).toHaveBeenCalledWith(300, 150);
+    expect(p.translate).toHaveBeenCalledWith(200, 50);
   });
 
   it("showYAxisがfalseなら横軸のみ描画する", () => {
@@ -66,7 +66,7 @@ describe("drawAxes", () => {
     const p = createMockP();
     drawAxes(p, cs, { showXAxis: false });
     expect(p.line).toHaveBeenCalledTimes(1);
-    expect(p.line).toHaveBeenCalledWith(200, 150, 200, 10);
+    expect(p.translate).toHaveBeenCalledWith(200, 10);
   });
 
   it("ラベル未指定ならテキストを描画しない", () => {

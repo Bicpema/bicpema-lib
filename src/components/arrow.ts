@@ -16,6 +16,7 @@ const MIN_ARROW_LENGTH = 2;
 
 /**
  * 矢印（線分 + 三角形の頭）を描画する。長さが極端に短い場合は何も描画しない。
+ * 線分は頭の付け根で止める。長さが`headSize`以下の場合は頭だけを描画する。
  * 描画状態（stroke/strokeWeight/fill）は`push()`/`pop()`で閉じており、呼び出し側へ副作用を残さない。
  * @param p - p5インスタンス
  * @param fromX - 始点のX座標
@@ -36,13 +37,18 @@ export function drawArrow(
 ): void {
   const dx = toX - fromX;
   const dy = toY - fromY;
-  if (Math.hypot(dx, dy) < MIN_ARROW_LENGTH) return;
+  const len = Math.hypot(dx, dy);
+  if (len < MIN_ARROW_LENGTH) return;
 
   p.push();
   p.stroke(color);
   p.strokeWeight(weight);
   p.fill(color);
-  p.line(fromX, fromY, toX, toY);
+  // 先端まで引くと、線の太さの分だけ頭の先からはみ出す
+  if (len > headSize) {
+    const shaftRatio = (len - headSize) / len;
+    p.line(fromX, fromY, fromX + dx * shaftRatio, fromY + dy * shaftRatio);
+  }
 
   p.translate(toX, toY);
   p.rotate(Math.atan2(dy, dx));

@@ -5,7 +5,7 @@ export default {
   parameters: { layout: "fullscreen" }
 };
 
-/** 左から現れるパネル。「×」ボタンとEscapeキーで閉じる。 */
+/** 左から現れるパネル。「×」ボタン・パネルの外側のクリック・Escapeキーで閉じる。 */
 export const Default = {
   render: (args, { id }) => {
     // パネルは固定表示のため、transformで固定の基準をこの枠にする

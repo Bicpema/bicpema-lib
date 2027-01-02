@@ -14,7 +14,8 @@ interface InitOffcanvasOptions {
  *
  * Bootstrap JSのoffcanvas（data-bs-toggle="offcanvas"等）の代替。
  * 対象要素に"is-open"クラスを付け外しすることで表示/非表示を
- * 切り替える。スライドイン等の見た目は呼び出し側のCSSで
+ * 切り替える。閉じる要素・パネルの外側のクリックとEscapeキーで閉じる。
+ * スライドイン等の見た目は呼び出し側のCSSで
  * ".offcanvas" / ".offcanvas.is-open" を定義しておく想定。
  */
 export function initOffcanvas({
@@ -49,5 +50,16 @@ export function initOffcanvas({
 
   addClickListeners(toggles, open);
   addClickListeners(document.querySelectorAll(closeSelectors), close);
+  // パネルの外側のクリックでも閉じる。クリック処理でパネル内の要素がDOMから
+  // 外れても内側と判定できるように、イベント発生時の経路で調べる
+  document.addEventListener("click", (event) => {
+    if (!panel.classList.contains("is-open")) return;
+    const path = event.composedPath();
+    const isInside = path.includes(panel);
+    const isToggle = Array.from(toggles).some((toggle) =>
+      path.includes(toggle)
+    );
+    if (!isInside && !isToggle) close();
+  });
   closeOnEscape(() => panel.classList.contains("is-open"), close);
 }
